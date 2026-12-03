@@ -1,0 +1,6 @@
+*.mp4.tmp
+out/
+/figures/
+*.aux
+*.log
+.vscode/

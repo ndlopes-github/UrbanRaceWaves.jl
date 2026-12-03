@@ -1,0 +1,17 @@
+Plan of 3 waves on "silvestre" (10.0 km), 10000 runners
+Mixing: none, every runner starts in their own wave
+Inside the paper's search domain: yes
+
+  wave    share   runners   start speed   departs (seed 1)
+  1      33.3 %      3333     3.52 m/s         0:00
+  2      33.3 %      3333     2.87 m/s         6:56
+  3      33.3 %      3334     2.34 m/s        13:58
+  gaps: 300 s, 300 s, each from a wave's last runner crossing the start line to the next wave's start
+
+Mean over 8 draws of the field (± standard error):
+  time lost to crowding, per runner     104.8 ± 0.3 s
+  event span, gun to last finisher    1:58:22 ± 12 s
+  worst crowding B_max                   3.18 ± 0.04   (1 = the danger density; seed 1: worst at 0.82 km)
+  objective J                          0.7505 ± 0.0042
+    terms against the field started as one wave: time lost 0.364, span 1.100, safety 1.023, waves 0.333, proximity 0.770
+    weights: 0.25, 0.15, 0.30, 0.10, 0.20
