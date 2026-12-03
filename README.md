@@ -223,6 +223,7 @@ speed law of the first paper, kept so that results can be compared on the same f
 | `scripts/paper/runs.tsv` | the command of each of the 292 jobs of the paper's programme |
 | `records/` | every evaluation behind the paper's tables: one file per job, one line per plan and draw, with the five terms of `J` |
 | `scripts/paper/r2_numbers.jl` and others | print the paper's numbers and draw its figures from the records |
+| `supplementary/urban_races_supplementary.pdf` | the paper's supplementary material: the tables its text summarizes (source alongside) |
 
 To print the numbers and redraw the figures from the stored records, without simulating:
 

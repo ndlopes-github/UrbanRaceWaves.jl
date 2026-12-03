@@ -1,0 +1,347 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{times}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{makecell}
+% Absorbs the last few points of a stubborn line rather than leaving it overfull;
+% affects nothing that fits already.
+\emergencystretch=1.5em
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}   % breakable: a box may cross a page break
+% =====================================================================
+% The yellow (default title "Code to be developed"; every box now has its own title) and red "Not yet decided" boxes are
+% notes between the authors, not manuscript. Set \cleancopytrue and both
+% disappear, with no re-editing and no text lost. A yellow box may take its
+% own title, \begin{codebox}[Title]; the closing footer note goes with them.
+% =====================================================================
+\newif\ifcleancopy
+\cleancopyfalse          % <-- \cleancopytrue for a submission draft
+
+\ifcleancopy
+  % The content is still typeset, into a box that is then discarded, so \sloppy
+  % keeps TeX from reporting overfull boxes in material that is never printed.
+  \newenvironment{codebox}[1][]{\setbox0\vbox\bgroup\sloppy}{\egroup}
+  \newenvironment{undecided}{\setbox0\vbox\bgroup\sloppy}{\egroup}
+\else
+  \newtcolorbox{codebox}[1][Code to be developed]{breakable,%
+    colback=yellow!35, colframe=yellow!70!black, boxrule=0.6pt, arc=1pt,
+    left=6pt, right=6pt, top=4pt, bottom=4pt,
+    fonttitle=\bfseries\small, title={#1}}
+  \newtcolorbox{undecided}{breakable,%
+    colback=red!8, colframe=red!55!black, boxrule=0.6pt, arc=1pt,
+    left=6pt, right=6pt, top=4pt, bottom=4pt,
+    fonttitle=\bfseries\small, title={Not yet decided}}
+\fi
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\newcommand{\chg}[1]{{\color{blue}#1}}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{caption}
+
+\hypersetup{colorlinks=true, linkcolor=blue!50!black, urlcolor=blue!50!black, citecolor=blue!50!black}
+
+
+\titleformat{\section}{\normalfont\Large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalfont\large\bfseries}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}{\normalfont\bfseries}{\thesubsubsection}{1em}{}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}[proposition]{Corollary}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+
+\title{\textbf{Supplementary material}\\[4pt] \large Simulation-Based Optimization of Wave-Start Configurations\\ for Urban Running Races}
+\author{R. Engui\c{c}a \and N. D. Lopes}
+\date{3 December 2026}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\begin{document}
+\maketitle
+
+\noindent\sloppy This supplement holds the tables that the paper summarizes in its text. Every number is printed from the evaluation records of the runs, which are in the repository \url{https://github.com/ndlopes-github/UrbanRaceWaves.jl} with the scripts that print them, and which store the five normalized terms of the objective for each plan and replicate. Unless a caption says otherwise the setting is the paper's: the S\~ao Silvestre course, $N=10^4$ runners, the enriched law, the weights $\alpha=(0.25,0.15,0.30,0.10,0.20)$, $K_{\max}=7$ and $g\in[15,400]$~s. ``The paper's Table~3'' is its table of the eight original configurations under the three models. The folder \texttt{data} beside this file holds the same numbers in plain text: \texttt{r2\_numbers.txt} (every number of the results sections), \texttt{r2\_plans.tsv} (the reported plans at full precision, with their comparators) and \texttt{reweight\_1114.txt} (Table~\ref{tab:reweight} in full).
+
+\section*{S1. The two laws on the original configurations}
+\begin{center}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & & \multicolumn{2}{c}{enriched law} \\
+\cmidrule(l){3-4}
+Mixing step & original law & one coefficient & calibrated field \\
+\midrule
+$1$~s gap, $p$ from $0$ to $0.30$      & $+0.0278\pm0.0131\,{}^\ast$ & $+0.0514\pm0.0143\,{}^\ast$ & $+0.0339\pm0.0160\,{}^\ast$ \\
+$120$~s gap, $p$ from $0.10$ to $0.30$ & $-0.0039\pm0.0099$ & $-0.0219\pm0.0100\,{}^\ast$ & $-0.0317\pm0.0100\,{}^\ast$ \\
+$300$~s gap, $p$ from $0$ to $0.10$    & $-0.0962\pm0.0163\,{}^\ast$ & $-0.0312\pm0.0107\,{}^\ast$ & $-0.0368\pm0.0119\,{}^\ast$ \\
+$300$~s gap, $p$ from $0.10$ to $0.30$ & $-0.0657\pm0.0083\,{}^\ast$ & $-0.0438\pm0.0088\,{}^\ast$ & $-0.0524\pm0.0107\,{}^\ast$ \\
+$300$~s gap, $p$ from $0$ to $0.30$    & $-0.1619\pm0.0145\,{}^\ast$ & $-0.0750\pm0.0118\,{}^\ast$ & $-0.0892\pm0.0141\,{}^\ast$ \\
+\bottomrule
+\end{tabular}
+\captionof{table}{Change in $J$ as mixing rises at a fixed gap: the original rows of
+the paper's Table~3 compared pairwise on seeds $1,\dots,8$, under the original law and
+under the enriched law with each of the two runner fields. ${}^\ast$ marks a difference exceeding
+twice its paired standard error.}
+\label{tab:lawmixing}
+\end{center}
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\small
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Model & Gap & $p=0$ & $p=0.10$ & $p=0.20$ & $p=0.30$ \\
+\midrule
+Original law & $1$~s   & $\mathbf{0.7431}$ & $0.7278$ & $0.7361$ & $0.7709$ \\
+              & $120$~s & $0.7486$ & $0.6714$ & $0.6443$ & $0.6675$ \\
+              & $300$~s & $0.7570$ & $\mathbf{0.6608}$ & $\mathbf{0.6182}$ & $\mathbf{0.5951}$ \\
+\midrule
+Enriched law,   & $1$~s   & $\mathbf{0.7372}$ & $0.7579$ & $0.7650$ & $0.7886$ \\
+one coefficient & $120$~s & $0.7422$ & $0.7348$ & $0.7261$ & $0.7128$ \\
+                & $300$~s & $0.7505$ & $\mathbf{0.7193}$ & $\mathbf{0.6989}$ & $\mathbf{0.6755}$ \\
+\midrule
+Enriched law,    & $1$~s   & $\mathbf{0.7545}$ & $0.7660$ & $0.7769$ & $0.7884$ \\
+calibrated field & $120$~s & $0.7597$ & $0.7484$ & $0.7190$ & $0.7167$ \\
+                 & $300$~s & $0.7676$ & $\mathbf{0.7308}$ & $\mathbf{0.6888}$ & $\mathbf{0.6784}$ \\
+\bottomrule
+\end{tabular}
+\captionof{table}{S\~ao Silvestre course: the three equal waves of the original paper's Table~8 at each of its gaps and four levels
+of mixing, scored under $J$ by the three models of the paper's Table~3: $N=10^4$, $M=8$
+replicates on seeds $1,\dots,8$ with common random numbers. At $p=0$, $0.10$ and $0.30$ the cells
+are the original rows, each with its own mixture, and at $p=0$ also the $120$~s split unmixed; at
+$p=0.20$, where the original has no row, they are the splits in that level's exchange scenario.
+Bold marks the best gap at each level of mixing within a model; every other gap of its column is worse
+by more than twice the paired standard error. Each model is
+normalized by its own $K=1$ reference, so values compare within a model only.}
+\label{tab:gapmix}
+\end{minipage}
+\end{center}
+
+\section*{S2. The annealing chains and the reported plans}
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}llcccccc@{}}
+\toprule
+ & & & & \multicolumn{2}{c}{seeds $1,\dots,8$} & \multicolumn{2}{c}{fresh seeds $9,\dots,16$} \\
+\cmidrule(lr){5-6}\cmidrule(l){7-8}
+Run & Chain: start & $K$ & long gaps (s) & $\hat J_8$ & $\Delta$ & $\hat J_8$ & $\Delta$ \\
+\midrule
+S\~ao Silvestre, $m=0$ & comparator: row~1, $1$~s & 3 & --- & $0.7372$ & --- & $0.7320$ & --- \\
+ & \textbf{closed, $K=2$} & 7 & --- & $\mathbf{0.6302}$ & $-0.1070\pm0.0075\,{}^\ast$ & $0.6439$ & $-0.0881\pm0.0118\,{}^\ast$ \\
+ & $300$~s & 7 & --- & $0.6368$ & $-0.1004\pm0.0063\,{}^\ast$ & $0.6364$ & $-0.0956\pm0.0098\,{}^\ast$ \\
+ & closed, $K=6$ & 7 & --- & $0.6368$ & $-0.1005\pm0.0073\,{}^\ast$ & $0.6354$ & $-0.0967\pm0.0084\,{}^\ast$ \\
+ & closed & 7 & --- & $0.6381$ & $-0.0991\pm0.0057\,{}^\ast$ & $0.6449$ & $-0.0871\pm0.0091\,{}^\ast$ \\
+\midrule
+S\~ao Silvestre, $p=0.10$ & comparator: split, $300$~s & 3 & $300$, $300$ & $0.7228$ & --- & $0.7227$ & --- \\
+ & \textbf{300~s} & 7 & $382$, $249$ & $\mathbf{0.6378}$ & $-0.0850\pm0.0135\,{}^\ast$ & $0.6479$ & $-0.0749\pm0.0042\,{}^\ast$ \\
+ & closed & 6 & $25$ & $0.6456$ & $-0.0772\pm0.0108\,{}^\ast$ & $0.6539$ & $-0.0688\pm0.0093\,{}^\ast$ \\
+\midrule
+S\~ao Silvestre, $p=0.20$ & comparator: split, $300$~s & 3 & $300$, $300$ & $0.6989$ & --- & $0.6982$ & --- \\
+ & \textbf{300~s} & 5 & $209$ & $\mathbf{0.6330}$ & $-0.0659\pm0.0139\,{}^\ast$ & $0.6417$ & $-0.0565\pm0.0144\,{}^\ast$ \\
+ & closed & 3 & --- & $0.7117$ & $+0.0128\pm0.0211$ & $0.7111$ & $+0.0129\pm0.0087$ \\
+\midrule
+S\~ao Silvestre, $p=0.30$ & comparator: split, $300$~s & 3 & $300$, $300$ & $0.6755$ & --- & $0.6801$ & --- \\
+ & \textbf{300~s} & 4 & $400^{\,b}$, $400^{\,b}$ & $\mathbf{0.5858}$ & $-0.0897\pm0.0103\,{}^\ast$ & $0.5949$ & $-0.0852\pm0.0121\,{}^\ast$ \\
+ & closed & 3 & $22$ & $0.6944$ & $+0.0189\pm0.0130$ & $0.7066$ & $+0.0265\pm0.0172$ \\
+\midrule
+S\~ao Silvestre, $m=0$, & comparator: row~1, $1$~s & 3 & --- & $0.7545$ & --- & $0.7471$ & --- \\
+calibrated field & \textbf{300~s} & 7 & --- & $\mathbf{0.6124}$ & $-0.1421\pm0.0195\,{}^\ast$ & $0.6196$ & $-0.1275\pm0.0213\,{}^\ast$ \\
+ & closed & 7 & --- & $0.6257$ & $-0.1288\pm0.0226\,{}^\ast$ & $0.6370$ & $-0.1101\pm0.0217\,{}^\ast$ \\
+\midrule
+Pinch, $m=0$, & comparator: row~1, $1$~s & 3 & --- & $0.6571$ & --- & $0.6952$ & --- \\
+calibrated field & \textbf{closed} & 7 & --- & $\mathbf{0.5917}$ & $-0.0654\pm0.0120\,{}^\ast$ & $0.5929$ & $-0.1023\pm0.0119\,{}^\ast$ \\
+ & $300$~s & 5 & $269$ & $0.6229$ & $-0.0342\pm0.0175$ & $0.6223$ & $-0.0729\pm0.0145\,{}^\ast$ \\
+\bottomrule
+\end{tabular}
+\captionof{table}{The fourteen annealing chains under the enriched law with $K$ free, sorted within each run by
+$\hat J_8$ on seeds $1,\dots,8$: $N=10^4$, $M=8$ replicates, differences paired against the
+run's comparator, ${}^\ast$ marking those exceeding twice their paired standard error. A chain
+starts from closed gaps (the original's three equal waves at a $1$~s
+gap, projected into $\Theta$; without mixing on the S\~ao Silvestre course also two and six equal waves) or from the original's
+three equal waves at $300$~s. Long gaps are those above $20$~s; every other gap of every chain is
+within $2$~s of $g_{\min}=15$~s. ${}^{b}$ marks a gap on the bound $g_{\max}=400$~s. The reported plan, in bold, is the best on seeds $1,\dots,8$.
+Seeds $9,\dots,16$ were seen by no chain. Each run is normalized by its own $K=1$ reference; the
+comparator is the best original configuration scored in the run's own scenario.}
+\label{tab:enrichedruns}
+\end{minipage}
+\end{center}
+
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcll@{}}
+\toprule
+Run & $K$ & $\mathbf q$ & $\mathbf g$ (s) \\
+\midrule
+S\~ao Silvestre, $m=0$ & 7 & $(0.266,\,0.454,\,0.622,\,0.716,\,0.817,\,0.918)$ & $(15.0,\,15.1,\,15.4,\,15.1,\,15.6,\,15.0)$ \\
+S\~ao Silvestre, $p=0.10$ & 7 & $(0.278,\,0.418,\,0.549,\,0.631,\,0.719,\,0.841)$ & $(15.2,\,15.1,\,382.0,\,15.2,\,248.6,\,15.0)$ \\
+S\~ao Silvestre, $p=0.20$ & 5 & $(0.407,\,0.569,\,0.671,\,0.770)$ & $(15.1,\,209.0,\,15.0,\,16.9)$ \\
+S\~ao Silvestre, $p=0.30$ & 4 & $(0.379,\,0.611,\,0.779)$ & $(400.0,\,400.0,\,15.0)$ \\
+Calibrated, S\~ao Silvestre & 7 & $(0.372,\,0.492,\,0.587,\,0.664,\,0.760,\,0.857)$ & $(15.3,\,15.1,\,15.5,\,16.3,\,15.0,\,15.0)$ \\
+Calibrated, pinch & 7 & $(0.261,\,0.398,\,0.466,\,0.535,\,0.647,\,0.762)$ & $(16.1,\,15.1,\,15.2,\,15.1,\,15.0,\,15.3)$ \\
+\bottomrule
+\end{tabular}
+\captionof{table}{The plans reported for the six enriched-law runs with $K$ free: the number of waves, the
+cumulative ability shares $q_1<\dots<q_{K-1}$, wave~1 holding the fastest $q_1$ of the field, and
+the clearance gaps. The plan at $p=0.30$ has two gaps on the bound $g_{\max}=400$~s. The other chains' plans are in
+Table~\ref{tab:enrichedruns}.}
+\label{tab:optima}
+\end{center}
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lrrrrrrcc@{}}
+\toprule
+ & \multicolumn{6}{c}{reported plan $-$ comparator, weighted} & $T_{\mathrm{lost}}$ (s) & $B_{\max}$ \\
+\cmidrule(lr){2-7}
+Run & lost & span & safety & waves & prox. & $\Delta\hat J_8$ & plan / cmp. & plan / cmp. \\
+\midrule
+S\~ao Silvestre, $m=0$     & $-0.0407$ & $+0.0025$ & $-0.0485$ & $+0.0667$ & $-0.0870$ & $-0.1070$ & $58.0$ / $104.9$ & $2.37$ / $3.19$ \\
+S\~ao Silvestre, $p=0.10$  & $-0.0394$ & $+0.0024$ & $-0.0522$ & $+0.0667$ & $-0.0624$ & $-0.0850$ & $94.4$ / $139.8$ & $2.47$ / $3.05$ \\
+S\~ao Silvestre, $p=0.20$  & $-0.0223$ & $-0.0084$ & $-0.0349$ & $+0.0333$ & $-0.0336$ & $-0.0659$ & $136.4$ / $162.1$ & $2.69$ / $2.98$ \\
+S\~ao Silvestre, $p=0.30$  & $-0.0266$ & $+0.0054$ & $-0.0436$ & $+0.0167$ & $-0.0415$ & $-0.0897$ & $149.7$ / $180.3$ & $2.45$ / $2.86$ \\
+Calibrated, S\~ao Silvestre & $-0.0343$ & $+0.0022$ & $-0.0622$ & $+0.0667$ & $-0.1145$ & $-0.1421$ & $63.6$ / $102.9$ & $2.46$ / $3.47$ \\
+Calibrated, pinch & $-0.0350$ & $+0.0018$ & $-0.0606$ & $+0.0667$ & $-0.0382$ & $-0.0654$ & $68.4$ / $112.6$ & $4.19$ / $5.01$ \\
+\bottomrule
+\end{tabular}
+\captionof{table}{The reported plan's margin over the comparator of Table~\ref{tab:enrichedruns},
+decomposed into the five terms of $J$, each weighted by its $\alpha_k$, on seeds $1,\dots,8$. The
+terms sum to $\Delta\hat J_8$ up to rounding. The last two columns are the mean time lost per
+runner and the peak $B_{\max}$ beyond the start zone, the plan's against the comparator's.}
+\label{tab:enrichedterms}
+\end{center}
+
+\section*{S3. The fixed-$(K,m)$ scenarios}
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rrcccccl@{}}
+\toprule
+ & & & \multicolumn{2}{c}{$\hat J_8$, seeds $1,\dots,8$} & & fresh & \\
+\cmidrule(lr){4-5}
+$K$ & $m$ & $p$ & closed start & $300$~s start & res. & $\hat J_8$ & gaps of the better plan (s) \\
+\midrule
+2 & $0$    & $0$     & $\mathbf{0.7631}$ & $0.7637$ &           & $0.7566$ & $24$ \\
+  & $625$  & $0.125$ & $0.7112$ & $\mathbf{0.7033}$ &           & $0.7322$ & $274$ \\
+  & $1250$ & $0.250$ & $0.7221$ & $\mathbf{0.6812}$ & ${}^\ast$ & $0.7003$ & $399$ \\
+  & $1875$ & $0.375$ & $0.7774$ & $\mathbf{0.7004}$ & ${}^\ast$ & $0.7116$ & $400^{\,b}$ \\
+\addlinespace
+3 & $0$    & $0$     & $\mathbf{0.6969}$ & $0.7145$ & ${}^\ast$ & $0.7007$ & $18$, $15$ \\
+  & $205$  & $0.123$ & $0.6724$ & $\mathbf{0.6526}$ & ${}^\ast$ & $0.6600$ & $400^{\,b}$, $150$ \\
+  & $415$  & $0.249$ & $0.6794$ & $\mathbf{0.6158}$ & ${}^\ast$ & $0.6320$ & $400^{\,b}$, $367$ \\
+  & $620$  & $0.372$ & $0.7057$ & $\mathbf{0.6015}$ & ${}^\ast$ & $0.6300$ & $400^{\,b}$, $398$ \\
+\addlinespace
+4 & $0$    & $0$     & $\mathbf{0.6691}$ & $0.6851$ & ${}^\ast$ & $0.6743$ & $16$, $18$, $18$ \\
+  & $100$  & $0.120$ & $0.6496$ & $\mathbf{0.6407}$ &           & $0.6404$ & $389$, $353$, $204$ \\
+  & $205$  & $0.246$ & $0.6473$ & $\mathbf{0.5926}$ & ${}^\ast$ & $0.6033$ & $400^{\,b}$, $400^{\,b}$, $400^{\,b}$ \\
+  & $310$  & $0.372$ & $0.7013$ & $\mathbf{0.5747}$ & ${}^\ast$ & $0.5778$ & $170$, $400^{\,b}$, $379$ \\
+\addlinespace
+5 & $0$    & $0$     & $0.6757$ & $\mathbf{0.6703}$ &           & $0.6587$ & $158$, $51$, $38$, $400^{\,b}$ \\
+  & $60$   & $0.120$ & $0.6687$ & $\mathbf{0.6177}$ & ${}^\ast$ & $0.6317$ & $125$, $62$, $194$, $169$ \\
+  & $125$  & $0.250$ & $0.6430$ & $\mathbf{0.5694}$ & ${}^\ast$ & $0.5873$ & $400^{\,b}$, $316$, $341$, $251$ \\
+  & $185$  & $0.370$ & $0.7131$ & $\mathbf{0.5409}$ & ${}^\ast$ & $0.5493$ & $400^{\,b}$, $256$, $400^{\,b}$, $340$ \\
+\addlinespace
+6 & $0$    & $0$     & $\mathbf{0.6446}$ & $0.6757$ & ${}^\ast$ & $0.6438$ & all within $2$ of $15$ \\
+  & $40$   & $0.120$ & $0.7337$ & $\mathbf{0.6229}$ & ${}^\ast$ & $0.6193$ & $331$, $54$, $390$, $343$, $94$ \\
+  & $80$   & $0.240$ & $0.6424$ & $\mathbf{0.5887}$ & ${}^\ast$ & $0.5997$ & $400^{\,b}$, $169$, $92$, $236$, $230$ \\
+  & $120$  & $0.360$ & $0.7594$ & $\mathbf{0.5313}$ & ${}^\ast$ & $0.5318$ & $357$, $387$, $400$, $274$, $365$ \\
+\addlinespace
+7 & $0$    & $0$     & $\mathbf{0.6386}$ & $0.6603$ & ${}^\ast$ & $0.6319$ & all within $1$ of $15$ \\
+  & $25$   & $0.105$ & $0.6419$ & $\mathbf{0.6305}$ &           & $0.6486$ & $400^{\,b}$, $148$, $185$, $177$, $323$, $320$ \\
+  & $55$   & $0.231$ & $0.7051$ & $\mathbf{0.5801}$ & ${}^\ast$ & $0.5830$ & $243$, $42$, $359$, $152$, $371$, $178$ \\
+  & $85$   & $0.357$ & $0.7179$ & $\mathbf{0.5455}$ & ${}^\ast$ & $0.5511$ & $400^{\,b}$, $155$, $278$, $306$, $132$, $271$ \\
+\bottomrule
+\end{tabular}
+\captionof{table}{The fixed-$(K,m)$ scenarios on the S\~ao Silvestre course: two annealing chains
+each, with $K$ held, from $K$ equal waves with closed gaps and at $300$~s; $N=10^4$, $M=8$
+replicates. Bold marks the better chain on seeds $1,\dots,8$, ${}^\ast$ a difference between the
+two chains exceeding twice its paired standard error, and the next column the better plan's
+$\hat J_8$ on the fresh seeds $9,\dots,16$. ${}^{b}$ marks a gap on the bound $g_{\max}=400$~s. The
+standard errors of $\hat J_8$ are $0.002$ to $0.016$. All scenarios share one $K=1$ reference, so
+values compare across the table.}
+\label{tab:kmgrid}
+\end{minipage}
+\end{center}
+
+\section*{S4. The reported plans under perturbed weights}
+
+The plans are those found under the paper's weights; they are not optimized again. Each weight in turn is multiplied by $0.5$, $0.7$, $1.3$ and $1.5$ and the other four are rescaled so that the weights sum to one, which gives $20$ weight vectors. Since the records hold the five terms of every evaluation, the margin under another weight vector is a re-weighting of stored numbers, and no race is simulated.
+
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}llrrcc@{}}
+\toprule
+ & & \multicolumn{2}{c}{margin, plan $-$ comparator} & \multicolumn{2}{c}{of the $20$ vectors} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Scenario & comparator & paper's weights & range over the $20$ & sign changed & not resolved \\
+\midrule
+S\~ao Silvestre, $m=0$ & row 1 & $-12.1\%$ & $-17.3$ to $-6.6\%$ & 0 & 0 \\
+ & row 8 & $-5.2\%$ & $-14.8$ to $+4.1\%$ & 4 & 5 \\
+$p=0.10$ & thirds at $300$~s & $-10.1\%$ & $-15.3$ to $-4.6\%$ & 0 & 0 \\
+$p=0.20$ & thirds at $300$~s & $-8.1\%$ & $-10.8$ to $-5.1\%$ & 0 & 0 \\
+$p=0.30$ & thirds at $300$~s & $-11.1\%$ & $-13.4$ to $-8.7\%$ & 0 & 0 \\
+Calibrated, S\~ao Silvestre & row 1 & $-15.2\%$ & $-20.5$ to $-9.6\%$ & 0 & 0 \\
+ & row 8 & $-5.6\%$ & $-15.0$ to $+3.7\%$ & 3 & 3 \\
+Calibrated, pinch & row 1 & $-14.5\%$ & $-20.0$ to $-8.6\%$ & 0 & 0 \\
+Original law, $m=0$ & row 1 & $-11.1\%$ & $-16.2$ to $-5.7\%$ & 0 & 0 \\
+ & row 8 & $+7.3\%$ & $-4.0$ to $+19.1\%$ & 2 & 5 \\
+Two-lap course & row 1 & $-13.0\%$ & $-17.9$ to $-7.7\%$ & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\captionof{table}{The margin of each reported plan over its comparator on the fresh seeds $17,\dots,48$, paired by seed, at the paper's weights and over the $20$ perturbed weight vectors. A margin is resolved when it exceeds twice its paired standard error. Against the best original configuration of its own scenario every plan keeps a resolved margin under all $20$ vectors. Against row~8, which carries $30\%$ mixing the unmixed search could not use, the comparison depends on the weights: under the enriched law the unmixed plan loses to row~8 when the weight on time lost is halved, and the two are not separated when it is multiplied by $0.7$ or when the weight on safety or on the number of waves is raised by $30$ to $50\%$.}
+\label{tab:reweight}
+\end{center}
+
+\section*{S5. Further chains: long-gap starts with mixing, and a larger bound on the number of waves}
+
+Six chains were added on 2 December 2026, on the S\~ao Silvestre course. Four repeat the long-gap start (the original's three equal waves at $300$~s) at $p=0.20$ and $0.30$ with two other chain seeds (Table~\ref{tab:morechains}). Two are run without mixing with $K_{\max}=10$ (Table~\ref{tab:kmax10}). $K_{\max}$ enters the objective as the bound on $K$ and as the denominator of the wave term, $(K-1)/(K_{\max}-1)$; the other four terms do not depend on it, so each plan is scored under either price per wave from the same races.
+
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}llcllc@{}}
+\toprule
+Scenario & chain seed & $K$ & gaps (s) & $\hat J_{16}$ & chain $-$ reported plan \\
+\midrule
+$p=0.20$ & 20260928 (reported) & 5 & $15,\,209,\,15,\,17$ & $0.6374$ & --- \\
+ & 20261016 & 3 & $293,\,15$ & $0.6621$ & $+0.0248\pm0.0086\,{}^\ast$ \\
+ & 20261017 & 3 & $16,\,16$ & $0.6797$ & $+0.0424\pm0.0081\,{}^\ast$ \\
+$p=0.30$ & 20260928 (reported) & 4 & $400,\,400,\,15$ & $0.5904$ & --- \\
+ & 20261016 & 5 & $267,\,15,\,386,\,16$ & $0.6087$ & $+0.0184\pm0.0058\,{}^\ast$ \\
+ & 20261017 & 3 & $400,\,18$ & $0.6603$ & $+0.0699\pm0.0071\,{}^\ast$ \\
+\bottomrule
+\end{tabular}
+\captionof{table}{The three long-gap chains at each of $p=0.20$ and $p=0.30$, on seeds $1,\dots,16$, paired by seed with the reported plan of the scenario; ${}^\ast$ marks a difference above twice its paired standard error. Seeds $1,\dots,8$ are those on which the reported plan was selected. The two added chains of each scenario differ from each other by $0.0176\pm0.0043$ and $0.0516\pm0.0084$.}
+\label{tab:morechains}
+\end{center}
+
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}lccll@{}}
+\toprule
+Plan & $K$ & wave term & $\hat J_{32}$ & plan $-$ reported seven waves \\
+\midrule
+Reported plan ($K_{\max}=7$) & 7 & $(K-1)/6$ & $0.6506$ & --- \\
+$K_{\max}=10$, from row~1 & 10 & $(K-1)/6$ & $0.6253$ & $-0.0253\pm0.0039\,{}^\ast$ ($-3.9\%$) \\
+$K_{\max}=10$, from six equal waves & 10 & $(K-1)/6$ & $0.6338$ & $-0.0168\pm0.0045\,{}^\ast$ ($-2.6\%$) \\
+\midrule
+Reported plan ($K_{\max}=7$) & 7 & $(K-1)/9$ & $0.6173$ & --- \\
+$K_{\max}=10$, from row~1 & 10 & $(K-1)/9$ & $0.5753$ & $-0.0420\pm0.0039\,{}^\ast$ ($-6.8\%$) \\
+$K_{\max}=10$, from six equal waves & 10 & $(K-1)/9$ & $0.5838$ & $-0.0335\pm0.0045\,{}^\ast$ ($-5.4\%$) \\
+\bottomrule
+\end{tabular}
+\captionof{table}{The two chains run without mixing with $K_{\max}=10$, on the fresh seeds $17,\dots,48$, paired by seed with the reported seven-wave plan, under the wave term of the paper and under that of $K_{\max}=10$. Both chains end at ten waves with every gap within $1$~s of $g_{\min}$. Against row~1 the ten-wave plans gain $15.5\%$ and $14.4\%$ at the paper's wave term.}
+\label{tab:kmax10}
+\end{center}
+
+\end{document}
