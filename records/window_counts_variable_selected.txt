@@ -1,0 +1,16 @@
+================================================================================================
+window counts: calibrated field (centred33), variable, selected = WaveConfig(K=6, q=[0.366, 0.435, 0.53, 0.607, 0.693], g=[15.0, 15.4, 53.3, 16.4, 15.0]s), started 2026-12-05T15:09:53.874
+  from journal_enriched_variable_p00_ramp0.5_fade0.01_line_median_lambda0_reach5.5_taper2.5_paced0.031_centred33_zone500_o1114_hmean_chain_row2_s20260928.tsv
+start zone x_start = 500 m; κ_loop = 1; window speed harmonic; α = (0.2500, 0.1500, 0.3000, 0.1000, 0.2000); K_max = 7; T_max = 10800 s
+================================================================================================
+reference (K=1): T_lost 313.62 s, T_span 6730.9 s
+seed   B_max  at (m)  in zone | hard: beyond, zone | mild: beyond, zone | bottleneck | journal
+   1   4.062    4003    1.363 |  1544   236       |  4296   250       | yes        | identical
+   2   3.964    3921    1.529 |  1615   231       |  4474   250       | yes        | identical
+   3   4.111    2367    1.331 |  1549   226       |  4750   250       | yes        | identical
+   4   4.030    3971    1.385 |  1631   228       |  4405   250       | yes        | identical
+   5   3.905    3941    1.259 |  1633   228       |  4572   250       | yes        | identical
+   6   4.183    3947    1.279 |  1598   234       |  4625   250       | yes        | identical
+   7   4.680    4003    1.499 |  1464   232       |  4205   250       | yes        | identical
+   8   4.429    4043    1.597 |  1558   240       |  4483   250       | yes        | identical
+candidates every 2 m: 4750 beyond the zone, 250 inside it; finished 2026-12-05T15:19:26.219

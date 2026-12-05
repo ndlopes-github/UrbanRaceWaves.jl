@@ -1,0 +1,279 @@
+THE PLANS REPORTED: the candidates of each scenario on the fresh seeds 9:48, and the confirmation on seeds 49:80
+
+São Silvestre, m = 0   [d3_m0]
+  candidates: 17
+     J on seeds 1:8    9:16    17:48     9:48    49:80   K  largest gap   candidate
+              0.6386  0.6319  0.6336  0.6333  0.6357   7       16 s    K held, fixK7_equal7_s20260928   [REPORTED]
+              0.6368  0.6364  0.6346  0.6350     -     7       16 s    chain row2_s20260928   − the lowest, 9:48: +0.0017 ± 0.0036   (15/40 below)
+              0.6368  0.6354  0.6441  0.6424     -     7       15 s    chain equal6_s20260928   − the lowest, 9:48: +0.0091 ± 0.0046   (14/40 below)
+              0.6381  0.6449  0.6441  0.6443     -     7       16 s    chain row1_s20260928   − the lowest, 9:48: +0.0110 ± 0.0044 * (15/40 below)
+              0.6446  0.6438  0.6459  0.6455     -     6       17 s    K held, fixK6_equal6_s20260928   − the lowest, 9:48: +0.0122 ± 0.0037 * (9/40 below)
+              0.6302  0.6439  0.6506  0.6493  0.6415   7       16 s    chain equal2_s20260928   [the earlier protocol's plan]   − the lowest, 9:48: +0.0160 ± 0.0048 * (12/40 below)
+              0.6603  0.6548  0.6523  0.6528  0.6591   6       15 s    best rule (6 equal waves at 15 s)   − the lowest, 9:48: +0.0195 ± 0.0044 * (8/40 below)
+              0.6603  0.6572  0.6571  0.6571     -     7      300 s    K held, fixK7_wc7014285702857140_s20260928   − the lowest, 9:48: +0.0238 ± 0.0024 * (3/40 below)
+              0.6757  0.6542  0.6722  0.6686     -     5       15 s    K held, fixK5_equal5_s20260928   − the lowest, 9:48: +0.0353 ± 0.0055 * (4/40 below)
+              0.6703  0.6587  0.6724  0.6696     -     5      400 s    K held, fixK5_wc5020000004000000_s20260928   − the lowest, 9:48: +0.0364 ± 0.0051 * (5/40 below)
+              0.6757  0.6759  0.6733  0.6738     -     6      316 s    K held, fixK6_wc6016666703333330_s20260928   − the lowest, 9:48: +0.0405 ± 0.0048 * (4/40 below)
+              0.6691  0.6743  0.6749  0.6748     -     4       18 s    K held, fixK4_equal4_s20260928   − the lowest, 9:48: +0.0415 ± 0.0053 * (4/40 below)
+              0.6851  0.6944  0.6825  0.6849     -     4      152 s    K held, fixK4_wc4025000005000000_s20260928   − the lowest, 9:48: +0.0516 ± 0.0044 * (0/40 below)
+              0.6969  0.7007  0.7013  0.7012     -     3       18 s    K held, fixK3_equal3_s20260928   − the lowest, 9:48: +0.0679 ± 0.0058 * (3/40 below)
+              0.7145  0.7099  0.7186  0.7169     -     3       96 s    K held, fixK3_wc3033333306666673_s20260928   − the lowest, 9:48: +0.0836 ± 0.0056 * (0/40 below)
+              0.7631  0.7566  0.7711  0.7682     -     2       24 s    K held, fixK2_equal2_s20260928   − the lowest, 9:48: +0.1350 ± 0.0053 * (0/40 below)
+              0.7637  0.7633  0.7754  0.7730     -     2      103 s    K held, fixK2_wc20500000300_s20260928   − the lowest, 9:48: +0.1397 ± 0.0056 * (0/40 below)
+  the plan reported: K = 7, shares 38/11/6/12/11/11/11, gaps 15/15/15/16/15/15   (K held, fixK7_equal7_s20260928)
+    on seeds 9:48: J 0.6333 ± 0.0036, B_max 2.49, T_lost 66.8 s, T_span 6585 s
+    candidates not resolved worse than it on seeds 9:48: chain row2_s20260928 (+0.0017 ± 0.0036   (15/40 below)); chain equal6_s20260928 (+0.0091 ± 0.0046   (14/40 below))
+    the plan
+      − row 1,           seeds  9:48: -0.1054 ± 0.0060 * (40/40 below)  -14.3 %   J 0.6333 against 0.7387   terms -0.0338 +0.0025 -0.0661 +0.0667 -0.0747
+          B_max 2.49 against 3.16, T_lost 66.8 against 105.6 s, T_span 6585 against 6478 s
+      − row 1,           seeds 49:80: -0.1064 ± 0.0084 * (32/32 below)  -14.3 %   J 0.6357 against 0.7421   terms -0.0337 +0.0025 -0.0646 +0.0667 -0.0772
+          B_max 2.50 against 3.19, T_lost 66.8 against 105.6 s, T_span 6598 against 6491 s
+      − row 8,           seeds  9:48: -0.0520 ± 0.0058 * (36/40 below)  -7.6 %   J 0.6333 against 0.6852   terms -0.0983 -0.0118 +0.0346 +0.0667 -0.0431
+          B_max 2.49 against 2.90, T_lost 66.8 against 179.9 s, T_span 6585 against 7095 s
+      − row 8,           seeds 49:80: -0.0456 ± 0.0049 * (32/32 below)  -6.7 %   J 0.6357 against 0.6813   terms -0.0982 -0.0118 +0.0375 +0.0667 -0.0398
+          B_max 2.50 against 2.89, T_lost 66.8 against 179.7 s, T_span 6598 against 7106 s
+    the best rule: K = 6, shares 17/17/17/17/17/17, gaps 15/15/15/15/15
+      − row 1,           seeds  9:48: -0.0859 ± 0.0062 * (40/40 below)  -11.6 %   J 0.6528 against 0.7387   terms -0.0388 +0.0020 -0.0374 +0.0500 -0.0617
+      − row 1,           seeds 49:80: -0.0830 ± 0.0078 * (31/32 below)  -11.2 %   J 0.6591 against 0.7421   terms -0.0386 +0.0019 -0.0356 +0.0500 -0.0607
+      − row 8,           seeds  9:48: -0.0324 ± 0.0054 * (31/40 below)  -4.7 %   J 0.6528 against 0.6852   terms -0.1033 -0.0124 +0.0633 +0.0500 -0.0301
+      − row 8,           seeds 49:80: -0.0222 ± 0.0065 * (23/32 below)  -3.3 %   J 0.6591 against 0.6813   terms -0.1031 -0.0123 +0.0665 +0.0500 -0.0233
+      the plan − it,      seeds  9:48: -0.0195 ± 0.0044 * (32/40 below)   terms +0.0050 +0.0005 -0.0287 +0.0167 -0.0130
+      the plan − it,      seeds 49:80: -0.0234 ± 0.0046 * (26/32 below)   terms +0.0049 +0.0005 -0.0290 +0.0167 -0.0165
+      of the plan's margin over row 1 on seeds 49:80 the rule gives 78.0 %
+    the earlier protocol's plan: K = 7, shares 27/19/17/9/10/10/8, gaps 15/15/15/15/16/15
+      − row 1,           seeds  9:48: -0.0894 ± 0.0065 * (40/40 below)  -12.1 %   J 0.6493 against 0.7387   terms -0.0411 +0.0025 -0.0457 +0.0667 -0.0718
+      − row 1,           seeds 49:80: -0.1006 ± 0.0087 * (32/32 below)  -13.6 %   J 0.6415 against 0.7421   terms -0.0411 +0.0025 -0.0490 +0.0667 -0.0797
+      − row 8,           seeds  9:48: -0.0359 ± 0.0063 * (32/40 below)  -5.2 %   J 0.6493 against 0.6852   terms -0.1056 -0.0118 +0.0550 +0.0667 -0.0403
+      − row 8,           seeds 49:80: -0.0397 ± 0.0057 * (29/32 below)  -5.8 %   J 0.6415 against 0.6813   terms -0.1055 -0.0118 +0.0531 +0.0667 -0.0422
+      the plan − it,      seeds  9:48: -0.0160 ± 0.0048 * (28/40 below)   terms +0.0073 -0.0000 -0.0204 +0.0000 -0.0028
+      the plan − it,      seeds 49:80: -0.0059 ± 0.0039   (20/32 below)   terms +0.0074 -0.0000 -0.0156 +0.0000 +0.0025
+    where B_max falls: the plan 539 to 1023 m (72 seeds); row 1 533 to 1009 m (72 seeds); row 8 535 to 999 m (72 seeds)
+    the time-ordered recorder, seeds 17:48 (default / time-ordered):
+      the plan         J 0.6336 / 0.6303 (-0.0033 ± 0.0004)   B_max 2.490 / 2.512 (+0.9 %, largest +3.0 %, smallest +0.00 %)   safety 0.2443 / 0.2445   proximity 0.0783 / 0.0749
+      row 1            J 0.7404 / 0.7326 (-0.0077 ± 0.0006)   B_max 3.171 / 3.194 (+0.7 %, largest +2.6 %, smallest +0.00 %)   safety 0.3106 / 0.3107   proximity 0.1541 / 0.1462
+        margin against row 1: -0.1067 ± 0.0073 / -0.1023 ± 0.0070; change +0.0044 ± 0.0006 *, 4.2 % of the margin
+      row 8            J 0.6865 / 0.6810 (-0.0055 ± 0.0006)   B_max 2.918 / 2.945 (+0.9 %, largest +3.3 %, smallest +0.00 %)   safety 0.2095 / 0.2096   proximity 0.1227 / 0.1171
+        margin against row 8: -0.0529 ± 0.0065 / -0.0507 ± 0.0062; change +0.0022 ± 0.0006 *, 4.2 % of the margin
+
+São Silvestre, p = 0.10   [d3_p01]
+  candidates: 4
+     J on seeds 1:8    9:16    17:48     9:48    49:80   K  largest gap   candidate
+              0.6378  0.6479  0.6535  0.6524  0.6552   7      382 s    chain row2_s20260928   [the earlier protocol's plan]   [REPORTED]
+              0.6456  0.6539  0.6595  0.6584     -     6       25 s    chain row1_s20260928   − the lowest, 9:48: +0.0060 ± 0.0050   (18/40 below)
+              0.6569  0.6616  0.6579  0.6586  0.6548   7      300 s    best rule (7 equal waves at 300 s)   − the lowest, 9:48: +0.0062 ± 0.0043   (12/40 below)
+              0.6494  0.6650  0.6705  0.6694     -     6      229 s    chain wc7014285714285714_s20260928   − the lowest, 9:48: +0.0170 ± 0.0055 * (14/40 below)
+  the plan reported: K = 7, shares 28/14/13/8/9/12/16, gaps 15/15/382/15/249/15   (chain row2_s20260928)
+    on seeds 9:48: J 0.6524 ± 0.0032, B_max 2.57, T_lost 95.1 s, T_span 7199 s
+    candidates not resolved worse than it on seeds 9:48: chain row1_s20260928 (+0.0060 ± 0.0050   (18/40 below)); best rule (7 equal waves at 300 s) (+0.0062 ± 0.0043   (12/40 below))
+    the plan
+      − thirds at 300 s, seeds  9:48: -0.0739 ± 0.0055 * (39/40 below)  -10.2 %   J 0.6524 against 0.7263   terms -0.0396 +0.0023 -0.0517 +0.0667 -0.0515
+          B_max 2.57 against 3.04, T_lost 95.1 against 140.6 s, T_span 7199 against 7099 s
+      − thirds at 300 s, seeds 49:80: -0.0735 ± 0.0068 * (32/32 below)  -10.1 %   J 0.6552 against 0.7287   terms -0.0398 +0.0023 -0.0503 +0.0667 -0.0525
+          B_max 2.60 against 3.07, T_lost 94.9 against 140.7 s, T_span 7212 against 7114 s
+    the best rule: K = 7, shares 14/14/14/14/14/14/14, gaps 300/300/300/300/300/300
+      − thirds at 300 s, seeds  9:48: -0.0677 ± 0.0050 * (40/40 below)  -9.3 %   J 0.6586 against 0.7263   terms -0.0431 +0.0281 -0.0474 +0.0667 -0.0719
+      − thirds at 300 s, seeds 49:80: -0.0739 ± 0.0074 * (30/32 below)  -10.1 %   J 0.6548 against 0.7287   terms -0.0432 +0.0281 -0.0481 +0.0667 -0.0775
+      the plan − it,      seeds  9:48: -0.0062 ± 0.0043   (28/40 below)   terms +0.0035 -0.0258 -0.0043 +0.0000 +0.0204
+      the plan − it,      seeds 49:80: +0.0004 ± 0.0051   (17/32 below)   terms +0.0034 -0.0258 -0.0022 +0.0000 +0.0250
+      of the plan's margin over thirds at 300 s on seeds 49:80 the rule gives 100.5 %
+    where B_max falls: the plan 535 to 1017 m (72 seeds); thirds at 300 s 537 to 1021 m (72 seeds)
+    the time-ordered recorder, seeds 17:48 (default / time-ordered):
+      the plan         J 0.6535 / 0.6510 (-0.0025 ± 0.0005)   B_max 2.579 / 2.615 (+1.4 %, largest +5.0 %, smallest +0.00 %)   safety 0.2172 / 0.2173   proximity 0.0867 / 0.0840
+      thirds at 300 s  J 0.7272 / 0.7203 (-0.0069 ± 0.0005)   B_max 3.051 / 3.073 (+0.7 %, largest +2.5 %, smallest +0.00 %)   safety 0.2684 / 0.2685   proximity 0.1384 / 0.1314
+        margin against thirds at 300 s: -0.0736 ± 0.0069 / -0.0692 ± 0.0069; change +0.0044 ± 0.0007 *, 6.0 % of the margin
+
+São Silvestre, p = 0.20   [d3_p02]
+  candidates: 6
+     J on seeds 1:8    9:16    17:48     9:48    49:80   K  largest gap   candidate
+              0.6187  0.6150  0.6170  0.6166  0.6162   7      400 s    best rule (7 equal waves at 400 s)   [REPORTED]
+              0.6290  0.6215  0.6373  0.6342     -     6      243 s    chain wc7014285714285714_s20260928   − the lowest, 9:48: +0.0175 ± 0.0037 * (8/40 below)
+              0.6330  0.6417  0.6490  0.6476  0.6395   5      209 s    chain row2_s20260928   [the earlier protocol's plan]   − the lowest, 9:48: +0.0309 ± 0.0045 * (5/40 below)
+              0.6487  0.6756  0.6762  0.6761     -     3      293 s    chain row2_s20261016   − the lowest, 9:48: +0.0595 ± 0.0053 * (1/40 below)
+              0.6649  0.6945  0.6966  0.6962     -     3       16 s    chain row2_s20261017   − the lowest, 9:48: +0.0795 ± 0.0053 * (0/40 below)
+              0.7117  0.7111  0.7015  0.7034     -     3       17 s    chain row1_s20260928   − the lowest, 9:48: +0.0868 ± 0.0046 * (0/40 below)
+  the plan reported: K = 7, shares 14/14/14/14/14/14/14, gaps 400/400/400/400/400/400   (best rule (7 equal waves at 400 s))
+    on seeds 9:48: J 0.6166 ± 0.0018, B_max 2.12, T_lost 100.1 s, T_span 8912 s
+    candidates not resolved worse than it on seeds 9:48: none
+    the plan
+      − thirds at 300 s, seeds  9:48: -0.0877 ± 0.0050 * (40/40 below)  -12.4 %   J 0.6166 against 0.7043   terms -0.0541 +0.0421 -0.0624 +0.0667 -0.0799
+          B_max 2.12 against 2.96, T_lost 100.1 against 162.4 s, T_span 8912 against 7100 s
+      − thirds at 300 s, seeds 49:80: -0.0850 ± 0.0055 * (32/32 below)  -12.1 %   J 0.6162 against 0.7012   terms -0.0542 +0.0419 -0.0608 +0.0667 -0.0785
+          B_max 2.13 against 2.96, T_lost 100.0 against 162.3 s, T_span 8922 against 7119 s
+    the earlier protocol's plan: K = 5, shares 41/16/10/10/23, gaps 15/209/15/17
+      − thirds at 300 s, seeds  9:48: -0.0568 ± 0.0063 * (38/40 below)  -8.1 %   J 0.6476 against 0.7043   terms -0.0217 -0.0079 -0.0389 +0.0333 -0.0217
+      − thirds at 300 s, seeds 49:80: -0.0617 ± 0.0045 * (32/32 below)  -8.8 %   J 0.6395 against 0.7012   terms -0.0218 -0.0079 -0.0384 +0.0333 -0.0269
+      the plan − it,      seeds  9:48: -0.0309 ± 0.0045 * (35/40 below)   terms -0.0324 +0.0499 -0.0235 +0.0333 -0.0583
+      the plan − it,      seeds 49:80: -0.0233 ± 0.0037 * (28/32 below)   terms -0.0324 +0.0498 -0.0224 +0.0333 -0.0516
+    where B_max falls: the plan 537 to 1019 m (72 seeds); thirds at 300 s 537 to 1019 m (72 seeds)
+    the time-ordered recorder, seeds 17:48 (default / time-ordered):
+      the plan         J 0.6170 / 0.6151 (-0.0019 ± 0.0003)   B_max 2.131 / 2.151 (+0.9 %, largest +3.9 %, smallest +0.00 %)   safety 0.1747 / 0.1748   proximity 0.0484 / 0.0465
+      thirds at 300 s  J 0.7059 / 0.7001 (-0.0057 ± 0.0007)   B_max 2.970 / 2.998 (+1.0 %, largest +3.6 %, smallest +0.00 %)   safety 0.2378 / 0.2378   proximity 0.1288 / 0.1231
+        margin against thirds at 300 s: -0.0888 ± 0.0057 / -0.0850 ± 0.0055; change +0.0038 ± 0.0007 *, 4.3 % of the margin
+
+São Silvestre, p = 0.30   [d3_p03]
+  candidates: 6
+     J on seeds 1:8    9:16    17:48     9:48    49:80   K  largest gap   candidate
+              0.5545  0.5601  0.5602  0.5602  0.5604   6      400 s    chain wc7014285714285714_s20260928   [REPORTED]
+              0.5911  0.5916  0.5869  0.5878  0.5866   7      400 s    best rule (7 equal waves at 400 s)   − the lowest, 9:48: +0.0276 ± 0.0029 * (2/40 below)
+              0.5858  0.5949  0.6106  0.6075  0.5986   4      400 s    chain row2_s20260928   [the earlier protocol's plan]   − the lowest, 9:48: +0.0473 ± 0.0049 * (1/40 below)
+              0.6103  0.6071  0.6155  0.6138     -     5      386 s    chain row2_s20261016   − the lowest, 9:48: +0.0536 ± 0.0044 * (1/40 below)
+              0.6465  0.6740  0.6645  0.6664     -     3      400 s    chain row2_s20261017   − the lowest, 9:48: +0.1062 ± 0.0052 * (0/40 below)
+              0.6944  0.7066  0.7176  0.7154     -     3       22 s    chain row1_s20260928   − the lowest, 9:48: +0.1552 ± 0.0066 * (0/40 below)
+  the plan reported: K = 6, shares 32/16/14/12/11/16, gaps 349/387/213/400/15   (chain wc7014285714285714_s20260928)
+    on seeds 9:48: J 0.5602 ± 0.0024, B_max 2.27, T_lost 118.9 s, T_span 7869 s
+    candidates not resolved worse than it on seeds 9:48: none
+    the plan
+      − thirds at 300 s, seeds  9:48: -0.1250 ± 0.0047 * (40/40 below)  -18.2 %   J 0.5602 against 0.6852   terms -0.0530 +0.0180 -0.0782 +0.0500 -0.0618
+          B_max 2.27 against 2.90, T_lost 118.9 against 179.9 s, T_span 7869 against 7095 s
+      − thirds at 300 s, seeds 49:80: -0.1209 ± 0.0055 * (32/32 below)  -17.7 %   J 0.5604 against 0.6813   terms -0.0530 +0.0181 -0.0771 +0.0500 -0.0590
+          B_max 2.28 against 2.89, T_lost 118.8 against 179.7 s, T_span 7885 against 7106 s
+    the best rule: K = 7, shares 14/14/14/14/14/14/14, gaps 400/400/400/400/400/400
+      − thirds at 300 s, seeds  9:48: -0.0974 ± 0.0052 * (40/40 below)  -14.2 %   J 0.5878 against 0.6852   terms -0.0620 +0.0422 -0.0613 +0.0667 -0.0830
+      − thirds at 300 s, seeds 49:80: -0.0947 ± 0.0049 * (32/32 below)  -13.9 %   J 0.5866 against 0.6813   terms -0.0619 +0.0421 -0.0615 +0.0667 -0.0800
+      the plan − it,      seeds  9:48: -0.0276 ± 0.0029 * (38/40 below)   terms +0.0090 -0.0243 -0.0168 -0.0167 +0.0212
+      the plan − it,      seeds 49:80: -0.0262 ± 0.0034 * (28/32 below)   terms +0.0089 -0.0240 -0.0156 -0.0167 +0.0211
+      of the plan's margin over thirds at 300 s on seeds 49:80 the rule gives 78.3 %
+    the earlier protocol's plan: K = 4, shares 38/23/17/22, gaps 400/400/15
+      − thirds at 300 s, seeds  9:48: -0.0778 ± 0.0053 * (40/40 below)  -11.3 %   J 0.6075 against 0.6852   terms -0.0263 +0.0052 -0.0459 +0.0167 -0.0274
+      − thirds at 300 s, seeds 49:80: -0.0827 ± 0.0053 * (32/32 below)  -12.1 %   J 0.5986 against 0.6813   terms -0.0264 +0.0052 -0.0461 +0.0167 -0.0320
+      the plan − it,      seeds  9:48: -0.0473 ± 0.0049 * (39/40 below)   terms -0.0267 +0.0128 -0.0323 +0.0333 -0.0344
+      the plan − it,      seeds 49:80: -0.0383 ± 0.0044 * (31/32 below)   terms -0.0265 +0.0129 -0.0310 +0.0333 -0.0269
+    where B_max falls: the plan 531 to 905 m (72 seeds); thirds at 300 s 535 to 999 m (72 seeds)
+    the time-ordered recorder, seeds 17:48 (default / time-ordered):
+      the plan         J 0.5602 / 0.5578 (-0.0025 ± 0.0003)   B_max 2.271 / 2.291 (+0.9 %, largest +2.9 %, smallest +0.00 %)   safety 0.1316 / 0.1317   proximity 0.0594 / 0.0568
+      thirds at 300 s  J 0.6865 / 0.6810 (-0.0055 ± 0.0006)   B_max 2.918 / 2.945 (+0.9 %, largest +3.3 %, smallest +0.00 %)   safety 0.2095 / 0.2096   proximity 0.1227 / 0.1171
+        margin against thirds at 300 s: -0.1263 ± 0.0054 / -0.1233 ± 0.0051; change +0.0030 ± 0.0006 *, 2.4 % of the margin
+
+calibrated field, São Silvestre, m = 0   [cen3]
+  candidates: 3
+     J on seeds 1:8    9:16    17:48     9:48    49:80   K  largest gap   candidate
+              0.6276  0.6480  0.6423  0.6435  0.6449   7       16 s    chain row1_s20260928   [the earlier protocol's plan]   [REPORTED]
+              0.6314  0.6496  0.6497  0.6496     -     7       16 s    chain row2_s20260928   − the lowest, 9:48: +0.0062 ± 0.0035   (17/40 below)
+              0.6522  0.6702  0.6521  0.6558  0.6644   7       15 s    best rule (7 equal waves at 15 s)   − the lowest, 9:48: +0.0123 ± 0.0030 * (7/40 below)
+  the plan reported: K = 7, shares 21/21/9/9/13/12/15, gaps 15/15/15/15/16/15   (chain row1_s20260928)
+    on seeds 9:48: J 0.6435 ± 0.0030, B_max 2.60, T_lost 53.9 s, T_span 6649 s
+    candidates not resolved worse than it on seeds 9:48: chain row2_s20260928 (+0.0062 ± 0.0035   (17/40 below))
+    the plan
+      − row 1,           seeds  9:48: -0.1153 ± 0.0059 * (40/40 below)  -15.2 %   J 0.6435 against 0.7588   terms -0.0424 +0.0023 -0.0626 +0.0667 -0.0793
+          B_max 2.60 against 3.29, T_lost 53.9 against 102.4 s, T_span 6649 against 6548 s
+      − row 1,           seeds 49:80: -0.1017 ± 0.0057 * (32/32 below)  -13.6 %   J 0.6449 against 0.7467   terms -0.0424 +0.0021 -0.0617 +0.0667 -0.0664
+          B_max 2.61 against 3.20, T_lost 53.9 against 102.5 s, T_span 6644 against 6552 s
+      − row 8,           seeds  9:48: -0.0382 ± 0.0051 * (34/40 below)  -5.6 %   J 0.6435 against 0.6817   terms -0.1086 -0.0119 +0.0479 +0.0667 -0.0322
+          B_max 2.60 against 2.91, T_lost 53.9 against 178.1 s, T_span 6649 against 7168 s
+      − row 8,           seeds 49:80: -0.0377 ± 0.0059 * (29/32 below)  -5.5 %   J 0.6449 against 0.6826   terms -0.1088 -0.0121 +0.0496 +0.0667 -0.0330
+          B_max 2.61 against 2.93, T_lost 53.9 against 178.4 s, T_span 6644 against 7171 s
+    the best rule: K = 7, shares 14/14/14/14/14/14/14, gaps 15/15/15/15/15/15
+      − row 1,           seeds  9:48: -0.1030 ± 0.0063 * (39/40 below)  -13.6 %   J 0.6558 against 0.7588   terms -0.0448 +0.0023 -0.0508 +0.0667 -0.0764
+      − row 1,           seeds 49:80: -0.0823 ± 0.0056 * (32/32 below)  -11.0 %   J 0.6644 against 0.7467   terms -0.0448 +0.0021 -0.0458 +0.0667 -0.0604
+      − row 8,           seeds  9:48: -0.0259 ± 0.0054 * (31/40 below)  -3.8 %   J 0.6558 against 0.6817   terms -0.1110 -0.0119 +0.0597 +0.0667 -0.0294
+      − row 8,           seeds 49:80: -0.0183 ± 0.0054 * (24/32 below)  -2.7 %   J 0.6644 against 0.6826   terms -0.1112 -0.0121 +0.0654 +0.0667 -0.0270
+      the plan − it,      seeds  9:48: -0.0123 ± 0.0030 * (33/40 below)   terms +0.0024 +0.0000 -0.0118 +0.0000 -0.0029
+      the plan − it,      seeds 49:80: -0.0194 ± 0.0036 * (26/32 below)   terms +0.0024 +0.0000 -0.0158 +0.0000 -0.0060
+      of the plan's margin over row 1 on seeds 49:80 the rule gives 80.9 %
+    where B_max falls: the plan 539 to 1011 m (72 seeds); row 1 531 to 1001 m (72 seeds); row 8 531 to 967 m (72 seeds)
+    the time-ordered recorder, seeds 17:48 (default / time-ordered):
+      the plan         J 0.6423 / 0.6438 (+0.0015 ± 0.0003)   B_max 2.598 / 2.610 (+0.5 %, largest +2.1 %, smallest +0.00 %)   safety 0.2568 / 0.2570   proximity 0.0859 / 0.0871
+      row 1            J 0.7575 / 0.7631 (+0.0056 ± 0.0009)   B_max 3.287 / 3.327 (+1.2 %, largest +4.8 %, smallest +0.00 %)   safety 0.3198 / 0.3201   proximity 0.1646 / 0.1700
+        margin against row 1: -0.1152 ± 0.0067 / -0.1193 ± 0.0070; change -0.0041 ± 0.0009 *, 3.6 % of the margin
+      row 8            J 0.6836 / 0.6865 (+0.0029 ± 0.0005)   B_max 2.925 / 2.949 (+0.8 %, largest +3.0 %, smallest +0.00 %)   safety 0.2099 / 0.2100   proximity 0.1202 / 0.1230
+        margin against row 8: -0.0413 ± 0.0054 / -0.0427 ± 0.0054; change -0.0014 ± 0.0005 *, 3.4 % of the margin
+
+calibrated field, pinch course, m = 0   [cen2]
+  candidates: 3
+     J on seeds 1:8    9:16    17:48     9:48    49:80   K  largest gap   candidate
+              0.6155  0.6291  0.6171  0.6195  0.6249   6       53 s    chain row2_s20260928   [the earlier protocol's plan]   [REPORTED]
+              0.6266  0.6698  0.6320  0.6396     -     5       18 s    chain row1_s20260928   − the lowest, 9:48: +0.0201 ± 0.0047 * (8/40 below)
+              0.6406  0.6711  0.6552  0.6584  0.6523   6       15 s    best rule (6 equal waves at 15 s)   − the lowest, 9:48: +0.0389 ± 0.0066 * (7/40 below)
+  the plan reported: K = 6, shares 37/7/9/8/9/31, gaps 15/15/53/16/15   (chain row2_s20260928)
+    on seeds 9:48: J 0.6195 ± 0.0038, B_max 4.31, T_lost 90.2 s, T_span 6818 s
+    candidates not resolved worse than it on seeds 9:48: none
+    the plan
+      − row 1,           seeds  9:48: -0.0943 ± 0.0066 * (39/40 below)  -13.2 %   J 0.6195 against 0.7138   terms -0.0173 +0.0024 -0.0689 +0.0500 -0.0606
+          B_max 4.31 against 5.41, T_lost 90.2 against 111.9 s, T_span 6818 against 6709 s
+      − row 1,           seeds 49:80: -0.0862 ± 0.0086 * (31/32 below)  -12.1 %   J 0.6249 against 0.7111   terms -0.0171 +0.0024 -0.0660 +0.0500 -0.0555
+          B_max 4.40 against 5.38, T_lost 90.5 against 112.0 s, T_span 6831 against 6722 s
+    the best rule: K = 6, shares 17/17/17/17/17/17, gaps 15/15/15/15/15
+      − row 1,           seeds  9:48: -0.0554 ± 0.0065 * (35/40 below)  -7.8 %   J 0.6584 against 0.7138   terms -0.0393 +0.0017 -0.0351 +0.0500 -0.0327
+      − row 1,           seeds 49:80: -0.0589 ± 0.0080 * (30/32 below)  -8.3 %   J 0.6523 against 0.7111   terms -0.0394 +0.0015 -0.0306 +0.0500 -0.0403
+      the plan − it,      seeds  9:48: -0.0389 ± 0.0066 * (33/40 below)   terms +0.0220 +0.0007 -0.0338 +0.0000 -0.0278
+      the plan − it,      seeds 49:80: -0.0273 ± 0.0060 * (26/32 below)   terms +0.0223 +0.0009 -0.0354 +0.0000 -0.0151
+      of the plan's margin over row 1 on seeds 49:80 the rule gives 68.3 %
+    where B_max falls: the plan 2269 to 4077 m (72 seeds); row 1 3739 to 4031 m (72 seeds)
+    the time-ordered recorder, seeds 17:48 (default / time-ordered):
+      the plan         J 0.6171 / 0.6181 (+0.0010 ± 0.0002)   B_max 4.268 / 4.287 (+0.4 %, largest +2.0 %, smallest +0.00 %)   safety 0.2278 / 0.2279   proximity 0.0822 / 0.0831
+      row 1            J 0.7119 / 0.7158 (+0.0038 ± 0.0007)   B_max 5.408 / 5.466 (+1.1 %, largest +4.1 %, smallest +0.00 %)   safety 0.2954 / 0.2955   proximity 0.1446 / 0.1483
+        margin against row 1: -0.0948 ± 0.0068 / -0.0977 ± 0.0070; change -0.0029 ± 0.0008 *, 3.0 % of the margin
+
+the original law (the control), São Silvestre, m = 0, the first paper's field   [control]
+  candidates: 3
+     J on seeds 1:8    9:16    17:48     9:48    49:80   K  largest gap   candidate
+              0.6492  0.6406  0.6554  0.6524  0.6571   7       16 s    chain row2_s20260928   [REPORTED]
+              0.6417  0.6546  0.6628  0.6612  0.6611   7       15 s    chain row1_s20260928   [the earlier protocol's plan]   − the lowest, 9:48: +0.0087 ± 0.0048   (18/40 below)
+              0.7011  0.6527  0.6862  0.6795  0.6828   7       15 s    best rule (7 equal waves at 15 s)   − the lowest, 9:48: +0.0271 ± 0.0058 * (9/40 below)
+  the plan reported: K = 7, shares 32/17/11/10/10/10/9, gaps 16/15/15/15/15/15   (chain row2_s20260928)
+    on seeds 9:48: J 0.6524 ± 0.0035, B_max 2.69, T_lost 73.3 s, T_span 6579 s
+    candidates not resolved worse than it on seeds 9:48: chain row1_s20260928 (+0.0087 ± 0.0048   (18/40 below))
+    the plan
+      − row 1,           seeds  9:48: -0.0859 ± 0.0057 * (40/40 below)  -11.6 %   J 0.6524 against 0.7384   terms -0.0423 +0.0027 -0.0403 +0.0667 -0.0728
+          B_max 2.69 against 3.41, T_lost 73.3 against 143.7 s, T_span 6579 against 6462 s
+      − row 1,           seeds 49:80: -0.0813 ± 0.0078 * (31/32 below)  -11.0 %   J 0.6571 against 0.7385   terms -0.0427 +0.0027 -0.0329 +0.0667 -0.0752
+          B_max 2.68 against 3.43, T_lost 73.0 against 144.0 s, T_span 6591 against 6474 s
+      − row 8,           seeds  9:48: +0.0383 ± 0.0076 * (6/40 below)  +6.2 %   J 0.6524 against 0.6141   terms -0.0481 -0.0117 +0.1072 +0.0667 -0.0758
+          B_max 2.69 against 3.43, T_lost 73.3 against 153.3 s, T_span 6579 against 7081 s
+      − row 8,           seeds 49:80: +0.0559 ± 0.0058 * (0/32 below)  +9.3 %   J 0.6571 against 0.6013   terms -0.0485 -0.0117 +0.1116 +0.0667 -0.0621
+          B_max 2.68 against 3.32, T_lost 73.0 against 153.8 s, T_span 6591 against 7095 s
+    the best rule: K = 7, shares 14/14/14/14/14/14/14, gaps 15/15/15/15/15/15
+      − row 1,           seeds  9:48: -0.0588 ± 0.0067 * (36/40 below)  -8.0 %   J 0.6795 against 0.7384   terms -0.0480 +0.0024 -0.0289 +0.0667 -0.0510
+      − row 1,           seeds 49:80: -0.0557 ± 0.0066 * (30/32 below)  -7.5 %   J 0.6828 against 0.7385   terms -0.0482 +0.0024 -0.0251 +0.0667 -0.0515
+      − row 8,           seeds  9:48: +0.0654 ± 0.0071 * (3/40 below)  +10.7 %   J 0.6795 against 0.6141   terms -0.0538 -0.0120 +0.1185 +0.0667 -0.0540
+      − row 8,           seeds 49:80: +0.0815 ± 0.0056 * (0/32 below)  +13.6 %   J 0.6828 against 0.6013   terms -0.0540 -0.0120 +0.1194 +0.0667 -0.0385
+      the plan − it,      seeds  9:48: -0.0271 ± 0.0058 * (31/40 below)   terms +0.0057 +0.0003 -0.0113 +0.0000 -0.0218
+      the plan − it,      seeds 49:80: -0.0256 ± 0.0050 * (26/32 below)   terms +0.0055 +0.0003 -0.0078 +0.0000 -0.0236
+      of the plan's margin over row 1 on seeds 49:80 the rule gives 68.5 %
+    the earlier protocol's plan: K = 7, shares 30/13/13/13/12/12/8, gaps 15/15/15/15/15/15
+      − row 1,           seeds  9:48: -0.0772 ± 0.0069 * (39/40 below)  -10.5 %   J 0.6612 against 0.7384   terms -0.0444 +0.0028 -0.0351 +0.0667 -0.0672
+      − row 1,           seeds 49:80: -0.0774 ± 0.0075 * (31/32 below)  -10.5 %   J 0.6611 against 0.7385   terms -0.0446 +0.0028 -0.0289 +0.0667 -0.0733
+      − row 8,           seeds  9:48: +0.0470 ± 0.0070 * (7/40 below)  +7.7 %   J 0.6612 against 0.6141   terms -0.0502 -0.0117 +0.1124 +0.0667 -0.0702
+      − row 8,           seeds 49:80: +0.0598 ± 0.0063 * (1/32 below)  +10.0 %   J 0.6611 against 0.6013   terms -0.0504 -0.0117 +0.1156 +0.0667 -0.0603
+      the plan − it,      seeds  9:48: -0.0087 ± 0.0048   (22/40 below)   terms +0.0021 -0.0000 -0.0052 +0.0000 -0.0056
+      the plan − it,      seeds 49:80: -0.0040 ± 0.0046   (19/32 below)   terms +0.0019 -0.0000 -0.0040 +0.0000 -0.0019
+    where B_max falls: the plan 535 to 1019 m (72 seeds); row 1 539 to 1027 m (72 seeds); row 8 531 to 1027 m (72 seeds)
+    the time-ordered recorder, seeds 17:48 (default / time-ordered):
+      the plan         J 0.6554 / 0.6545 (-0.0009 ± 0.0003)   B_max 2.722 / 2.742 (+0.8 %, largest +3.4 %, smallest +0.00 %)   safety 0.2757 / 0.2760   proximity 0.0827 / 0.0815
+      row 1            J 0.7456 / 0.7443 (-0.0012 ± 0.0007)   B_max 3.458 / 3.491 (+1.0 %, largest +4.5 %, smallest +0.00 %)   safety 0.3172 / 0.3176   proximity 0.1585 / 0.1569
+        margin against row 1: -0.0902 ± 0.0067 / -0.0899 ± 0.0069; change +0.0003 ± 0.0008, 0.4 % of the margin
+      row 8            J 0.6175 / 0.6162 (-0.0013 ± 0.0007)   B_max 3.454 / 3.491 (+1.1 %, largest +3.1 %, smallest +0.00 %)   safety 0.1691 / 0.1691   proximity 0.1585 / 0.1571
+        margin against row 8: +0.0378 ± 0.0093 / +0.0383 ± 0.0091; change +0.0004 ± 0.0008, 1.1 % of the margin
+
+the two-lap course, m = 0   [loop]
+  candidates: 3
+     J on seeds 1:8    9:16    17:48     9:48    49:80   K  largest gap   candidate
+              0.6633  0.6733  0.6770  0.6762  0.6678   6       16 s    chain row1_s20260928   [REPORTED]
+              0.6574  0.6872  0.6760  0.6783  0.6699   7      113 s    chain row2_s20260928   [the earlier protocol's plan]   − the lowest, 9:48: +0.0021 ± 0.0055   (19/40 below)
+              0.6779  0.7088  0.6927  0.6959  0.6973   6       15 s    best rule (6 equal waves at 15 s)   − the lowest, 9:48: +0.0197 ± 0.0055 * (12/40 below)
+  the plan reported: K = 6, shares 37/18/11/14/9/12, gaps 15/15/15/16/15   (chain row1_s20260928)
+    on seeds 9:48: J 0.6762 ± 0.0038, B_max 2.66, T_lost 90.0 s, T_span 6438 s
+    candidates not resolved worse than it on seeds 9:48: chain row2_s20260928 (+0.0021 ± 0.0055   (19/40 below))
+    the plan
+      − row 1,           seeds  9:48: -0.0965 ± 0.0085 * (39/40 below)  -12.5 %   J 0.6762 against 0.7727   terms -0.0277 +0.0020 -0.0415 +0.0500 -0.0792
+          B_max 2.66 against 3.27, T_lost 90.0 against 122.8 s, T_span 6438 against 6355 s
+      − row 1,           seeds 49:80: -0.1145 ± 0.0086 * (32/32 below)  -14.6 %   J 0.6678 against 0.7823   terms -0.0277 +0.0019 -0.0442 +0.0500 -0.0944
+          B_max 2.61 against 3.33, T_lost 90.2 against 123.0 s, T_span 6440 against 6361 s
+    the best rule: K = 6, shares 17/17/17/17/17/17, gaps 15/15/15/15/15
+      − row 1,           seeds  9:48: -0.0768 ± 0.0089 * (38/40 below)  -9.9 %   J 0.6959 against 0.7727   terms -0.0330 +0.0018 -0.0299 +0.0500 -0.0657
+      − row 1,           seeds 49:80: -0.0850 ± 0.0099 * (29/32 below)  -10.9 %   J 0.6973 against 0.7823   terms -0.0329 +0.0017 -0.0328 +0.0500 -0.0710
+      the plan − it,      seeds  9:48: -0.0197 ± 0.0055 * (28/40 below)   terms +0.0053 +0.0002 -0.0117 +0.0000 -0.0135
+      the plan − it,      seeds 49:80: -0.0295 ± 0.0053 * (27/32 below)   terms +0.0051 +0.0001 -0.0114 +0.0000 -0.0234
+      of the plan's margin over row 1 on seeds 49:80 the rule gives 74.2 %
+    the earlier protocol's plan: K = 7, shares 31/13/11/10/12/11/12, gaps 15/15/113/17/15/15
+      − row 1,           seeds  9:48: -0.0944 ± 0.0077 * (39/40 below)  -12.2 %   J 0.6783 against 0.7727   terms -0.0267 +0.0046 -0.0581 +0.0667 -0.0809
+      − row 1,           seeds 49:80: -0.1124 ± 0.0099 * (32/32 below)  -14.4 %   J 0.6699 against 0.7823   terms -0.0268 +0.0045 -0.0631 +0.0667 -0.0936
+      the plan − it,      seeds  9:48: -0.0021 ± 0.0055   (21/40 below)   terms -0.0010 -0.0026 +0.0165 -0.0167 +0.0017
+      the plan − it,      seeds 49:80: -0.0021 ± 0.0042   (16/32 below)   terms -0.0009 -0.0026 +0.0189 -0.0167 -0.0008
+    where B_max falls: the plan 539 to 1015 m (72 seeds); row 1 543 to 1005 m (72 seeds)
+    the time-ordered recorder, seeds 17:48 (default / time-ordered):
+      the plan         J 0.6770 / 0.6761 (-0.0008 ± 0.0004)   B_max 2.656 / 2.673 (+0.6 %, largest +3.1 %, smallest +0.00 %)   safety 0.2643 / 0.2645   proximity 0.1024 / 0.1014
+      row 1            J 0.7770 / 0.7760 (-0.0010 ± 0.0009)   B_max 3.288 / 3.316 (+0.8 %, largest +3.2 %, smallest +0.00 %)   safety 0.3058 / 0.3060   proximity 0.1853 / 0.1841
+        margin against row 1: -0.1000 ± 0.0100 / -0.0998 ± 0.0095; change +0.0002 ± 0.0010, 0.2 % of the margin
+
+8 of 8 selections are final. Written: records/selection_plans.tsv

@@ -1,0 +1,16 @@
+================================================================================================
+window counts: calibrated field (centred33), variable, row1 = WaveConfig(K=3, q=[0.333, 0.667], g=[1.0, 1.0]s), started 2026-12-05T15:11:29.158
+  from journal_score_r2_rows_variable_centred_row_1.tsv
+start zone x_start = 500 m; κ_loop = 1; window speed harmonic; α = (0.2500, 0.1500, 0.3000, 0.1000, 0.2000); K_max = 7; T_max = 10800 s
+================================================================================================
+reference (K=1): T_lost 313.62 s, T_span 6730.9 s
+seed   B_max  at (m)  in zone | hard: beyond, zone | mild: beyond, zone | bottleneck | journal
+   1   5.596    3911    1.337 |  1797   232       |  4699   250       | yes        | identical
+   2   6.150    3943    1.541 |  1937   228       |  4599   250       | yes        | identical
+   3   5.550    4049    1.336 |  1751   224       |  4546   250       | yes        | identical
+   4   5.108    3941    1.400 |  1881   235       |  4604   250       | yes        | identical
+   5   6.012    3981    1.282 |  1902   218       |  4711   250       | yes        | identical
+   6   5.987    3991    1.268 |  1852   225       |  4711   250       | yes        | identical
+   7   5.226    3893    1.472 |  1736   234       |  4551   250       | yes        | identical
+   8   5.966    3977    1.495 |  1754   235       |  4526   250       | yes        | identical
+candidates every 2 m: 4750 beyond the zone, 250 inside it; finished 2026-12-05T15:20:56.074

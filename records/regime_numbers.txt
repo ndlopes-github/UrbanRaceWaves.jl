@@ -1,0 +1,16 @@
+K = 1: J at 15 s 0.8971 ± 0.0118, B_max 3.519
+K = 2: J at 15 s 0.8017 ± 0.0134, B_max 3.527; at 400 s 0.8107; J rises 0.0023 per 100 s of gap; B_max 3.527–3.527 over the gaps; largest move of a weighted term but the span and the waves 1.2e-06
+K = 3: J at 15 s 0.7378 ± 0.0064, B_max 3.178; at 400 s 0.7557; J rises 0.0046 per 100 s of gap; B_max 3.178–3.178 over the gaps; largest move of a weighted term but the span and the waves 1.1e-05
+K = 4: J at 15 s 0.7155 ± 0.0093, B_max 3.116; at 400 s 0.7424; J rises 0.0070 per 100 s of gap; B_max 3.116–3.116 over the gaps; largest move of a weighted term but the span and the waves 2.3e-05
+K = 5: J at 15 s 0.6755 ± 0.0096, B_max 2.813; at 400 s 0.7112; J rises 0.0093 per 100 s of gap; B_max 2.813–2.813 over the gaps; largest move of a weighted term but the span and the waves 5.1e-05
+K = 6: J at 15 s 0.6552 ± 0.0078, B_max 2.649; at 400 s 0.6998; J rises 0.0116 per 100 s of gap; B_max 2.649–2.649 over the gaps; largest move of a weighted term but the span and the waves 8.4e-05
+K = 7: J at 15 s 0.6508 ± 0.0152, B_max 2.601; at 400 s 0.7044; J rises 0.0139 per 100 s of gap; B_max 2.601–2.601 over the gaps; largest move of a weighted term but the span and the waves 1.4e-04
+lowest J: K = 7 at 15 s, 0.6508
+K = 2 minus K = 1 at 15 s: -0.0954
+K = 3 minus K = 2 at 15 s: -0.0639
+K = 4 minus K = 3 at 15 s: -0.0223
+K = 5 minus K = 4 at 15 s: -0.0401
+K = 6 minus K = 5 at 15 s: -0.0203
+K = 7 minus K = 6 at 15 s: -0.0043
+K of the lowest J at each gap: 15 s: 7; 30 s: 7; 60 s: 7; 90 s: 7; 120 s: 7; 180 s: 7; 240 s: 6; 300 s: 6; 400 s: 6
+time lost per runner at 15 s: 287.1, 151.2, 104.7, 83.0, 69.9, 60.8, 54.9 s for K = 1, ..., 7; its largest move along the gaps against 15 s, for any K: 0.15 s on a seed, 0.12 s in the mean over the seeds

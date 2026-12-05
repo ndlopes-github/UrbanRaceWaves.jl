@@ -1,0 +1,11 @@
+==============================================================================
+step check p02 at dt = 0.2, started 2026-12-05T14:40:12.360
+  plan:       WaveConfig(K=7, q=[0.143, 0.286, 0.429, 0.571, 0.714, 0.857], g=[400.0, 400.0, 400.0, 400.0, 400.0, 400.0]s)   (from journal_score_rules_d3_p02_K7.tsv)
+  comparator: WaveConfig(K=3, q=[0.333, 0.667], g=[300.0, 300.0]s)   (from journal_score_r2_inscenario_p02.tsv)
+  dt = 0.4, seed 1, against the journals: plan bit-identical, comparator bit-identical   [3.4 min]
+  dt = 0.20 reference: T_lost 287.772 s (287.624 at 0.4), T_span 6455.9 s (6455.6)   [2.1 min]
+  dt = 0.20, seeds 1:8: plan J 0.6205, comparator J 0.7033   [18.0 min]
+  margin, plan − comparator, seeds 1:8: -0.0802 ± 0.0115 at dt = 0.4; -0.0829 ± 0.0110 at dt = 0.20
+  change in the margin: -0.00267 ± 0.00130, -3.3 % of the margin; plan J +0.00176, comparator J +0.00443
+  RESULT p02 dt=0.20 margin0.4 -0.08019 0.01150 margin0.20 -0.08286 0.01096 change -0.00267 0.00130
+finished 2026-12-05T15:03:40.275

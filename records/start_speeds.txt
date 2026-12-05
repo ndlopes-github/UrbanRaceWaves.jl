@@ -1,0 +1,25 @@
+The waves' start speeds (m/s), the original's field with the pacing types, N = 10000, no mixing
+
+one wave
+  seed 1   enriched law: 2.8676   original law: 2.8467
+  seed 2   enriched law: 2.8634   original law: 2.8388
+  seed 3   enriched law: 2.8690   original law: 2.8456
+  seed 4   enriched law: 2.8610   original law: 2.8411
+  seed 5   enriched law: 2.8767   original law: 2.8532
+  seed 6   enriched law: 2.8686   original law: 2.8433
+  seed 7   enriched law: 2.8616   original law: 2.8423
+  seed 8   enriched law: 2.8734   original law: 2.8484
+  enriched law, first replicate: 2.87; largest difference from it over the eight: 0.009
+  original law, first replicate: 2.85; largest difference from it over the eight: 0.008
+
+three equal waves
+  seed 1   enriched law: 3.5169 2.8678 2.3442   original law: 3.5117 2.8468 2.3203
+  seed 2   enriched law: 3.5134 2.8634 2.3468   original law: 3.5052 2.8389 2.3107
+  seed 3   enriched law: 3.5241 2.8691 2.3454   original law: 3.5137 2.8456 2.3103
+  seed 4   enriched law: 3.5294 2.8611 2.3450   original law: 3.5154 2.8411 2.3156
+  seed 5   enriched law: 3.5117 2.8768 2.3607   original law: 3.5040 2.8533 2.3242
+  seed 6   enriched law: 3.5247 2.8686 2.3517   original law: 3.5141 2.8434 2.3157
+  seed 7   enriched law: 3.5145 2.8617 2.3469   original law: 3.5039 2.8425 2.3187
+  seed 8   enriched law: 3.5215 2.8735 2.3658   original law: 3.5105 2.8484 2.3297
+  enriched law, first replicate: 3.52, 2.87, 2.34; largest difference from it over the eight: 0.022
+  original law, first replicate: 3.51, 2.85, 2.32; largest difference from it over the eight: 0.010

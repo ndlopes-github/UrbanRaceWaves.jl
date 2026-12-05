@@ -1,0 +1,29 @@
+The envelope of the records under the paper's model and settings: 458 journals, 81643 evaluations, 80966 of them inside Θ (K ≤ 7, 15 ≤ g ≤ 400 s).
+T_max = 10 800 s. A term is normalized by its value at the K = 1 reference of its scenario.
+
+São Silvestre course: 77095 evaluations, 76580 inside Θ
+   largest span inside Θ: 9004 s (K = 7, gaps 400/400/400/400/400/400)
+   largest span less the sum of the gaps: 6701 s inside Θ, 6701 s over all
+   all: time-lost ratio 0.149 to 1.025 (largest at K = 2, gaps 15)
+   all: span ratio 0.989 to 1.580
+   all: safety ratio 0.345 to 1.193 (largest at K = 3, gaps 300/300)
+   all: proximity ratio 0.097 to 1.639 (largest at K = 1, gaps -)
+
+pinch course: 2330 evaluations, 2249 inside Θ
+   largest span inside Θ: 9158 s (K = 7, gaps 400/400/400/400/400/400)
+   largest span less the sum of the gaps: 6808 s inside Θ, 6813 s over all
+   all: time-lost ratio 0.176 to 1.008 (largest at K = 1, gaps -)
+   all: span ratio 0.986 to 1.361
+   all: safety ratio 0.672 to 1.092 (largest at K = 3, gaps 1/1)
+   all: proximity ratio 0.251 to 1.147 (largest at K = 2, gaps 233)
+
+two-lap course: 2218 evaluations, 2137 inside Θ
+   largest span inside Θ: 8778 s (K = 7, gaps 400/400/400/400/400/400)
+   largest span less the sum of the gaps: 6422 s inside Θ, 6422 s over all
+   all: time-lost ratio 0.263 to 1.003 (largest at K = 1, gaps -)
+   all: span ratio 0.984 to 1.370
+   all: safety ratio 0.752 to 1.665 (largest at K = 7, gaps 300/300/300/300/300/300)
+   all: proximity ratio 0.314 to 3.981 (largest at K = 7, gaps 300/300/300/300/300/300)
+
+over the three courses: largest span inside Θ 9158 s; largest span less the gaps 6808 s inside Θ and 6813 s over all, so with six gaps of 400 s no span above about 9213 s is expected;
+  a horizon of 9000 s would bind for gaps summing to more than about 2187 s.

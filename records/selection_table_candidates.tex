@@ -1,0 +1,48 @@
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & & largest & \multicolumn{4}{c}{mean of $J$ on seeds} \\
+\cmidrule(l){4-7}
+Candidate & $K$ & gap (s) & $1,\dots,8$ & $9,\dots,16$ & $9,\dots,48$ & $49,\dots,80$ \\
+\midrule
+\multicolumn{7}{@{}l}{S\~ao Silvestre, $m=0$} \\
+\quad $K=7$ held, from $7$ equal waves, closed\,\textsuperscript{r} & $7$ & $16$ & $0.6386$ & $0.6319$ & $0.6333$ & $0.6357$ \\
+\quad chain, $300$~s start & $7$ & $16$ & $0.6368$ & $0.6364$ & $0.6350$ & -- \\
+\quad chain, from $6$ equal waves, closed & $7$ & $15$ & $0.6368$ & $0.6354$ & $0.6424$ & -- \\
+\quad chain, closed start & $7$ & $16$ & $0.6381$ & $0.6449$ & $0.6443$ & -- \\
+\quad $K=6$ held, from $6$ equal waves, closed & $6$ & $17$ & $0.6446$ & $0.6438$ & $0.6455$ & -- \\
+\quad chain, from $2$ equal waves, closed & $7$ & $16$ & $0.6302$ & $0.6439$ & $0.6493$ & $0.6415$ \\
+\quad best rule ($6$ equal waves at $15$~s) & $6$ & $15$ & $0.6603$ & $0.6548$ & $0.6528$ & $0.6591$ \\
+\quad $K=7$ held, $300$~s start & $7$ & $300$ & $0.6603$ & $0.6572$ & $0.6571$ & -- \\
+\quad $K=5$ held, from $5$ equal waves, closed & $5$ & $15$ & $0.6757$ & $0.6542$ & $0.6686$ & -- \\
+\quad $K=5$ held, $300$~s start & $5$ & $400$ & $0.6703$ & $0.6587$ & $0.6696$ & -- \\
+\quad $K=6$ held, $300$~s start & $6$ & $316$ & $0.6757$ & $0.6759$ & $0.6738$ & -- \\
+\quad $K=4$ held, from $4$ equal waves, closed & $4$ & $18$ & $0.6691$ & $0.6743$ & $0.6748$ & -- \\
+\quad $K=4$ held, $300$~s start & $4$ & $152$ & $0.6851$ & $0.6944$ & $0.6849$ & -- \\
+\quad $K=3$ held, from $3$ equal waves, closed & $3$ & $18$ & $0.6969$ & $0.7007$ & $0.7012$ & -- \\
+\quad $K=3$ held, $300$~s start & $3$ & $96$ & $0.7145$ & $0.7099$ & $0.7169$ & -- \\
+\quad $K=2$ held, from $2$ equal waves, closed & $2$ & $24$ & $0.7631$ & $0.7566$ & $0.7682$ & -- \\
+\quad $K=2$ held, $300$~s start & $2$ & $103$ & $0.7637$ & $0.7633$ & $0.7730$ & -- \\
+\midrule
+\multicolumn{7}{@{}l}{S\~ao Silvestre, $p=0.10$} \\
+\quad chain, $300$~s start\,\textsuperscript{r} & $7$ & $382$ & $0.6378$ & $0.6479$ & $0.6524$ & $0.6552$ \\
+\quad chain, closed start & $6$ & $25$ & $0.6456$ & $0.6539$ & $0.6584$ & -- \\
+\quad best rule ($7$ equal waves at $300$~s) & $7$ & $300$ & $0.6569$ & $0.6616$ & $0.6586$ & $0.6548$ \\
+\quad chain, from the best rule & $6$ & $229$ & $0.6494$ & $0.6650$ & $0.6694$ & -- \\
+\midrule
+\multicolumn{7}{@{}l}{S\~ao Silvestre, $p=0.20$} \\
+\quad best rule ($7$ equal waves at $400$~s)\,\textsuperscript{r} & $7$ & $400$ & $0.6187$ & $0.6150$ & $0.6166$ & $0.6162$ \\
+\quad chain, from the best rule & $6$ & $243$ & $0.6290$ & $0.6215$ & $0.6342$ & -- \\
+\quad chain, $300$~s start & $5$ & $209$ & $0.6330$ & $0.6417$ & $0.6476$ & $0.6395$ \\
+\quad chain, $300$~s start, second seed & $3$ & $293$ & $0.6487$ & $0.6756$ & $0.6761$ & -- \\
+\quad chain, $300$~s start, third seed & $3$ & $16$ & $0.6649$ & $0.6945$ & $0.6962$ & -- \\
+\quad chain, closed start & $3$ & $17$ & $0.7117$ & $0.7111$ & $0.7034$ & -- \\
+\midrule
+\multicolumn{7}{@{}l}{S\~ao Silvestre, $p=0.30$} \\
+\quad chain, from the best rule\,\textsuperscript{r} & $6$ & $400$ & $0.5545$ & $0.5601$ & $0.5602$ & $0.5604$ \\
+\quad best rule ($7$ equal waves at $400$~s) & $7$ & $400$ & $0.5911$ & $0.5916$ & $0.5878$ & $0.5866$ \\
+\quad chain, $300$~s start & $4$ & $400$ & $0.5858$ & $0.5949$ & $0.6075$ & $0.5986$ \\
+\quad chain, $300$~s start, second seed & $5$ & $386$ & $0.6103$ & $0.6071$ & $0.6138$ & -- \\
+\quad chain, $300$~s start, third seed & $3$ & $400$ & $0.6465$ & $0.6740$ & $0.6664$ & -- \\
+\quad chain, closed start & $3$ & $22$ & $0.6944$ & $0.7066$ & $0.7154$ & -- \\
+\bottomrule
+\end{tabular}

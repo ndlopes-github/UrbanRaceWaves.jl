@@ -1,0 +1,11 @@
+==============================================================================
+step check cen2 at dt = 0.2, started 2026-12-05T15:07:26.904
+  plan:       WaveConfig(K=6, q=[0.366, 0.435, 0.53, 0.607, 0.693], g=[15.0, 15.4, 53.3, 16.4, 15.0]s)   (from journal_enriched_variable_p00_ramp0.5_fade0.01_line_median_lambda0_reach5.5_taper2.5_paced0.031_centred33_zone500_o1114_hmean_chain_row2_s20260928.tsv)
+  comparator: WaveConfig(K=3, q=[0.333, 0.667], g=[1.0, 1.0]s), with its printed mixture   (from journal_score_r2_rows_variable_centred_row_1.tsv)
+  dt = 0.4, seed 1, against the journals: plan bit-identical, comparator bit-identical   [3.3 min]
+  dt = 0.20 reference: T_lost 313.789 s (313.619 at 0.4), T_span 6731.0 s (6730.9)   [2.0 min]
+  dt = 0.20, seeds 1:8: plan J 0.6220, comparator J 0.7409   [28.6 min]
+  margin, plan − comparator, seeds 1:8: -0.1141 ± 0.0124 at dt = 0.4; -0.1189 ± 0.0133 at dt = 0.20
+  change in the margin: -0.00476 ± 0.00185, -4.2 % of the margin; plan J +0.00642, comparator J +0.01118
+  RESULT cen2 dt=0.20 margin0.4 -0.11414 0.01239 margin0.20 -0.11889 0.01327 change -0.00476 0.00185
+finished 2026-12-05T15:41:17.278

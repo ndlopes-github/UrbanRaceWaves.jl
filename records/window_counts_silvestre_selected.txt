@@ -1,0 +1,16 @@
+================================================================================================
+window counts: calibrated field (centred33), silvestre, selected = WaveConfig(K=7, q=[0.212, 0.425, 0.52, 0.609, 0.735, 0.853], g=[15.0, 15.4, 15.0, 15.0, 15.8, 15.0]s), started 2026-12-05T14:57:17.701
+  from journal_enriched_silvestre_p00_ramp0.5_fade0.01_line_median_lambda0_reach5.5_taper2.5_paced0.031_centred33_zone500_o1114_hmean_chain_row1_s20260928.tsv
+start zone x_start = 500 m; κ_loop = 1; window speed harmonic; α = (0.2500, 0.1500, 0.3000, 0.1000, 0.2000); K_max = 7; T_max = 10800 s
+================================================================================================
+reference (K=1): T_lost 286.04 s, T_span 6534.8 s
+seed   B_max  at (m)  in zone | hard: beyond, zone | mild: beyond, zone | bottleneck | journal
+   1   2.599     619    1.893 |  2006   170       |  3488   250       | yes        | identical
+   2   2.415     643    1.677 |  1925   147       |  3485   250       | yes        | identical
+   3   2.524     567    1.565 |  2155   125       |  3589   250       | yes        | identical
+   4   2.542     567    1.704 |  1859   197       |  3506   250       | yes        | identical
+   5   2.576     665    1.584 |  2096   136       |  3487   250       | yes        | identical
+   6   2.486     755    1.644 |  2220   138       |  3488   250       | yes        | identical
+   7   2.364     837    1.663 |  1917   128       |  3506   250       | yes        | identical
+   8   2.633     971    1.841 |  1949   141       |  3533   250       | yes        | identical
+candidates every 2 m: 4750 beyond the zone, 250 inside it; finished 2026-12-05T15:07:08.473

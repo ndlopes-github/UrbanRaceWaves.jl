@@ -13,18 +13,18 @@ Chains: seed 20260928. row1 is the closed start, row2 the 300 s start.
             J 1:8 0.6302 ± 0.0052   9:16 0.6439 ± 0.0069   terms 1:8 0.0504 0.1536 0.2586 0.1000 0.0676   B_max 2.37  T_lost 58.0  T_span 6611
     equal6  K = 7  shares 20/26/13/14/8/8/12  gaps 15/15/15/15/15/15  (874 evaluations)
             J 1:8 0.6368 ± 0.0039   9:16 0.6354 ± 0.0049   terms 1:8 0.0513 0.1535 0.2640 0.1000 0.0678   B_max 2.38  T_lost 59.1  T_span 6608
-    reported plan: the chain from equal2
-      row1    − reported   1:8 +0.0079 ± 0.0031 * (1/8 below)   9:16 +0.0010 ± 0.0061   (4/8 below)
-      row2    − reported   1:8 +0.0066 ± 0.0081   (4/8 below)   9:16 -0.0075 ± 0.0091   (5/8 below)
-      equal6  − reported   1:8 +0.0065 ± 0.0046   (3/8 below)   9:16 -0.0085 ± 0.0084   (6/8 below)
-    row 1            J 1:8 0.7372 ± 0.0042   9:16 0.7320 ± 0.0108   reported − it: 1:8 -0.1070 ± 0.0075 * (8/8 below)   9:16 -0.0881 ± 0.0118 * (8/8 below)
-    row 2            J 1:8 0.7505 ± 0.0042   9:16 0.7459 ± 0.0108   reported − it: 1:8 -0.1203 ± 0.0075 * (8/8 below)   9:16 -0.1020 ± 0.0118 * (8/8 below)
-    row 3            J 1:8 0.7579 ± 0.0157   9:16 0.7656 ± 0.0071   reported − it: 1:8 -0.1277 ± 0.0179 * (8/8 below)   9:16 -0.1217 ± 0.0117 * (8/8 below)
-    row 4            J 1:8 0.7348 ± 0.0113   9:16 0.7415 ± 0.0059   reported − it: 1:8 -0.1046 ± 0.0129 * (8/8 below)   9:16 -0.0976 ± 0.0094 * (8/8 below)
-    row 5            J 1:8 0.7193 ± 0.0101   9:16 0.7275 ± 0.0067   reported − it: 1:8 -0.0891 ± 0.0121 * (8/8 below)   9:16 -0.0836 ± 0.0111 * (8/8 below)
-    row 6            J 1:8 0.7886 ± 0.0142   9:16 0.8090 ± 0.0078   reported − it: 1:8 -0.1584 ± 0.0133 * (8/8 below)   9:16 -0.1651 ± 0.0111 * (8/8 below)
-    row 7            J 1:8 0.7128 ± 0.0087   9:16 0.7194 ± 0.0090   reported − it: 1:8 -0.0826 ± 0.0107 * (8/8 below)   9:16 -0.0755 ± 0.0130 * (8/8 below)
-    row 8            J 1:8 0.6755 ± 0.0096   9:16 0.6801 ± 0.0096   reported − it: 1:8 -0.0453 ± 0.0119 * (7/8 below)   9:16 -0.0362 ± 0.0139 * (7/8 below)
+    best chain on seeds 1:8: the chain from equal2
+      row1    − best chain 1:8 +0.0079 ± 0.0031 * (1/8 below)   9:16 +0.0010 ± 0.0061   (4/8 below)
+      row2    − best chain 1:8 +0.0066 ± 0.0081   (4/8 below)   9:16 -0.0075 ± 0.0091   (5/8 below)
+      equal6  − best chain 1:8 +0.0065 ± 0.0046   (3/8 below)   9:16 -0.0085 ± 0.0084   (6/8 below)
+    row 1            J 1:8 0.7372 ± 0.0042   9:16 0.7320 ± 0.0108   best chain − it: 1:8 -0.1070 ± 0.0075 * (8/8 below)   9:16 -0.0881 ± 0.0118 * (8/8 below)
+    row 2            J 1:8 0.7505 ± 0.0042   9:16 0.7459 ± 0.0108   best chain − it: 1:8 -0.1203 ± 0.0075 * (8/8 below)   9:16 -0.1020 ± 0.0118 * (8/8 below)
+    row 3            J 1:8 0.7579 ± 0.0157   9:16 0.7656 ± 0.0071   best chain − it: 1:8 -0.1277 ± 0.0179 * (8/8 below)   9:16 -0.1217 ± 0.0117 * (8/8 below)
+    row 4            J 1:8 0.7348 ± 0.0113   9:16 0.7415 ± 0.0059   best chain − it: 1:8 -0.1046 ± 0.0129 * (8/8 below)   9:16 -0.0976 ± 0.0094 * (8/8 below)
+    row 5            J 1:8 0.7193 ± 0.0101   9:16 0.7275 ± 0.0067   best chain − it: 1:8 -0.0891 ± 0.0121 * (8/8 below)   9:16 -0.0836 ± 0.0111 * (8/8 below)
+    row 6            J 1:8 0.7886 ± 0.0142   9:16 0.8090 ± 0.0078   best chain − it: 1:8 -0.1584 ± 0.0133 * (8/8 below)   9:16 -0.1651 ± 0.0111 * (8/8 below)
+    row 7            J 1:8 0.7128 ± 0.0087   9:16 0.7194 ± 0.0090   best chain − it: 1:8 -0.0826 ± 0.0107 * (8/8 below)   9:16 -0.0755 ± 0.0130 * (8/8 below)
+    row 8            J 1:8 0.6755 ± 0.0096   9:16 0.6801 ± 0.0096   best chain − it: 1:8 -0.0453 ± 0.0119 * (7/8 below)   9:16 -0.0362 ± 0.0139 * (7/8 below)
     comparators: row 1, and the best row on seeds 1:8, row 8
       against row 1: -14.5 % of its J on seeds 1:8
       against row 8: -6.7 % of its J on seeds 1:8
@@ -34,11 +34,11 @@ Chains: seed 20260928. row1 is the closed start, row2 the 300 s start.
             J 1:8 0.6456 ± 0.0061   9:16 0.6539 ± 0.0045   terms 1:8 0.1005 0.1536 0.2230 0.0833 0.0852   B_max 2.57  T_lost 115.6  T_span 6612
     row2    K = 7  shares 28/14/13/8/9/12/16  gaps 15/15/382/15/249/15  (820 evaluations)
             J 1:8 0.6378 ± 0.0072   9:16 0.6479 ± 0.0070   terms 1:8 0.0821 0.1680 0.2118 0.1000 0.0758   B_max 2.47  T_lost 94.4  T_span 7231
-    reported plan: the chain from row2
-      row1    − reported   1:8 +0.0079 ± 0.0086   (1/8 below)   9:16 +0.0060 ± 0.0086   (4/8 below)
-    thirds at 1 s    J 1:8 0.7619 ± 0.0150   9:16 0.7603 ± 0.0075   reported − it: 1:8 -0.1241 ± 0.0189 * (8/8 below)   9:16 -0.1124 ± 0.0086 * (8/8 below)
-    thirds at 120 s  J 1:8 0.7381 ± 0.0116   9:16 0.7361 ± 0.0057   reported − it: 1:8 -0.1003 ± 0.0142 * (8/8 below)   9:16 -0.0883 ± 0.0049 * (8/8 below)
-    thirds at 300 s  J 1:8 0.7228 ± 0.0102   9:16 0.7227 ± 0.0065   reported − it: 1:8 -0.0850 ± 0.0135 * (8/8 below)   9:16 -0.0749 ± 0.0042 * (8/8 below)
+    best chain on seeds 1:8: the chain from row2
+      row1    − best chain 1:8 +0.0079 ± 0.0086   (1/8 below)   9:16 +0.0060 ± 0.0086   (4/8 below)
+    thirds at 1 s    J 1:8 0.7619 ± 0.0150   9:16 0.7603 ± 0.0075   best chain − it: 1:8 -0.1241 ± 0.0189 * (8/8 below)   9:16 -0.1124 ± 0.0086 * (8/8 below)
+    thirds at 120 s  J 1:8 0.7381 ± 0.0116   9:16 0.7361 ± 0.0057   best chain − it: 1:8 -0.1003 ± 0.0142 * (8/8 below)   9:16 -0.0883 ± 0.0049 * (8/8 below)
+    thirds at 300 s  J 1:8 0.7228 ± 0.0102   9:16 0.7227 ± 0.0065   best chain − it: 1:8 -0.0850 ± 0.0135 * (8/8 below)   9:16 -0.0749 ± 0.0042 * (8/8 below)
     comparator: thirds at 300 s
       against thirds at 300 s: -11.8 % of its J on seeds 1:8
 
@@ -47,11 +47,11 @@ Chains: seed 20260928. row1 is the closed start, row2 the 300 s start.
             J 1:8 0.7117 ± 0.0142   9:16 0.7111 ± 0.0060   terms 1:8 0.1612 0.1527 0.2233 0.0333 0.1411   B_max 3.07  T_lost 185.5  T_span 6573
     row2    K = 5  shares 41/16/10/10/23  gaps 15/209/15/17  (888 evaluations)
             J 1:8 0.6330 ± 0.0047   9:16 0.6417 ± 0.0063   terms 1:8 0.1186 0.1574 0.1936 0.0667 0.0968   B_max 2.69  T_lost 136.4  T_span 6774
-    reported plan: the chain from row2
-      row1    − reported   1:8 +0.0787 ± 0.0120 * (0/8 below)   9:16 +0.0694 ± 0.0087 * (0/8 below)
-    thirds at 1 s    J 1:8 0.7650 ± 0.0104   9:16 0.7841 ± 0.0118   reported − it: 1:8 -0.1320 ± 0.0096 * (8/8 below)   9:16 -0.1424 ± 0.0152 * (8/8 below)
-    thirds at 120 s  J 1:8 0.7261 ± 0.0128   9:16 0.7295 ± 0.0091   reported − it: 1:8 -0.0931 ± 0.0132 * (8/8 below)   9:16 -0.0877 ± 0.0144 * (8/8 below)
-    thirds at 300 s  J 1:8 0.6989 ± 0.0132   9:16 0.6982 ± 0.0092   reported − it: 1:8 -0.0659 ± 0.0139 * (8/8 below)   9:16 -0.0565 ± 0.0144 * (7/8 below)
+    best chain on seeds 1:8: the chain from row2
+      row1    − best chain 1:8 +0.0787 ± 0.0120 * (0/8 below)   9:16 +0.0694 ± 0.0087 * (0/8 below)
+    thirds at 1 s    J 1:8 0.7650 ± 0.0104   9:16 0.7841 ± 0.0118   best chain − it: 1:8 -0.1320 ± 0.0096 * (8/8 below)   9:16 -0.1424 ± 0.0152 * (8/8 below)
+    thirds at 120 s  J 1:8 0.7261 ± 0.0128   9:16 0.7295 ± 0.0091   best chain − it: 1:8 -0.0931 ± 0.0132 * (8/8 below)   9:16 -0.0877 ± 0.0144 * (8/8 below)
+    thirds at 300 s  J 1:8 0.6989 ± 0.0132   9:16 0.6982 ± 0.0092   best chain − it: 1:8 -0.0659 ± 0.0139 * (8/8 below)   9:16 -0.0565 ± 0.0144 * (7/8 below)
     comparator: thirds at 300 s
       against thirds at 300 s: -9.4 % of its J on seeds 1:8
 
@@ -60,60 +60,60 @@ Chains: seed 20260928. row1 is the closed start, row2 the 300 s start.
             J 1:8 0.6944 ± 0.0074   9:16 0.7066 ± 0.0119   terms 1:8 0.1787 0.1529 0.2033 0.0333 0.1262   B_max 2.95  T_lost 205.6  T_span 6578
     row2    K = 4  shares 38/23/17/22  gaps 400/400/15  (618 evaluations)
             J 1:8 0.5858 ± 0.0073   9:16 0.5949 ± 0.0053   terms 1:8 0.1301 0.1710 0.1605 0.0500 0.0743   B_max 2.45  T_lost 149.7  T_span 7360
-    reported plan: the chain from row2; g_max is ACTIVE
-      row1    − reported   1:8 +0.1085 ± 0.0073 * (0/8 below)   9:16 +0.1117 ± 0.0134 * (0/8 below)
-    thirds at 1 s    J 1:8 0.7886 ± 0.0142   9:16 0.8090 ± 0.0078   reported − it: 1:8 -0.2028 ± 0.0147 * (8/8 below)   9:16 -0.2142 ± 0.0083 * (8/8 below)
-    thirds at 120 s  J 1:8 0.7128 ± 0.0087   9:16 0.7194 ± 0.0090   reported − it: 1:8 -0.1270 ± 0.0090 * (8/8 below)   9:16 -0.1246 ± 0.0116 * (8/8 below)
-    thirds at 300 s  J 1:8 0.6755 ± 0.0096   9:16 0.6801 ± 0.0096   reported − it: 1:8 -0.0897 ± 0.0103 * (8/8 below)   9:16 -0.0852 ± 0.0121 * (8/8 below)
+    best chain on seeds 1:8: the chain from row2; g_max is ACTIVE
+      row1    − best chain 1:8 +0.1085 ± 0.0073 * (0/8 below)   9:16 +0.1117 ± 0.0134 * (0/8 below)
+    thirds at 1 s    J 1:8 0.7886 ± 0.0142   9:16 0.8090 ± 0.0078   best chain − it: 1:8 -0.2028 ± 0.0147 * (8/8 below)   9:16 -0.2142 ± 0.0083 * (8/8 below)
+    thirds at 120 s  J 1:8 0.7128 ± 0.0087   9:16 0.7194 ± 0.0090   best chain − it: 1:8 -0.1270 ± 0.0090 * (8/8 below)   9:16 -0.1246 ± 0.0116 * (8/8 below)
+    thirds at 300 s  J 1:8 0.6755 ± 0.0096   9:16 0.6801 ± 0.0096   best chain − it: 1:8 -0.0897 ± 0.0103 * (8/8 below)   9:16 -0.0852 ± 0.0121 * (8/8 below)
     comparator: thirds at 300 s
       against thirds at 300 s: -13.3 % of its J on seeds 1:8
 
-  calibrated field (33 runners), São Silvestre, m = 0   [cal3]
-    row1    K = 7  shares 37/8/7/17/7/8/15  gaps 16/15/15/15/15/15  (912 evaluations)
-            J 1:8 0.6257 ± 0.0084   9:16 0.6370 ± 0.0072   terms 1:8 0.0571 0.1484 0.2408 0.1000 0.0793   B_max 2.54  T_lost 65.4  T_span 6744
-    row2    K = 7  shares 37/12/9/8/10/10/14  gaps 15/15/16/16/15/15  (796 evaluations)
-            J 1:8 0.6124 ± 0.0072   9:16 0.6196 ± 0.0071   terms 1:8 0.0555 0.1485 0.2366 0.1000 0.0717   B_max 2.46  T_lost 63.6  T_span 6745
-    reported plan: the chain from row2
-      row1    − reported   1:8 +0.0133 ± 0.0051 * (1/8 below)   9:16 +0.0174 ± 0.0058 * (1/8 below)
-    row 1            J 1:8 0.7545 ± 0.0172   9:16 0.7471 ± 0.0226   reported − it: 1:8 -0.1421 ± 0.0195 * (8/8 below)   9:16 -0.1275 ± 0.0213 * (8/8 below)
-    row 2            J 1:8 0.7676 ± 0.0172   9:16 0.7602 ± 0.0226   reported − it: 1:8 -0.1553 ± 0.0195 * (8/8 below)   9:16 -0.1407 ± 0.0213 * (8/8 below)
-    row 3            J 1:8 0.7660 ± 0.0075   9:16 0.7496 ± 0.0143   reported − it: 1:8 -0.1537 ± 0.0121 * (8/8 below)   9:16 -0.1301 ± 0.0099 * (8/8 below)
-    row 4            J 1:8 0.7484 ± 0.0091   9:16 0.7176 ± 0.0127   reported − it: 1:8 -0.1361 ± 0.0108 * (8/8 below)   9:16 -0.0981 ± 0.0086 * (8/8 below)
-    row 5            J 1:8 0.7308 ± 0.0103   9:16 0.7022 ± 0.0128   reported − it: 1:8 -0.1185 ± 0.0112 * (8/8 below)   9:16 -0.0827 ± 0.0097 * (8/8 below)
-    row 6            J 1:8 0.7884 ± 0.0087   9:16 0.7789 ± 0.0126   reported − it: 1:8 -0.1761 ± 0.0091 * (8/8 below)   9:16 -0.1594 ± 0.0099 * (8/8 below)
-    row 7            J 1:8 0.7167 ± 0.0147   9:16 0.6906 ± 0.0034   reported − it: 1:8 -0.1043 ± 0.0178 * (8/8 below)   9:16 -0.0710 ± 0.0074 * (8/8 below)
-    row 8            J 1:8 0.6784 ± 0.0152   9:16 0.6517 ± 0.0027   reported − it: 1:8 -0.0661 ± 0.0182 * (8/8 below)   9:16 -0.0322 ± 0.0074 * (7/8 below)
+  calibrated field (33 runners), São Silvestre, m = 0   [cen3]
+    row1    K = 7  shares 21/21/9/9/13/12/15  gaps 15/15/15/15/16/15  (894 evaluations)
+            J 1:8 0.6276 ± 0.0060   9:16 0.6480 ± 0.0095   terms 1:8 0.0469 0.1526 0.2499 0.1000 0.0782   B_max 2.52  T_lost 53.7  T_span 6646
+    row2    K = 7  shares 42/7/7/9/9/12/15  gaps 16/15/16/15/15/15  (792 evaluations)
+            J 1:8 0.6314 ± 0.0031   9:16 0.6496 ± 0.0105   terms 1:8 0.0607 0.1527 0.2440 0.1000 0.0740   B_max 2.47  T_lost 69.5  T_span 6650
+    best chain on seeds 1:8: the chain from row1
+      row2    − best chain 1:8 +0.0039 ± 0.0045   (3/8 below)   9:16 +0.0016 ± 0.0043   (3/8 below)
+    row 1            J 1:8 0.7362 ± 0.0103   9:16 0.7639 ± 0.0145   best chain − it: 1:8 -0.1086 ± 0.0127 * (8/8 below)   9:16 -0.1158 ± 0.0139 * (8/8 below)
+    row 2            J 1:8 0.7499 ± 0.0103   9:16 0.7776 ± 0.0145   best chain − it: 1:8 -0.1223 ± 0.0127 * (8/8 below)   9:16 -0.1295 ± 0.0139 * (8/8 below)
+    row 3            J 1:8 0.7643 ± 0.0116   9:16 0.7791 ± 0.0057   best chain − it: 1:8 -0.1367 ± 0.0151 * (8/8 below)   9:16 -0.1311 ± 0.0131 * (8/8 below)
+    row 4            J 1:8 0.7476 ± 0.0114   9:16 0.7490 ± 0.0089   best chain − it: 1:8 -0.1200 ± 0.0137 * (8/8 below)   9:16 -0.1010 ± 0.0153 * (8/8 below)
+    row 5            J 1:8 0.7293 ± 0.0113   9:16 0.7349 ± 0.0080   best chain − it: 1:8 -0.1017 ± 0.0136 * (8/8 below)   9:16 -0.0869 ± 0.0135 * (8/8 below)
+    row 6            J 1:8 0.7958 ± 0.0098   9:16 0.8259 ± 0.0178   best chain − it: 1:8 -0.1682 ± 0.0137 * (8/8 below)   9:16 -0.1779 ± 0.0212 * (8/8 below)
+    row 7            J 1:8 0.7241 ± 0.0075   9:16 0.7135 ± 0.0103   best chain − it: 1:8 -0.0965 ± 0.0119 * (8/8 below)   9:16 -0.0655 ± 0.0146 * (8/8 below)
+    row 8            J 1:8 0.6844 ± 0.0071   9:16 0.6740 ± 0.0089   best chain − it: 1:8 -0.0568 ± 0.0117 * (8/8 below)   9:16 -0.0259 ± 0.0134   (5/8 below)
     comparators: row 1, and the best row on seeds 1:8, row 8
-      against row 1: -18.8 % of its J on seeds 1:8
-      against row 8: -9.7 % of its J on seeds 1:8
+      against row 1: -14.8 % of its J on seeds 1:8
+      against row 8: -8.3 % of its J on seeds 1:8
 
-  calibrated field (33 runners), pinch course, m = 0   [cal2]
-    row1    K = 7  shares 26/14/7/7/11/11/24  gaps 16/15/15/15/15/15  (822 evaluations)
-            J 1:8 0.5917 ± 0.0084   9:16 0.5929 ± 0.0067   terms 1:8 0.0542 0.1484 0.2170 0.1000 0.0721   B_max 4.19  T_lost 68.4  T_span 6874
-    row2    K = 5  shares 32/15/6/6/42  gaps 269/15/15/16  (974 evaluations)
-            J 1:8 0.6229 ± 0.0122   9:16 0.6223 ± 0.0080   terms 1:8 0.0891 0.1533 0.2337 0.0667 0.0801   B_max 4.35  T_lost 112.4  T_span 7099
-    reported plan: the chain from row1
-      row2    − reported   1:8 +0.0312 ± 0.0107 * (1/8 below)   9:16 +0.0293 ± 0.0094 * (1/8 below)
-    row 1            J 1:8 0.6571 ± 0.0071   9:16 0.6952 ± 0.0092   reported − it: 1:8 -0.0654 ± 0.0120 * (8/8 below)   9:16 -0.1023 ± 0.0119 * (8/8 below)
-    row 2            J 1:8 0.6700 ± 0.0071   9:16 0.7081 ± 0.0092   reported − it: 1:8 -0.0783 ± 0.0120 * (8/8 below)   9:16 -0.1152 ± 0.0119 * (8/8 below)
+  calibrated field (33 runners), pinch course, m = 0   [cen2]
+    row1    K = 5  shares 37/8/7/8/41  gaps 15/15/15/18  (952 evaluations)
+            J 1:8 0.6266 ± 0.0069   9:16 0.6698 ± 0.0121   terms 1:8 0.0911 0.1509 0.2385 0.0667 0.0794   B_max 4.21  T_lost 114.3  T_span 6772
+    row2    K = 6  shares 37/7/9/8/9/31  gaps 15/15/53/16/15  (888 evaluations)
+            J 1:8 0.6155 ± 0.0043   9:16 0.6291 ± 0.0090   terms 1:8 0.0723 0.1520 0.2306 0.0833 0.0773   B_max 4.17  T_lost 90.7  T_span 6820
+    best chain on seeds 1:8: the chain from row2
+      row1    − best chain 1:8 +0.0111 ± 0.0065   (2/8 below)   9:16 +0.0406 ± 0.0131 * (0/8 below)
+    row 1            J 1:8 0.7297 ± 0.0096   9:16 0.7212 ± 0.0132   best chain − it: 1:8 -0.1141 ± 0.0124 * (8/8 below)   9:16 -0.0921 ± 0.0194 * (7/8 below)
+    row 2            J 1:8 0.7430 ± 0.0096   9:16 0.7340 ± 0.0132   best chain − it: 1:8 -0.1274 ± 0.0124 * (8/8 below)   9:16 -0.1049 ± 0.0194 * (8/8 below)
     comparator: row 1
-      against row 1: -10.0 % of its J on seeds 1:8
+      against row 1: -15.6 % of its J on seeds 1:8
 
   the original law, São Silvestre, m = 0   [control]
     row1    K = 7  shares 30/13/13/13/12/12/8  gaps 15/15/15/15/15/15  (872 evaluations)
             J 1:8 0.6417 ± 0.0057   9:16 0.6546 ± 0.0096   terms 1:8 0.0417 0.1537 0.2760 0.1000 0.0704   B_max 2.58  T_lost 69.4  T_span 6611
     row2    K = 7  shares 32/17/11/10/10/10/9  gaps 16/15/15/15/15/15  (874 evaluations)
             J 1:8 0.6492 ± 0.0043   9:16 0.6406 ± 0.0021   terms 1:8 0.0439 0.1537 0.2752 0.1000 0.0765   B_max 2.65  T_lost 73.0  T_span 6610
-    reported plan: the chain from row1
-      row2    − reported   1:8 +0.0075 ± 0.0053   (2/8 below)   9:16 -0.0139 ± 0.0083   (6/8 below)
-    row 1            J 1:8 0.7431 ± 0.0123   9:16 0.7095 ± 0.0090   reported − it: 1:8 -0.1014 ± 0.0146 * (8/8 below)   9:16 -0.0549 ± 0.0106 * (8/8 below)
-    row 2            J 1:8 0.7570 ± 0.0124   9:16 0.7234 ± 0.0090   reported − it: 1:8 -0.1153 ± 0.0146 * (8/8 below)   9:16 -0.0688 ± 0.0106 * (8/8 below)
-    row 3            J 1:8 0.7278 ± 0.0104   9:16 0.7741 ± 0.0180   reported − it: 1:8 -0.0861 ± 0.0125 * (8/8 below)   9:16 -0.1195 ± 0.0137 * (8/8 below)
-    row 4            J 1:8 0.6714 ± 0.0124   9:16 0.6990 ± 0.0145   reported − it: 1:8 -0.0297 ± 0.0150   (5/8 below)   9:16 -0.0444 ± 0.0181 * (6/8 below)
-    row 5            J 1:8 0.6608 ± 0.0115   9:16 0.6857 ± 0.0158   reported − it: 1:8 -0.0191 ± 0.0137   (5/8 below)   9:16 -0.0311 ± 0.0208   (5/8 below)
-    row 6            J 1:8 0.7709 ± 0.0086   9:16 0.8023 ± 0.0187   reported − it: 1:8 -0.1292 ± 0.0110 * (8/8 below)   9:16 -0.1478 ± 0.0223 * (8/8 below)
-    row 7            J 1:8 0.6675 ± 0.0063   9:16 0.6662 ± 0.0096   reported − it: 1:8 -0.0258 ± 0.0107 * (6/8 below)   9:16 -0.0116 ± 0.0130   (5/8 below)
-    row 8            J 1:8 0.5951 ± 0.0067   9:16 0.6004 ± 0.0098   reported − it: 1:8 +0.0467 ± 0.0107 * (0/8 below)   9:16 +0.0542 ± 0.0133 * (2/8 below)
+    best chain on seeds 1:8: the chain from row1
+      row2    − best chain 1:8 +0.0075 ± 0.0053   (2/8 below)   9:16 -0.0139 ± 0.0083   (6/8 below)
+    row 1            J 1:8 0.7431 ± 0.0123   9:16 0.7095 ± 0.0090   best chain − it: 1:8 -0.1014 ± 0.0146 * (8/8 below)   9:16 -0.0549 ± 0.0106 * (8/8 below)
+    row 2            J 1:8 0.7570 ± 0.0124   9:16 0.7234 ± 0.0090   best chain − it: 1:8 -0.1153 ± 0.0146 * (8/8 below)   9:16 -0.0688 ± 0.0106 * (8/8 below)
+    row 3            J 1:8 0.7278 ± 0.0104   9:16 0.7741 ± 0.0180   best chain − it: 1:8 -0.0861 ± 0.0125 * (8/8 below)   9:16 -0.1195 ± 0.0137 * (8/8 below)
+    row 4            J 1:8 0.6714 ± 0.0124   9:16 0.6990 ± 0.0145   best chain − it: 1:8 -0.0297 ± 0.0150   (5/8 below)   9:16 -0.0444 ± 0.0181 * (6/8 below)
+    row 5            J 1:8 0.6608 ± 0.0115   9:16 0.6857 ± 0.0158   best chain − it: 1:8 -0.0191 ± 0.0137   (5/8 below)   9:16 -0.0311 ± 0.0208   (5/8 below)
+    row 6            J 1:8 0.7709 ± 0.0086   9:16 0.8023 ± 0.0187   best chain − it: 1:8 -0.1292 ± 0.0110 * (8/8 below)   9:16 -0.1478 ± 0.0223 * (8/8 below)
+    row 7            J 1:8 0.6675 ± 0.0063   9:16 0.6662 ± 0.0096   best chain − it: 1:8 -0.0258 ± 0.0107 * (6/8 below)   9:16 -0.0116 ± 0.0130   (5/8 below)
+    row 8            J 1:8 0.5951 ± 0.0067   9:16 0.6004 ± 0.0098   best chain − it: 1:8 +0.0467 ± 0.0107 * (0/8 below)   9:16 +0.0542 ± 0.0133 * (2/8 below)
     comparators: row 1, and the best row on seeds 1:8, row 8
       against row 1: -13.6 % of its J on seeds 1:8
       against row 8: +7.8 % of its J on seeds 1:8
@@ -123,10 +123,10 @@ Chains: seed 20260928. row1 is the closed start, row2 the 300 s start.
             J 1:8 0.6633 ± 0.0060   9:16 0.6733 ± 0.0091   terms 1:8 0.0766 0.1508 0.2612 0.0833 0.0913   B_max 2.56  T_lost 90.6  T_span 6444
     row2    K = 7  shares 31/13/11/10/12/11/12  gaps 15/15/113/17/15/15  (802 evaluations)
             J 1:8 0.6574 ± 0.0069   9:16 0.6872 ± 0.0062   terms 1:8 0.0774 0.1535 0.2390 0.1000 0.0875   B_max 2.52  T_lost 91.6  T_span 6557
-    reported plan: the chain from row2
-      row1    − reported   1:8 +0.0059 ± 0.0071   (3/8 below)   9:16 -0.0139 ± 0.0120   (5/8 below)
-    row 1            J 1:8 0.8198 ± 0.0159   9:16 0.7555 ± 0.0128   reported − it: 1:8 -0.1624 ± 0.0163 * (8/8 below)   9:16 -0.0683 ± 0.0118 * (8/8 below)
-    row 2            J 1:8 0.9078 ± 0.0173   9:16 0.8339 ± 0.0115   reported − it: 1:8 -0.2504 ± 0.0190 * (8/8 below)   9:16 -0.1467 ± 0.0115 * (8/8 below)
+    best chain on seeds 1:8: the chain from row2
+      row1    − best chain 1:8 +0.0059 ± 0.0071   (3/8 below)   9:16 -0.0139 ± 0.0120   (5/8 below)
+    row 1            J 1:8 0.8198 ± 0.0159   9:16 0.7555 ± 0.0128   best chain − it: 1:8 -0.1624 ± 0.0163 * (8/8 below)   9:16 -0.0683 ± 0.0118 * (8/8 below)
+    row 2            J 1:8 0.9078 ± 0.0173   9:16 0.8339 ± 0.0115   best chain − it: 1:8 -0.2504 ± 0.0190 * (8/8 below)   9:16 -0.1467 ± 0.0115 * (8/8 below)
     comparator: row 1
       against row 1: -19.8 % of its J on seeds 1:8
 
@@ -169,9 +169,12 @@ Chains: seed 20260928. row1 is the closed start, row2 the 300 s start.
    K5m185   gaps 500/256/500/340      J 0.5355 ± 0.0034  T_span 8120  B_max 2.120   − at 400 s: -0.0055 ± 0.0005 * (8/8 below)
    K5m185   gaps 600/256/600/340      J 0.5312 ± 0.0032  T_span 8320  B_max 2.120   − at 400 s: -0.0097 ± 0.0007 * (8/8 below)
 
-4. OVER THE 68923 EVALUATIONS READ (R2's chains and scorings, R4, R5, the probe; R1's rows of section 1)
+4. OVER THE 68945 EVALUATIONS READ (R2's chains and scorings, R4, R5, the probe; R1's rows of section 1)
    smallest B_max beyond the start zone: 1.648 (journal_enriched_silvestre_m85_ramp0.5_fade0.01_line_median_lambda0_reach5.5_taper2.5_paced0.031_eqpop_zone500_o1114_hmean_fixK7_chain_wc7014285702857140_s20260928.tsv)
    largest span: 8966 s (T_max = 10 800 s)
+   evaluations whose largest ratio inside the start zone exceeds B_max: 0
+   largest span less the sum of the gaps 6776 s; span above the gaps plus the K = 1 reference span in 63398 evaluations, by at most 164 s; evaluations that leave a runner on the course: 0
+   over every record of the repository, 551 files and 88304 evaluations: smallest B_max 1.648; largest ratio inside the start zone above B_max in 0 evaluations; largest span 10201 s; largest span less the sum of the gaps 6948 s; span above the gaps plus the K = 1 reference span in 76918 evaluations, by at most 166 s; evaluations that leave a runner on the course: 0
 
 5. THE ORIGINAL'S EIGHT ROWS UNDER THE THREE MODELS, seeds 1:8 (Table threefields)
    original law               0.7431 0.7570 0.7278 0.6714 0.6608 0.7709 0.6675 0.5951   best row 8; rows not resolved worse than it: 
@@ -180,20 +183,20 @@ Chains: seed 20260928. row1 is the closed start, row2 the 300 s start.
    enriched, one coefficient  0.7372 0.7505 0.7579 0.7348 0.7193 0.7886 0.7128 0.6755   best row 8; rows not resolved worse than it: 
        ranking: r8 < r7 < r5 < r4 < r1 < r2 < r3 < r6   row 8 − row 1: -0.0617 ± 0.0117 *   terms: +0.0656 +0.0145 -0.1029 +0.0000 -0.0388
        row 1: T_lost 104.9 s, B_max 3.19; row 8: T_lost 180.3 s, B_max 2.86
-   enriched, calibrated       0.7545 0.7676 0.7660 0.7484 0.7308 0.7884 0.7167 0.6784   best row 8; rows not resolved worse than it: 
-       ranking: r8 < r7 < r5 < r4 < r1 < r3 < r2 < r6   row 8 − row 1: -0.0761 ± 0.0141 *   terms: +0.0671 +0.0140 -0.1001 +0.0000 -0.0570
-       row 1: T_lost 102.9 s, B_max 3.47; row 8: T_lost 179.8 s, B_max 3.01
+   enriched, calibrated       0.7362 0.7499 0.7643 0.7476 0.7293 0.7958 0.7241 0.6844   best row 8; rows not resolved worse than it: 
+       ranking: r8 < r7 < r5 < r1 < r4 < r2 < r3 < r6   row 8 − row 1: -0.0518 ± 0.0138 *   terms: +0.0665 +0.0141 -0.1038 +0.0000 -0.0286
+       row 1: T_lost 102.5 s, B_max 3.19; row 8: T_lost 178.6 s, B_max 2.96
    original law / enriched, one coefficient: Kendall τ +0.786, 5 rows change rank; of 28 pairs 19 resolved in both, 19 ordered alike; 5 in the first only, 2 in the second only
-   original law / enriched, calibrated: Kendall τ +0.857, 4 rows change rank; of 28 pairs 19 resolved in both, 19 ordered alike; 5 in the first only, 1 in the second only
-   enriched, one coefficient / enriched, calibrated: Kendall τ +0.929, 2 rows change rank; of 28 pairs 19 resolved in both, 19 ordered alike; 2 in the first only, 1 in the second only
+   original law / enriched, calibrated: Kendall τ +0.714, 6 rows change rank; of 28 pairs 17 resolved in both, 17 ordered alike; 7 in the first only, 2 in the second only
+   enriched, one coefficient / enriched, calibrated: Kendall τ +0.929, 2 rows change rank; of 28 pairs 18 resolved in both, 18 ordered alike; 3 in the first only, 1 in the second only
 
 6. MIXING AT A FIXED GAP (Table lawmixing), paired on seeds 1:8; rows (p, gap): 1 (0, 1) 2 (0, 300) 3 (.1, 1) 4 (.1, 120) 5 (.1, 300) 6 (.3, 1) 7 (.3, 120) 8 (.3, 300)
-   1 s, 0 to 0.30       +0.0278 ± 0.0131 *   +0.0514 ± 0.0143 *   +0.0339 ± 0.0160 *
-   1 s, 0 to 0.10       -0.0153 ± 0.0106     +0.0207 ± 0.0162     +0.0115 ± 0.0146  
-   120 s, 0.10 to 0.30  -0.0039 ± 0.0099     -0.0219 ± 0.0100 *   -0.0317 ± 0.0100 *
-   300 s, 0 to 0.10     -0.0962 ± 0.0163 *   -0.0312 ± 0.0107 *   -0.0368 ± 0.0119 *
-   300 s, 0.10 to 0.30  -0.0657 ± 0.0083 *   -0.0438 ± 0.0088 *   -0.0524 ± 0.0107 *
-   300 s, 0 to 0.30     -0.1619 ± 0.0145 *   -0.0750 ± 0.0118 *   -0.0892 ± 0.0141 *
+   1 s, 0 to 0.30       +0.0278 ± 0.0131 *   +0.0514 ± 0.0143 *   +0.0596 ± 0.0168 *
+   1 s, 0 to 0.10       -0.0153 ± 0.0106     +0.0207 ± 0.0162     +0.0281 ± 0.0103 *
+   120 s, 0.10 to 0.30  -0.0039 ± 0.0099     -0.0219 ± 0.0100 *   -0.0235 ± 0.0147  
+   300 s, 0 to 0.10     -0.0962 ± 0.0163 *   -0.0312 ± 0.0107 *   -0.0206 ± 0.0081 *
+   300 s, 0.10 to 0.30  -0.0657 ± 0.0083 *   -0.0438 ± 0.0088 *   -0.0449 ± 0.0137 *
+   300 s, 0 to 0.30     -0.1619 ± 0.0145 *   -0.0750 ± 0.0118 *   -0.0655 ± 0.0138 *
 
 7. GAP AGAINST MIXING (Table gapmix), J on seeds 1:8; per level: 1 s, 120 s, 300 s, then the best gap and the gaps not resolved worse
    original law               p = 0.00   0.7431 0.7486 0.7570   best 1 s; not resolved worse: 
@@ -210,15 +213,15 @@ Chains: seed 20260928. row1 is the closed start, row2 the 300 s start.
        at 1 s    p 0.10 − 0: +0.0207 ± 0.0162     0.20 − 0: +0.0278 ± 0.0122 *   0.30 − 0: +0.0514 ± 0.0143 *   0.30 − 0.20: +0.0236 ± 0.0118 *
        at 120 s  p 0.10 − 0: -0.0074 ± 0.0114     0.20 − 0: -0.0161 ± 0.0148     0.30 − 0: -0.0293 ± 0.0109 *   0.30 − 0.20: -0.0132 ± 0.0057 *
        at 300 s  p 0.10 − 0: -0.0312 ± 0.0107 *   0.20 − 0: -0.0517 ± 0.0155 *   0.30 − 0: -0.0750 ± 0.0118 *   0.30 − 0.20: -0.0234 ± 0.0066 *
-   enriched, calibrated       p = 0.00   0.7545 0.7597 0.7676   best 1 s; not resolved worse: 
-   enriched, calibrated       p = 0.10   0.7660 0.7484 0.7308   best 300 s; not resolved worse: 
-   enriched, calibrated       p = 0.20   0.7769 0.7190 0.6888   best 300 s; not resolved worse: 
-   enriched, calibrated       p = 0.30   0.7884 0.7167 0.6784   best 300 s; not resolved worse: 
-       at 1 s    p 0.10 − 0: +0.0115 ± 0.0146     0.20 − 0: +0.0224 ± 0.0170     0.30 − 0: +0.0339 ± 0.0160 *   0.30 − 0.20: +0.0115 ± 0.0118  
-       at 120 s  p 0.10 − 0: -0.0113 ± 0.0127     0.20 − 0: -0.0407 ± 0.0130 *   0.30 − 0: -0.0430 ± 0.0146 *   0.30 − 0.20: -0.0023 ± 0.0082  
-       at 300 s  p 0.10 − 0: -0.0368 ± 0.0119 *   0.20 − 0: -0.0789 ± 0.0114 *   0.30 − 0: -0.0892 ± 0.0141 *   0.30 − 0.20: -0.0104 ± 0.0077  
+   enriched, calibrated       p = 0.00   0.7362 0.7416 0.7499   best 1 s; not resolved worse: 
+   enriched, calibrated       p = 0.10   0.7643 0.7476 0.7293   best 300 s; not resolved worse: 
+   enriched, calibrated       p = 0.20   0.7737 0.7183 0.6875   best 300 s; not resolved worse: 
+   enriched, calibrated       p = 0.30   0.7958 0.7241 0.6844   best 300 s; not resolved worse: 
+       at 1 s    p 0.10 − 0: +0.0281 ± 0.0103 *   0.20 − 0: +0.0375 ± 0.0115 *   0.30 − 0: +0.0596 ± 0.0168 *   0.30 − 0.20: +0.0221 ± 0.0144  
+       at 120 s  p 0.10 − 0: +0.0059 ± 0.0067     0.20 − 0: -0.0233 ± 0.0065 *   0.30 − 0: -0.0176 ± 0.0142     0.30 − 0.20: +0.0057 ± 0.0082  
+       at 300 s  p 0.10 − 0: -0.0206 ± 0.0081 *   0.20 − 0: -0.0624 ± 0.0078 *   0.30 − 0: -0.0655 ± 0.0138 *   0.30 − 0.20: -0.0031 ± 0.0080  
 
-8. THE REPORTED PLANS: decomposition against each comparator on seeds 1:8 (Table enrichedterms), and the M = 32 pass (Table fresh32)
+8. THE BEST CHAIN OF EACH SCENARIO ON SEEDS 1:8: decomposition against each comparator on seeds 1:8, and the M = 32 pass (the plans reported: selection_numbers.txt)
    São Silvestre, m = 0: K = 7, q = (0.266, 0.454, 0.622, 0.716, 0.817, 0.918), g = (15.0, 15.1, 15.4, 15.1, 15.6, 15.0); smallest wave 819 runners
      − row 1            terms -0.0407 +0.0025 -0.0485 +0.0667 -0.0870   Δ -0.1070   T_lost 58.0 / 104.9   B_max 2.37 / 3.19   T_span 6611 / 6505
      − row 8            terms -0.1063 -0.0120 +0.0544 +0.0667 -0.0482   Δ -0.0453   T_lost 58.0 / 180.3   B_max 2.37 / 2.86   T_span 6611 / 7127
@@ -238,16 +241,16 @@ Chains: seed 20260928. row1 is the closed start, row2 the 300 s start.
      − thirds at 300 s  terms -0.0266 +0.0054 -0.0436 +0.0167 -0.0415   Δ -0.0897   T_lost 149.7 / 180.3   B_max 2.45 / 2.86   T_span 7360 / 7127
      M = 32 against thirds at 300 s J32 0.6106 / 0.6865   Δ -0.0759 ± 0.0060 * (-11.1 %)   lower on 32 of 32   seeds 9:48: -0.0778 ± 0.0053   selection − 17:48: -0.0138 ± 0.0119
        seed-16 check against the chain's and the comparator's journals: bit-identical
-   calibrated field (33 runners), São Silvestre, m = 0: K = 7, q = (0.372, 0.492, 0.587, 0.664, 0.760, 0.857), g = (15.3, 15.1, 15.5, 16.3, 15.0, 15.0); smallest wave 776 runners
-     − row 1            terms -0.0343 +0.0022 -0.0622 +0.0667 -0.1145   Δ -0.1421   T_lost 63.6 / 102.9   B_max 2.46 / 3.47   T_span 6745 / 6645
-     − row 8            terms -0.1014 -0.0118 +0.0379 +0.0667 -0.0575   Δ -0.0661   T_lost 63.6 / 179.8   B_max 2.46 / 3.01   T_span 6745 / 7279
-     M = 32 against row 1    J32 0.6179 / 0.7289   Δ -0.1109 ± 0.0064 * (-15.2 %)   lower on 32 of 32   seeds 9:48: -0.1142 ± 0.0066   selection − 17:48: -0.0312 ± 0.0205
+   calibrated field (33 runners), São Silvestre, m = 0: K = 7, q = (0.212, 0.425, 0.520, 0.609, 0.735, 0.853), g = (15.0, 15.4, 15.0, 15.0, 15.8, 15.0); smallest wave 892 runners
+     − row 1            terms -0.0427 +0.0022 -0.0609 +0.0667 -0.0739   Δ -0.1086   T_lost 53.7 / 102.5   B_max 2.52 / 3.19   T_span 6646 / 6548
+     − row 8            terms -0.1092 -0.0119 +0.0428 +0.0667 -0.0453   Δ -0.0568   T_lost 53.7 / 178.6   B_max 2.52 / 2.96   T_span 6646 / 7162
+     M = 32 against row 1    J32 0.6423 / 0.7575   Δ -0.1152 ± 0.0067 * (-15.2 %)   lower on 32 of 32   seeds 9:48: -0.1153 ± 0.0059   selection − 17:48: +0.0066 ± 0.0144
        seed-16 check against the chain's and the comparator's journals: bit-identical
-     M = 32 against row 8    J32 0.6179 / 0.6545   Δ -0.0366 ± 0.0057 * (-5.6 %)   lower on 28 of 32   seeds 9:48: -0.0357 ± 0.0048   selection − 17:48: -0.0295 ± 0.0191
+     M = 32 against row 8    J32 0.6423 / 0.6836   Δ -0.0413 ± 0.0054 * (-6.0 %)   lower on 29 of 32   seeds 9:48: -0.0382 ± 0.0051   selection − 17:48: -0.0155 ± 0.0129
        seed-16 check against the chain's and the comparator's journals: bit-identical
-   calibrated field (33 runners), pinch course, m = 0: K = 7, q = (0.261, 0.398, 0.466, 0.535, 0.647, 0.762), g = (16.1, 15.1, 15.2, 15.1, 15.0, 15.3); smallest wave 685 runners
-     − row 1            terms -0.0350 +0.0018 -0.0606 +0.0667 -0.0382   Δ -0.0654   T_lost 68.4 / 112.6   B_max 4.19 / 5.01   T_span 6874 / 6790
-     M = 32 against row 1    J32 0.5920 / 0.6921   Δ -0.1002 ± 0.0096 * (-14.5 %)   lower on 31 of 32   seeds 9:48: -0.1006 ± 0.0079   selection − 17:48: +0.0348 ± 0.0153
+   calibrated field (33 runners), pinch course, m = 0: K = 6, q = (0.366, 0.435, 0.530, 0.607, 0.693), g = (15.0, 15.4, 53.3, 16.4, 15.0); smallest wave 689 runners
+     − row 1            terms -0.0171 +0.0024 -0.0634 +0.0500 -0.0861   Δ -0.1141   T_lost 90.7 / 112.2   B_max 4.17 / 5.70   T_span 6820 / 6710
+     M = 32 against row 1    J32 0.6171 / 0.7119   Δ -0.0948 ± 0.0068 * (-13.3 %)   lower on 32 of 32   seeds 9:48: -0.0943 ± 0.0066   selection − 17:48: -0.0193 ± 0.0142
        seed-16 check against the chain's and the comparator's journals: bit-identical
    the original law, São Silvestre, m = 0: K = 7, q = (0.296, 0.423, 0.553, 0.684, 0.800, 0.921), g = (15.0, 15.0, 15.1, 15.3, 15.0, 15.0); smallest wave 794 runners
      − row 1            terms -0.0436 +0.0028 -0.0418 +0.0667 -0.0855   Δ -0.1014   T_lost 69.4 / 141.9   B_max 2.58 / 3.44   T_span 6611 / 6488
@@ -347,15 +350,61 @@ Chains: seed 20260928. row1 is the closed start, row2 the 300 s start.
    d3_p02   row2    K = 5  J 0.6330 / 0.6417   − thirds at 300 s  1:8 -0.0659 ± 0.0139 *   9:16 -0.0565 ± 0.0144 *   (cmp J 0.6989 / 0.6982)
    d3_p03   row1    K = 3  J 0.6944 / 0.7066   − thirds at 300 s  1:8 +0.0189 ± 0.0130     9:16 +0.0265 ± 0.0172     (cmp J 0.6755 / 0.6801)
    d3_p03   row2    K = 4  J 0.5858 / 0.5949   − thirds at 300 s  1:8 -0.0897 ± 0.0103 *   9:16 -0.0852 ± 0.0121 *   (cmp J 0.6755 / 0.6801)
-   cal3     row1    K = 7  J 0.6257 / 0.6370   − row 1            1:8 -0.1288 ± 0.0226 *   9:16 -0.1101 ± 0.0217 *   (cmp J 0.7545 / 0.7471)
-   cal3     row1    K = 7  J 0.6257 / 0.6370   − row 8            1:8 -0.0527 ± 0.0201 *   9:16 -0.0147 ± 0.0089     (cmp J 0.6784 / 0.6517)
-   cal3     row2    K = 7  J 0.6124 / 0.6196   − row 1            1:8 -0.1421 ± 0.0195 *   9:16 -0.1275 ± 0.0213 *   (cmp J 0.7545 / 0.7471)
-   cal3     row2    K = 7  J 0.6124 / 0.6196   − row 8            1:8 -0.0661 ± 0.0182 *   9:16 -0.0322 ± 0.0074 *   (cmp J 0.6784 / 0.6517)
-   cal2     row1    K = 7  J 0.5917 / 0.5929   − row 1            1:8 -0.0654 ± 0.0120 *   9:16 -0.1023 ± 0.0119 *   (cmp J 0.6571 / 0.6952)
-   cal2     row2    K = 5  J 0.6229 / 0.6223   − row 1            1:8 -0.0342 ± 0.0175     9:16 -0.0729 ± 0.0145 *   (cmp J 0.6571 / 0.6952)
+   cen3     row1    K = 7  J 0.6276 / 0.6480   − row 1            1:8 -0.1086 ± 0.0127 *   9:16 -0.1158 ± 0.0139 *   (cmp J 0.7362 / 0.7639)
+   cen3     row1    K = 7  J 0.6276 / 0.6480   − row 8            1:8 -0.0568 ± 0.0117 *   9:16 -0.0259 ± 0.0134     (cmp J 0.6844 / 0.6740)
+   cen3     row2    K = 7  J 0.6314 / 0.6496   − row 1            1:8 -0.1048 ± 0.0102 *   9:16 -0.1143 ± 0.0131 *   (cmp J 0.7362 / 0.7639)
+   cen3     row2    K = 7  J 0.6314 / 0.6496   − row 8            1:8 -0.0530 ± 0.0089 *   9:16 -0.0244 ± 0.0145     (cmp J 0.6844 / 0.6740)
+   cen2     row1    K = 5  J 0.6266 / 0.6698   − row 1            1:8 -0.1030 ± 0.0156 *   9:16 -0.0515 ± 0.0212 *   (cmp J 0.7297 / 0.7212)
+   cen2     row2    K = 6  J 0.6155 / 0.6291   − row 1            1:8 -0.1141 ± 0.0124 *   9:16 -0.0921 ± 0.0194 *   (cmp J 0.7297 / 0.7212)
    control  row1    K = 7  J 0.6417 / 0.6546   − row 1            1:8 -0.1014 ± 0.0146 *   9:16 -0.0549 ± 0.0106 *   (cmp J 0.7431 / 0.7095)
    control  row1    K = 7  J 0.6417 / 0.6546   − row 8            1:8 +0.0467 ± 0.0107 *   9:16 +0.0542 ± 0.0133 *   (cmp J 0.5951 / 0.6004)
    control  row2    K = 7  J 0.6492 / 0.6406   − row 1            1:8 -0.0939 ± 0.0156 *   9:16 -0.0689 ± 0.0084 *   (cmp J 0.7431 / 0.7095)
    control  row2    K = 7  J 0.6492 / 0.6406   − row 8            1:8 +0.0541 ± 0.0086 *   9:16 +0.0402 ± 0.0101 *   (cmp J 0.5951 / 0.6004)
    loop     row1    K = 6  J 0.6633 / 0.6733   − row 1            1:8 -0.1565 ± 0.0157 *   9:16 -0.0822 ± 0.0149 *   (cmp J 0.8198 / 0.7555)
    loop     row2    K = 7  J 0.6574 / 0.6872   − row 1            1:8 -0.1624 ± 0.0163 *   9:16 -0.0683 ± 0.0118 *   (cmp J 0.8198 / 0.7555)
+
+12. WHERE B_max FALLS (m): the best chain of each scenario and its comparators, on seeds 1:8, 9:16 and 17:48
+   São Silvestre, m = 0
+     best chain       1:8  559 to 1017   9:16  547 to 1019   17:48  537 to 1015
+     row 1            1:8  535 to 1015   9:16  681 to  991   17:48  533 to 1009
+     row 8            1:8  553 to  779   9:16  543 to  945   17:48  545 to  977
+   São Silvestre, p = 0.10
+     best chain       1:8  545 to  925   9:16  535 to 1009   17:48  551 to 1017
+     thirds at 300 s  1:8  555 to  827   9:16  537 to 1007   17:48  539 to  965
+   São Silvestre, p = 0.20
+     best chain       1:8  567 to  907   9:16  551 to  861   17:48  537 to  943
+     thirds at 300 s  1:8  539 to  911   9:16  541 to 1019   17:48  537 to 1017
+   São Silvestre, p = 0.30
+     best chain       1:8  553 to  855   9:16  533 to  773   17:48  539 to 1015
+     thirds at 300 s  1:8  553 to  779   9:16  543 to  945   17:48  545 to  977
+   calibrated field (33 runners), São Silvestre, m = 0
+     best chain       1:8  567 to  971   9:16  595 to  921   17:48  539 to 1011
+     row 1            1:8  579 to  825   9:16  603 to  849   17:48  543 to 1001
+     row 8            1:8  545 to  757   9:16  553 to  819   17:48  531 to  967
+   calibrated field (33 runners), pinch course, m = 0
+     best chain       1:8 2367 to 4043   9:16 3913 to 4037   17:48 3821 to 4039
+     row 1            1:8 3893 to 4049   9:16 3897 to 3987   17:48 3739 to 4031
+   the original law, São Silvestre, m = 0
+     best chain       1:8  615 to 1009   9:16  575 to 1007   17:48  539 to 1019
+     row 1            1:8  555 to 1017   9:16  553 to  975   17:48  547 to 1019
+     row 8            1:8  553 to  813   9:16  541 to 1027   17:48  537 to  951
+   two-lap course, m = 0, κ_loop = 0.7
+     best chain       1:8  559 to  993   9:16  565 to  973   17:48  549 to 1011
+     row 1            1:8  541 to  909   9:16  647 to  935   17:48  543 to 1005
+   São Silvestre course, every plan and comparator above:  531 to 1027 on all the seeds scored,  535 to 1017 on seeds 1:8
+   pinch course, every plan and comparator above: 2367 to 4049 on all the seeds scored, 2367 to 4049 on seeds 1:8
+   two-lap course (position on the lap), every plan and comparator above:  541 to 1011 on all the seeds scored,  541 to  993 on seeds 1:8
+
+13. ROWS 8 AND 1 OVER THE WEIGHTS, seeds 1:8; d_k is the mean of term k of row 8 minus row 1 (three waves both, so d_4 = 0)
+   original law               d = (+0.0262, +0.0967, -0.5217, +0.0000, -0.0628); at the paper's weights -0.1480
+       row 8 ahead of row 1 while α_3 > 0.016, the other four weights held
+       largest α_3 at which row 1 wins, on the edge to: time lost 0.048, span 0.156, proximity none
+       row 8 wins on 87.5 % of the simplex of weights (closed form; 87.5 % on 10⁶ Halton points)
+   enriched, one coefficient  d = (+0.2623, +0.0965, -0.3430, +0.0000, -0.1942); at the paper's weights -0.0617
+       row 8 ahead of row 1 while α_3 > 0.120, the other four weights held
+       largest α_3 at which row 1 wins, on the edge to: time lost 0.433, span 0.219, proximity none
+       row 8 wins on 64.9 % of the simplex of weights (closed form; 64.9 % on 10⁶ Halton points)
+   enriched, calibrated       d = (+0.2660, +0.0940, -0.3459, +0.0000, -0.1431); at the paper's weights -0.0518
+       row 8 ahead of row 1 while α_3 > 0.150, the other four weights held
+       largest α_3 at which row 1 wins, on the edge to: time lost 0.435, span 0.214, proximity none
+       row 8 wins on 60.9 % of the simplex of weights (closed form; 60.9 % on 10⁶ Halton points)

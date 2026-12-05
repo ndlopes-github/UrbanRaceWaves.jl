@@ -1,0 +1,31 @@
+== published law, seeds 9:13
+   K = 1  J 0.8738  T_lost 415.4 s  B_max 3.48
+   K = 2  J 0.7362  T_lost 223.4 s  B_max 3.19
+   K = 3  J 0.6979  T_lost 157.7 s  B_max 2.95
+   K = 4  J 0.6700  T_lost 122.4 s  B_max 2.92
+   K = 5  J 0.6711  T_lost 93.8 s  B_max 2.85
+   K = 6  J 0.6460  T_lost 86.6 s  B_max 2.71
+   K = 7  J 0.6532  T_lost 66.3 s  B_max 2.71
+   ranking: K=6 < K=7 < K=4 < K=5 < K=3 < K=2 < K=1
+   K = 2 − K = 1: -0.1375 ± 0.0078*; by weighted term lost -0.1154, span +0.0002, safety -0.0068, waves +0.0167, prox -0.0322
+   K = 3 − K = 2: -0.0383 ± 0.0046*; by weighted term lost -0.0395, span +0.0005, safety +0.0082, waves +0.0167, prox -0.0242
+   K = 4 − K = 3: -0.0279 ± 0.0047*; by weighted term lost -0.0212, span +0.0003, safety -0.0207, waves +0.0167, prox -0.0029
+   K = 5 − K = 4: +0.0011 ± 0.0064 ; by weighted term lost -0.0172, span +0.0003, safety +0.0084, waves +0.0167, prox -0.0071
+   K = 6 − K = 5: -0.0251 ± 0.0045*; by weighted term lost -0.0043, span +0.0005, safety -0.0262, waves +0.0167, prox -0.0117
+   K = 7 − K = 6: +0.0072 ± 0.0015*; by weighted term lost -0.0122, span +0.0003, safety +0.0024, waves +0.0167, prox -0.0000
+== enriched law, seeds 9:13
+   K = 1  J 0.9146  T_lost 289.0 s  B_max 3.55
+   K = 2  J 0.7459  T_lost 160.4 s  B_max 2.89
+   K = 3  J 0.6947  T_lost 115.4 s  B_max 2.76
+   K = 4  J 0.6482  T_lost 92.1 s  B_max 2.61
+   K = 5  J 0.6804  T_lost 73.0 s  B_max 2.79
+   K = 6  J 0.6296  T_lost 70.0 s  B_max 2.59
+   K = 7  J 0.6344  T_lost 56.7 s  B_max 2.58
+   ranking: K=6 < K=7 < K=4 < K=5 < K=3 < K=2 < K=1
+   K = 2 − K = 1: -0.1688 ± 0.0223*; by weighted term lost -0.1117, span +0.0004, safety +0.0136, waves +0.0167, prox -0.0877
+   K = 3 − K = 2: -0.0512 ± 0.0109*; by weighted term lost -0.0392, span +0.0004, safety -0.0150, waves +0.0167, prox -0.0140
+   K = 4 − K = 3: -0.0465 ± 0.0063*; by weighted term lost -0.0203, span +0.0003, safety -0.0275, waves +0.0167, prox -0.0157
+   K = 5 − K = 4: +0.0323 ± 0.0105*; by weighted term lost -0.0165, span +0.0003, safety +0.0130, waves +0.0167, prox +0.0189
+   K = 6 − K = 5: -0.0509 ± 0.0181*; by weighted term lost -0.0026, span +0.0004, safety -0.0444, waves +0.0167, prox -0.0210
+   K = 7 − K = 6: +0.0049 ± 0.0025 ; by weighted term lost -0.0116, span +0.0003, safety -0.0001, waves +0.0167, prox -0.0004
+Kendall τ between the laws' orderings: +1.00; pairs both laws resolve in opposite directions: none

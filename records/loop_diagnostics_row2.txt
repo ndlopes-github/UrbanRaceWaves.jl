@@ -1,0 +1,22 @@
+==============================================================================
+loop diagnostics, row2, started 2026-11-25T18:39:17.432
+course silvestre-loop, 2 laps of 5000.0 m; start zone x_start = 500 m; κ_loop = 0.7; window speed harmonic; α = (0.2500, 0.1500, 0.3000, 0.1000, 0.2000); K_max = 7; T_max = 10800 s
+configuration WaveConfig(K=3, q=[0.333, 0.667], g=[300.0, 300.0]s), with its printed mixture; journal journal_score_r2_rows_loop_row_2.tsv
+reference (K=1): T_lost 295.72 s, T_span 6408.7 s   [1.5 min]
+RESULT seed 1 J 0.976876 Bmax 4.0876 at 721 m zone 1.7163 closure 1.2733 kmass 1.869589e+09 kcross 1.834853e+08 n_eval 94264817 n_mixed 26148636 (journal: bit-identical)   [1.4 min]
+RESULT seed 2 J 0.866506 Bmax 3.4688 at 781 m zone 2.0265 closure 1.2485 kmass 1.858868e+09 kcross 1.843192e+08 n_eval 94444239 n_mixed 26489439 (journal: bit-identical)   [1.4 min]
+RESULT seed 3 J 0.828437 Bmax 3.2254 at 905 m zone 1.9828 closure 1.2649 kmass 1.864618e+09 kcross 1.845689e+08 n_eval 94408133 n_mixed 26478517 (journal: bit-identical)   [1.4 min]
+RESULT seed 4 J 0.892495 Bmax 3.5798 at 547 m zone 2.0881 closure 1.2715 kmass 1.887722e+09 kcross 1.879851e+08 n_eval 94237991 n_mixed 26357115 (journal: bit-identical)   [1.4 min]
+RESULT seed 5 J 0.915322 Bmax 3.7354 at 809 m zone 1.8054 closure 1.4257 kmass 1.877279e+09 kcross 1.833692e+08 n_eval 94040332 n_mixed 26492202 (journal: bit-identical)   [1.4 min]
+RESULT seed 6 J 0.907032 Bmax 3.6816 at 761 m zone 1.9487 closure 1.2733 kmass 1.875489e+09 kcross 1.849190e+08 n_eval 94244529 n_mixed 26473528 (journal: bit-identical)   [1.4 min]
+RESULT seed 7 J 0.968784 Bmax 3.9088 at 809 m zone 2.0587 closure 1.3516 kmass 1.901542e+09 kcross 1.854118e+08 n_eval 94433622 n_mixed 26420238 (journal: bit-identical)   [1.3 min]
+RESULT seed 8 J 0.907071 Bmax 3.6288 at 739 m zone 1.8239 closure 1.3207 kmass 1.874009e+09 kcross 1.792062e+08 n_eval 94009272 n_mixed 25839362 (journal: bit-identical)   [1.3 min]
+TOTAL 15009115936.996006 1473264784.5332489 210699037 754082935 6648204 656972 952872 127837193 46398102 1560214 1803722 24841758 17235573 847871 2068552 115943245 29524051 849966 1817483 42412296 40688681 2617920 3262668 89525972 15351752 1158185 1277979 56815880
+cross-lap share of the kernel mass 0.09816; mixed windows 27.9411% of 754082935 evaluations
+  κ_split 0.3, A, lap 1 (κ_X 0.3): agree 0.9882 of 136095241; the split lowers his density in 0.0559 (measured), 0.0537 (predicted); predicted only 656972, measured only 952872
+  κ_split 0.3, B, lap 2 (κ_X 0.7): agree 0.9549 of 74603796; the split lowers his density in 0.6461 (measured), 0.6428 (predicted); predicted only 1560214, measured only 1803722
+  κ_split 0.5, A, lap 1 (κ_X 0.5): agree 0.9786 of 136095241; the split lowers his density in 0.1418 (measured), 0.1329 (predicted); predicted only 847871, measured only 2068552
+  κ_split 0.5, B, lap 2 (κ_X 0.5): agree 0.9642 of 74603796; the split lowers his density in 0.4201 (measured), 0.4071 (predicted); predicted only 849966, measured only 1817483
+  κ_split 0.7, A, lap 1 (κ_X 0.7): agree 0.9568 of 136095241; the split lowers his density in 0.3229 (measured), 0.3182 (predicted); predicted only 2617920, measured only 3262668
+  κ_split 0.7, B, lap 2 (κ_X 0.3): agree 0.9673 of 74603796; the split lowers his density in 0.2229 (measured), 0.2213 (predicted); predicted only 1158185, measured only 1277979
+total 0.2 h, finished 2026-11-25T18:51:42.570
