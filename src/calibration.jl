@@ -158,17 +158,73 @@ function design(rows, spec::Symbol)
     spec === :quadratic &&
         return [o up up .^ 2 dn dn .^ 2 pd fr], (a = 2, e = 4, aq = 3, eq = 5, m = 6, f = 7)
 
-    throw(ArgumentError("specification must be :elevation, :joint or :quadratic, " *
-                        "got $(repr(spec))"))
+    throw(ArgumentError("specification must be :elevation, :joint or :quadratic " *
+                        "(or :centred, in fit_runners only), got $(repr(spec))"))
+end
+
+# A column of one runner's rows as deviations from its mean in each race.
+function _centred_by_race(rows, col::Symbol)
+    x = Vector{Float64}(rows[!, col])
+    out = similar(x)
+    for r in unique(rows.race_id)
+        i = findall(isequal(r), rows.race_id)
+        out[i] .= x[i] .- mean(x[i])
+    end
+    return out
+end
+
+# The `:centred` specification, the model the paper's calibration section states:
+# for one runner, the split's speed deviation regressed on the metres climbed, the
+# metres descended and the race fraction, each as a deviation from its mean in the
+# race, with no intercept and no lag. That is least squares with one intercept per
+# race (Frisch–Waugh–Lovell), so the coefficients are the same whether the response
+# is centred by race or not; it is centred here, so that R² is the share of the
+# within-race variance explained and the residual degrees of freedom count the race
+# intercepts, `n − 3 − races`.
+#
+# The trend is in the model so that a drift of pace is not read as a response to
+# hills; the field takes the two slope coefficients only. Significance is the
+# ordinary t-test of this fit, not the race-clustered one of the paper's tables.
+function _fit_centred(rows)
+    y  = _centred_by_race(rows, :speed_dev_pct)
+    X  = hcat(_centred_by_race(rows, :elev_up), _centred_by_race(rows, :elev_down),
+              _centred_by_race(rows, :frac_race))
+    n  = length(y)
+    nr = length(unique(rows.race_id))
+    dof = n - 3 - nr
+    dof > 0 || throw(ArgumentError("runner $(first(rows.runner)): $n splits in $nr races " *
+                                   "leave no residual degree of freedom for :centred"))
+    rank(X) == 3 ||
+        throw(ArgumentError("runner $(first(rows.runner)): climb, descent and race fraction " *
+                            "are collinear within its races; :centred is not identified"))
+    b  = X \ y
+    r  = y - X * b
+    s2 = dot(r, r) / dof
+    se = sqrt.(max.(diag(inv(X'X)) .* s2, 0.0))
+    tc = _tcrit(dof)
+    return RunnerFit(String(first(rows.runner)), n, mean(rows.baseline_speed) / 3.6,
+                     b[1], b[2], 0.0, 0.0, 0.0, b[3], 1 - dot(r, r) / dot(y, y), dof,
+                     abs(b[1] / se[1]) > tc, abs(b[2] / se[2]) > tc)
 end
 
 """
     fit_runners(df; spec = :joint) -> Vector{RunnerFit}
 
 One independent least-squares fit per runner, pooling that runner's own races.
+
+`spec = :centred` is the model the paper states: climb, descent and race fraction as
+deviations from their race means, no lag of the response (`_fit_centred`). The other
+specifications are those of [`design`](@ref); `:joint`, with the previous split's
+deviation as a regressor, is the one the first calibrated field was built from.
 """
 function fit_runners(df::DataFrame; spec::Symbol = :joint)
     fits = RunnerFit[]
+    if spec === :centred
+        for group in groupby(df, :runner)
+            push!(fits, _fit_centred(group))
+        end
+        return fits
+    end
     for group in groupby(df, :runner)
         # The lag costs one row per runner-race pair, so only the
         # specifications that use it pay for it. Dropping those rows for the
@@ -532,17 +588,36 @@ anyway, and the drift a runner's pace shows over the race is now the pacing type
 of [`PacedField`](@ref)). All five are still drawn, and the last three discarded,
 so that every field drawn before that date is drawn again number for number: the
 runs' calibrated journals rest on it. The pacing drift is left at 0.
+
+# Outside the calibrated speeds
+
+The finish-time distribution reaches well below the slowest calibrated runner (about
+a third of a field of 10⁴ under the 33 runners of the paper), and there the fitted
+lines are extrapolated. Two keywords bound that, both `false` by default, which is
+the field of every record made before 2026-12-04, number for number:
+
+- `clamp_speed = true` evaluates each line at the runner's speed clamped to the range
+  of the `fits`' own speeds, so that outside it the conditional mean of a coefficient
+  is held at its value at the nearest end. The coefficients are in per cent of speed
+  per metre, so the runner's own speed still converts them to the law's units.
+- `truncate_downhill = true` redraws a downhill coefficient that is not negative, as
+  `truncate_uphill` does for the uphill one: a runner who slows on a descent is the
+  residual noise leaving the support when every calibrated runner speeds up on one.
+  The redraws consume random numbers only when the first draw is refused.
 """
 function bootstrap_population(rng::AbstractRNG, fits::Vector{RunnerFit}, N::Integer;
                               distance_m::Real = 10_000.0,
                               bin_edge::Symbol = :left,
-                              truncate_uphill::Bool = true)
+                              truncate_uphill::Bool = true,
+                              clamp_speed::Bool = false,
+                              truncate_downhill::Bool = false)
     N ≥ 1 || throw(ArgumentError("need at least one runner, got N = $N"))
     nf = length(fits)
     nf ≥ 3 || throw(ArgumentError("need at least 3 calibrated runners, got $nf"))
 
     Q = finish_time_quantile(; bin_edge = bin_edge)
     vbar = [f.vbar for f in fits]
+    vlo, vhi = extrema(vbar)
     # params[k, j] is parameter k of calibrated runner j; column-major, so one
     # runner's parameters are contiguous and the resample reads them together.
     params = Matrix{Float64}(undef, length(CONDITIONED), nf)
@@ -595,7 +670,7 @@ function bootstrap_population(rng::AbstractRNG, fits::Vector{RunnerFit}, N::Inte
                 rss += r * r
             end
             sd = sqrt(rss / (nf - 2))
-            mu = intercept + slope * vi
+            mu = intercept + slope * (clamp_speed ? clamp(vi, vlo, vhi) : vi)
             value = mu + sd * randn(rng)
             # Climbing cannot make a runner faster. All fourteen calibrated
             # runners have α < 0, so a non-negative draw is the residual noise
@@ -603,7 +678,7 @@ function bootstrap_population(rng::AbstractRNG, fits::Vector{RunnerFit}, N::Inte
             # draw is truncated rather than clamped, which would pile mass on
             # the boundary. Without this, 0.93 % of a 10⁴ field runs uphill
             # faster than on the flat.
-            if truncate_uphill && k == 1
+            if (truncate_uphill && k == 1) || (truncate_downhill && k == 2)
                 tries = 0
                 while value ≥ 0 && tries < 64
                     value = mu + sd * randn(rng)

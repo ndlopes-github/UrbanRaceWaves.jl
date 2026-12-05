@@ -57,6 +57,7 @@ export total_time, time_lost_per_runner
 # --- congestion as a crossing count (§5) ----------------------------------
 export momentum_retention, advance_state!
 export CrossingSpec, CrossingField, crossing_threshold, record_crossing!, sweep_crossings!
+export flush_crossings!
 export congested, bottleneck_positions, proximity_ratio, safety_excess, ncandidates, mean_density
 export bmax, bmax_location, bmax_zone
 

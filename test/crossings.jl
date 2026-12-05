@@ -135,16 +135,231 @@
         @test g.peak_hard[100] ≈ f.peak_hard[100] rtol = 0.05
     end
 
-    @testset "crossings out of order within a step are handled exactly" begin
+    @testset "a burst fed backwards gives the same peak" begin
         # Runners are processed in index order, so several crossing one candidate
-        # inside one step can arrive out of time order. The window must trim
-        # against the largest time seen, not the newest.
+        # inside one step can arrive out of time order. The window trims against
+        # the largest time seen, not the newest, so a burst shorter than the window
+        # is counted whole in either order. (Out-of-order arrival is NOT exact in
+        # general under the default recorder: see the next testset.)
         f = CrossingField(m, flat10, CrossingSpec())
         g = CrossingField(m, flat10, CrossingSpec())
         ts = [10.0 + 0.02 * i for i in 1:72]
         for t in ts;              record_crossing!(f, 7, t, 3.0); end
         for t in reverse(ts);     record_crossing!(g, 7, t, 3.0); end
         @test f.peak_hard[7] ≈ g.peak_hard[7] rtol = 1e-9
+    end
+
+    @testset "time_ordered: the recorder returns the sliding-window maximum" begin
+        # The definition, by brute force: at a candidate, the largest ratio over the
+        # windows (t_j − Δt, t_j] that end at a crossing. Summed in time order, as
+        # the recorder sums, so the comparison can be exact. For the same reason `w`
+        # is always the candidate's own width, `f.widths[k]`: the flat course's is
+        # 10 m from a spline, which returns 10.000000000000002 at 3 % of the
+        # candidates, and the literal 10.0 then differs in the last digit.
+        function brute(ts, vs, dt, rho, w, vbar, harmonic; laps = nothing)
+            p = sortperm(ts; alg = MergeSort)
+            t = ts[p]; v = vs[p]
+            l = laps === nothing ? nothing : laps[p]
+            best = 0.0; bestlate = 0.0
+            for j in eachindex(t)
+                s = 0.0; n = 0; late = false
+                for i in eachindex(t)
+                    t[j] - dt < t[i] ≤ t[j] || continue
+                    s += harmonic ? 1.0 / v[i] : v[i]
+                    n += 1
+                    l === nothing || (late |= l[i] ≥ 1)
+                end
+                b = harmonic ? s / (rho * w * dt) :
+                    (vm = s / n; vm > 0 || (vm = vbar); n / (rho * w * vm * dt))
+                best = max(best, b)
+                late && (bestlate = max(bestlate, b))
+            end
+            return best, bestlate
+        end
+
+        @testset "the smallest stream the default recorder gets wrong" begin
+            # One early crossing, then two of one step, the later one recorded
+            # first. The window that ends at 2.05 s holds the first and the third
+            # crossing; the default recorder dropped the first when 2.35 s arrived.
+            stream = ((0.1, 1.0), (2.35, 4.0), (2.05, 4.0))
+            for harmonic in (false, true)
+                d = CrossingField(m, flat10, CrossingSpec(harmonic_speed = harmonic))
+                o = CrossingField(m, flat10, CrossingSpec(harmonic_speed = harmonic,
+                                                          time_ordered = true))
+                for (t, v) in stream
+                    record_crossing!(d, 350, t, v)
+                    record_crossing!(o, 350, t, v)
+                end
+                @test o.peak_hard[350] == 0.0            # nothing evaluated before the flush
+                flush_crossings!(o)
+                ts = [s[1] for s in stream]; vs = [s[2] for s in stream]
+                exact = brute(ts, vs, 2.0, 1.2, o.widths[350], 3.0, harmonic)[1]
+                @test o.peak_hard[350] == exact
+                harmonic && @test d.peak_hard[350] < exact
+                harmonic && @test exact ≈ 1.25 / (1.2 * o.widths[350] * 2.0)
+                @test isempty(o.touched) && all(isinf, o.tnew)
+                # the totals do not depend on the recorder
+                @test (o.ncross[350], o.vsum[350], o.tfirst[350], o.tlast[350]) ==
+                      (d.ncross[350], d.vsum[350], d.tfirst[350], d.tlast[350])
+            end
+        end
+
+        @testset "random streams, a step at a time, against brute force" begin
+            rng = Xoshiro(20261204)
+            hh = 0.4
+            for harmonic in (false, true), trial in 1:20
+                d = CrossingField(m, flat10, CrossingSpec(harmonic_speed = harmonic))
+                o = CrossingField(m, flat10, CrossingSpec(harmonic_speed = harmonic,
+                                                          time_ordered = true))
+                s = CrossingField(m, flat10, CrossingSpec(harmonic_speed = harmonic))
+                ts = Float64[]; vs = Float64[]
+                for n in 0:59
+                    # up to 14 crossings in the step, in the order of the runners
+                    tstep = [n * hh + hh * rand(rng) for _ in 1:rand(rng, 0:14)]
+                    vstep = [1.0 + 4.0 * rand(rng) for _ in tstep]
+                    for (t, v) in zip(tstep, vstep)
+                        record_crossing!(d, 9, t, v)
+                        record_crossing!(o, 9, t, v)
+                    end
+                    flush_crossings!(o)
+                    flush_crossings!(d)                  # a no-op under the default
+                    p = sortperm(tstep)                  # the same step, in time order
+                    for i in p
+                        record_crossing!(s, 9, tstep[i], vstep[i])
+                    end
+                    append!(ts, tstep); append!(vs, vstep)
+                end
+                hard = brute(ts, vs, 2.0, 1.2, o.widths[9], 3.0, harmonic)[1]
+                mild = brute(ts, vs, 5.0, 0.375, o.widths[9], 3.0, harmonic)[1]
+                @test o.peak_hard[9] == hard
+                @test o.peak_mild[9] == mild
+                # fed in time order, the default recorder is exact too
+                @test s.peak_hard[9] == hard
+                @test s.peak_mild[9] == mild
+                # fed in the runners' order it is a lower bound (harmonic ratio)
+                if harmonic
+                    @test d.peak_hard[9] ≤ hard
+                    @test d.peak_mild[9] ≤ mild
+                end
+                # what is kept is at most two windows deep
+                @test all(>(ts[end] - 2 * 5.0 - hh), o.tmild[9])
+                @test length(o.thard[9]) ≤ length(o.tmild[9])
+            end
+        end
+
+        @testset "equal times, within a step and across two" begin
+            # 0.4 s ends one step and starts the next; three crossings share it.
+            o = CrossingField(m, flat10, CrossingSpec(harmonic_speed = true, time_ordered = true))
+            for (t, v) in ((0.1, 2.0), (0.4, 3.0), (0.4, 1.5))
+                record_crossing!(o, 3, t, v)
+            end
+            flush_crossings!(o)
+            for (t, v) in ((0.4, 2.5), (0.7, 4.0), (0.7, 4.0))
+                record_crossing!(o, 3, t, v)
+            end
+            flush_crossings!(o)
+            ts = [0.1, 0.4, 0.4, 0.4, 0.7, 0.7]; vs = [2.0, 3.0, 1.5, 2.5, 4.0, 4.0]
+            @test o.peak_hard[3] == brute(ts, vs, 2.0, 1.2, o.widths[3], 3.0, true)[1]
+            @test o.peak_mild[3] == brute(ts, vs, 5.0, 0.375, o.widths[3], 3.0, true)[1]
+        end
+
+        @testset "runners swept through a stretch, as the integrator sweeps them" begin
+            # 150 runners at changing speeds; each step sweeps them in index order,
+            # then flushes. The crossing times are recomputed here from the same
+            # interpolation, candidate by candidate.
+            rng = Xoshiro(5)
+            hh = 0.4
+            xs = CrossingSpec(harmonic_speed = true, time_ordered = true)
+            o = CrossingField(m, flat10, xs)
+            d = CrossingField(m, flat10, CrossingSpec(harmonic_speed = true))
+            x = -30.0 .* rand(rng, 150)
+            rec = Dict{Int,Tuple{Vector{Float64},Vector{Float64}}}()
+            for n in 0:149
+                for i in eachindex(x)
+                    x1 = x[i] + hh * (0.5 + 4.5 * rand(rng))
+                    sweep_crossings!(o, x[i], x1, n * hh, hh)
+                    sweep_crossings!(d, x[i], x1, n * hh, hh)
+                    dx = x1 - x[i]
+                    for k in max(1, ceil(Int, x[i] / 2.0 + 0.5)):floor(Int, x1 / 2.0 + 0.5)
+                        tv = get!(rec, k, (Float64[], Float64[]))
+                        push!(tv[1], n * hh + hh * (o.centres[k] - x[i]) / dx)
+                        push!(tv[2], dx / hh)
+                    end
+                    x[i] = x1
+                end
+                flush_crossings!(o)
+            end
+            @test length(rec) > 50
+            lower = 0
+            for (k, (ts, vs)) in rec
+                @test o.ncross[k] == length(ts)
+                @test o.peak_hard[k] == brute(ts, vs, 2.0, 1.2, o.widths[k], 3.0, true)[1]
+                @test o.peak_mild[k] == brute(ts, vs, 5.0, 0.375, o.widths[k], 3.0, true)[1]
+                @test d.peak_hard[k] ≤ o.peak_hard[k] && d.peak_mild[k] ≤ o.peak_mild[k]
+                lower += d.peak_hard[k] < o.peak_hard[k]
+            end
+            @test lower > 0                    # the default recorder does miss windows
+            @test bmax(d) ≤ bmax(o) && safety_excess(d) ≤ safety_excess(o)
+        end
+
+        @testset "a course of several laps: later-lap windows and κ_loop" begin
+            mε = ModelSpec(Enriched(); kernel_ramp = 0.5)
+            ring = flat_course("ring"; length_m = 1000.0, nlaps = 2)
+            rec! = UrbanRaceWaves._record_crossing_loop!
+            rng = Xoshiro(8)
+            xs = CrossingSpec(x_start = 100.0, kappa_loop = 0.7, harmonic_speed = true,
+                              time_ordered = true)
+            o = CrossingField(mε, ring, xs)
+            for k in (1, 26, 300)              # in the closure zone, in the start zone, beyond
+                ts = Float64[]; vs = Float64[]; ls = Int[]
+                for n in 0:79
+                    for _ in 1:rand(rng, 0:9)
+                        t = n * 0.4 + 0.4 * rand(rng); v = 1.0 + 4.0 * rand(rng)
+                        lap = n < 40 ? 0 : rand(rng, 0:1)
+                        rec!(o, k, t, v, lap)
+                        push!(ts, t); push!(vs, v); push!(ls, lap)
+                    end
+                    flush_crossings!(o)
+                end
+                a = o.anchor[k]
+                @test a == (k == 1 ? 0.7 : 1.0)
+                hard, hardlate = brute(ts, vs, 2.0, a * 1.2, o.widths[k], 3.0, true; laps = ls)
+                mild, mildlate = brute(ts, vs, 5.0, a * 0.375, o.widths[k], 3.0, true; laps = ls)
+                @test o.peak_hard[k] == hard && o.peak_hard_late[k] == hardlate
+                @test o.peak_mild[k] == mild && o.peak_mild_late[k] == mildlate
+                @test hardlate > 0 && hardlate ≤ hard
+            end
+        end
+
+        @testset "in a race: the same race, peaks at least the default's" begin
+            law = ModelSpec(Enriched(); kernel_ramp = 0.5, delay_fade = 0.01,
+                            pace_from_line = true, wave_start_median = true,
+                            memory_length = 0.0, kernel_reach = 5.5, kernel_taper = 2.5)
+            course = silvestre_course()
+            cfg = SimConfig(endtime = 9_000.0, sample_every = 8.0)
+            pop = sample_population(Xoshiro(3), 1500)
+            st  = assign_start(Xoshiro(3), pop, WaveConfig(1), course)
+            d = CrossingField(law, course, CrossingSpec(x_start = 500.0, harmonic_speed = true))
+            o = CrossingField(law, course, CrossingSpec(x_start = 500.0, harmonic_speed = true,
+                                                        time_ordered = true))
+            rd = simulate(law, cfg, course, pop, st; crossings = d)
+            ro = simulate(law, cfg, course, pop, st; crossings = o)
+            @test isequal(ro.finish_time, rd.finish_time)   # the recorder only watches
+            @test o.ncross == d.ncross && o.vsum == d.vsum
+            @test isempty(o.touched) && all(isinf, o.tnew)  # flushed at every step
+            @test all(o.peak_hard .≥ d.peak_hard) && all(o.peak_mild .≥ d.peak_mild)
+            @test any(o.peak_hard .> d.peak_hard)
+            @test bmax(o) ≥ bmax(d) && safety_excess(o) ≥ safety_excess(d)
+        end
+
+        @testset "the fingerprint omits it at false, so old journals replay" begin
+            fp(x) = (io = IOBuffer(); UrbanRaceWaves._fp(io, x); String(take!(io)))
+            @test fp(CrossingSpec(x_start = 500.0, harmonic_speed = true)) ==
+                  "CrossingSpec(spacing=2.0;rho_mild=0.375;dt_mild=5.0;rho_hard=1.2;dt_hard=2.0;" *
+                  "vbar=3.0;tau=0.8;x_start=500.0;harmonic_speed=true;)"
+            @test occursin("time_ordered=true;", fp(CrossingSpec(time_ordered = true)))
+            @test !CrossingSpec().time_ordered
+        end
     end
 
     @testset "sweep_crossings! finds every candidate in the step" begin

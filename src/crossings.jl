@@ -87,6 +87,26 @@ every run before 2026-11-03, bit for bit.
 every run before version 11.14. `true`: the harmonic mean, the space-mean speed
 that `flow = density × width × speed` calls for (the authors, 2026-11-18). The
 ratio is then at least the arithmetic one, window by window.
+
+# Note on `time_ordered`
+
+The criterion is a maximum over sliding windows: at a candidate, over every window
+of length `Δt` that ends at a crossing.
+
+`false` (the default, and every record of the paper's tables): each crossing is
+handed to the window as the integrator meets it, runner by runner within a step, and
+the one window evaluated is the one that ends at the latest crossing seen so far. A
+crossing that arrives after a later one of the same step never ends a complete
+window, because the crossings it would need were dropped when the later one arrived.
+So the recorded peak is a lower bound of the maximum, exact when crossings arrive in
+time order (for the harmonic ratio, which is monotone in the window's set; see
+`_window_ratio!`).
+
+`true`: a step's crossings are kept until the step is complete, and
+[`flush_crossings!`](@ref) then evaluates the window that ends at each of them, in
+time order. The peaks are the maximum itself (the argument is above
+`flush_crossings!`). The peaks are current only after the flush; the integrator
+flushes once per step.
 """
 Base.@kwdef struct CrossingSpec
     spacing::Float64  = 2.0
@@ -99,9 +119,10 @@ Base.@kwdef struct CrossingSpec
     x_start::Float64  = 0.0
     kappa_loop::Float64 = 1.0
     harmonic_speed::Bool = false
+    time_ordered::Bool = false
 
     function CrossingSpec(spacing, rho_mild, dt_mild, rho_hard, dt_hard, vbar, tau, x_start,
-                          kappa_loop, harmonic_speed)
+                          kappa_loop, harmonic_speed, time_ordered = false)
         spacing > 0 || throw(ArgumentError("spacing must be positive, got $spacing"))
         rho_mild > 0 || throw(ArgumentError("rho_mild must be positive, got $rho_mild"))
         rho_hard > 0 || throw(ArgumentError("rho_hard must be positive, got $rho_hard"))
@@ -117,7 +138,8 @@ Base.@kwdef struct CrossingSpec
         0 < kappa_loop ≤ 1 || throw(ArgumentError("kappa_loop must lie in (0,1], got $kappa_loop"))
         return new(Float64(spacing), Float64(rho_mild), Float64(dt_mild),
                    Float64(rho_hard), Float64(dt_hard), Float64(vbar), Float64(tau),
-                   Float64(x_start), Float64(kappa_loop), Bool(harmonic_speed))
+                   Float64(x_start), Float64(kappa_loop), Bool(harmonic_speed),
+                   Bool(time_ordered))
     end
 end
 
@@ -186,6 +208,11 @@ struct CrossingField
     peak_hard_late::Vector{Float64}
     lmild::Vector{Vector{Int}}
     lhard::Vector{Vector{Int}}
+    # The time-ordered recorder (`spec.time_ordered`), unused otherwise: per candidate
+    # the earliest crossing time received since the last flush (`Inf` when none), and
+    # the candidates that received one.
+    tnew::Vector{Float64}
+    touched::Vector{Int}
 end
 
 function CrossingField(m::ModelSpec, course::Course, spec::CrossingSpec)
@@ -208,7 +235,8 @@ function CrossingField(m::ModelSpec, course::Course, spec::CrossingSpec)
                              v(), v(), v(), v(), fill(-Inf, nb),
                              zeros(Int, nb), zeros(Float64, nb),
                              fill(Inf, nb), fill(-Inf, nb), spec,
-                             L, 1, Float64[], Float64[], Float64[], Vector{Int}[], Vector{Int}[])
+                             L, 1, Float64[], Float64[], Float64[], Vector{Int}[], Vector{Int}[],
+                             fill(Inf, nb), Int[])
     end
     # A loop: the candidates lie on one lap, each counting the crossings of every lap.
     L = course.lap_length
@@ -224,7 +252,8 @@ function CrossingField(m::ModelSpec, course::Course, spec::CrossingSpec)
                          vf(), vf(), vf(), vf(), fill(-Inf, nb),
                          zeros(Int, nb), zeros(Float64, nb),
                          fill(Inf, nb), fill(-Inf, nb), spec,
-                         L, course.nlaps, anchor, zeros(Float64, nb), zeros(Float64, nb), vi(), vi())
+                         L, course.nlaps, anchor, zeros(Float64, nb), zeros(Float64, nb), vi(), vi(),
+                         fill(Inf, nb), Int[])
 end
 
 ncandidates(f::CrossingField) = length(f.centres)
@@ -299,6 +328,13 @@ One runner crossing candidate `k` at time `t` travelling at speed `v`.
         f.ncross[k] += 1; f.vsum[k] += v
         t < f.tfirst[k] && (f.tfirst[k] = t)
         t > f.tlast[k]  && (f.tlast[k]  = t)
+        if f.spec.time_ordered
+            # Kept, in time order, until `flush_crossings!` evaluates the windows.
+            _insert_sorted!(f.tmild[k], f.vmild[k], t, v)
+            _insert_sorted!(f.thard[k], f.vhard[k], t, v)
+            _mark_new!(f, k, t)
+            return nothing
+        end
         w = f.widths[k]
         b = _window_ratio!(f.tmild[k], f.vmild[k], t, v, tm,
                            f.spec.dt_mild, f.spec.rho_mild, w, f.spec.vbar,
@@ -360,6 +396,12 @@ end
         f.ncross[k] += 1; f.vsum[k] += v
         t < f.tfirst[k] && (f.tfirst[k] = t)
         t > f.tlast[k]  && (f.tlast[k]  = t)
+        if f.spec.time_ordered
+            _insert_sorted!(f.tmild[k], f.vmild[k], f.lmild[k], t, v, lap)
+            _insert_sorted!(f.thard[k], f.vhard[k], f.lhard[k], t, v, lap)
+            _mark_new!(f, k, t)
+            return nothing
+        end
         w = f.widths[k]
         a = f.anchor[k]
         b, late = _window_ratio_laps!(f.tmild[k], f.vmild[k], f.lmild[k], t, v, lap, tm,
@@ -425,6 +467,192 @@ the crossings of every lap.
     @inbounds for k in klo:khi
         record_crossing!(f, k, t0 + h * (f.centres[k] - x0) / dx, v)
     end
+    return nothing
+end
+
+# --------------------------------------------------------------------------
+# The time-ordered recorder (`CrossingSpec.time_ordered`)
+# --------------------------------------------------------------------------
+
+# Insert (t, v) into a window kept in ascending time, after any crossing of the
+# same time: the insertion of `_window_ratio!`, without its trimming.
+@inline function _insert_sorted!(ts::Vector{Float64}, vs::Vector{Float64}, t::Float64, v::Float64)
+    i = length(ts)
+    push!(ts, t); push!(vs, v)
+    @inbounds while i ≥ 1 && ts[i] > t
+        ts[i + 1] = ts[i]; vs[i + 1] = vs[i]
+        ts[i] = t;         vs[i] = v
+        i -= 1
+    end
+    return nothing
+end
+
+@inline function _insert_sorted!(ts::Vector{Float64}, vs::Vector{Float64}, ls::Vector{Int},
+                                 t::Float64, v::Float64, lap::Int)
+    i = length(ts)
+    push!(ts, t); push!(vs, v); push!(ls, lap)
+    @inbounds while i ≥ 1 && ts[i] > t
+        ts[i + 1] = ts[i]; vs[i + 1] = vs[i]; ls[i + 1] = ls[i]
+        ts[i] = t;         vs[i] = v;         ls[i] = lap
+        i -= 1
+    end
+    return nothing
+end
+
+@inline function _mark_new!(f::CrossingField, k::Int, t::Float64)
+    @inbounds begin
+        isfinite(f.tnew[k]) || push!(f.touched, k)
+        t < f.tnew[k] && (f.tnew[k] = t)
+    end
+    return nothing
+end
+
+# The ratio of the crossings lo:j of a window kept in time order, with the
+# arithmetic of `_window_ratio!` and `_harmonic_ratio`, in the same order of
+# summation.
+@inline function _range_ratio(vs::Vector{Float64}, lo::Int, j::Int, dt::Float64,
+                              rho::Float64, w::Float64, vbar::Float64, harmonic::Bool)
+    s = 0.0
+    if harmonic
+        @inbounds for i in lo:j
+            s += 1.0 / vs[i]
+        end
+        return s / (rho * w * dt)
+    end
+    @inbounds for i in lo:j
+        s += vs[i]
+    end
+    n = j - lo + 1
+    vm = s / n
+    vm > 0 || (vm = vbar)
+    return n / (rho * w * vm * dt)
+end
+
+# One level of one candidate at a flush: the largest ratio over the windows that end
+# at the crossings of time ≥ tnew, and, on a course of several laps (`ls` not
+# `nothing`), the largest over those of them that hold a crossing of a later lap.
+# The window is then cut to the crossings later than `T − 2Δt`, T its latest.
+function _flush_level!(ts::Vector{Float64}, vs::Vector{Float64},
+                       ls::Union{Nothing,Vector{Int}}, tnew::Float64, dt::Float64,
+                       rho::Float64, w::Float64, vbar::Float64, harmonic::Bool)
+    n = length(ts)
+    best = 0.0
+    bestlate = 0.0
+    @inbounds begin
+        j0 = n
+        while j0 > 1 && ts[j0 - 1] ≥ tnew
+            j0 -= 1
+        end
+        # the first crossing later than ts[j0] − dt; `lo` then only moves forward
+        lo = searchsortedlast(ts, ts[j0] - dt) + 1
+        for j in j0:n
+            tj = ts[j]
+            # crossings of one time share one window, evaluated at the last of them
+            j < n && ts[j + 1] == tj && continue
+            cut = tj - dt
+            while ts[lo] ≤ cut
+                lo += 1
+            end
+            b = _range_ratio(vs, lo, j, dt, rho, w, vbar, harmonic)
+            b > best && (best = b)
+            if ls !== nothing && b > bestlate
+                for i in lo:j
+                    if ls[i] ≥ 1
+                        bestlate = b
+                        break
+                    end
+                end
+            end
+        end
+        cut = ts[n] - 2 * dt
+        drop = 0
+        while drop < n && ts[drop + 1] ≤ cut
+            drop += 1
+        end
+        if drop > 0
+            deleteat!(ts, 1:drop); deleteat!(vs, 1:drop)
+            ls === nothing || deleteat!(ls, 1:drop)
+        end
+    end
+    return best, bestlate
+end
+
+"""
+    flush_crossings!(f)
+
+Under `CrossingSpec(time_ordered = true)`: evaluate the windows of the crossings
+received since the last flush, and update the peaks. The integrator calls it once per
+step, after every runner's crossings of the step are recorded. It does nothing under
+the default recorder.
+
+# What it computes, and why it is the maximum
+
+At one candidate and one level, write the crossings as `(t_i, v_i)`, the window of
+crossing `j` as `W_j = {i : t_j − Δt < t_i ≤ t_j}`, and `R(W)` for the ratio of a set
+of crossings. The criterion's peak is `max_j R(W_j)`: a window of length `Δt` can be
+slid until it ends at its last crossing without losing one.
+
+The windows are kept in time order, and cut after a flush to the crossings later than
+`T − 2Δt`, `T` being the latest time at the candidate. At a flush, with `t_new` the
+earliest time received since the previous one, every crossing `j` with `t_j ≥ t_new`
+has its window evaluated on what the candidate holds.
+
+**Hypothesis.** No crossing is received with a time earlier than `T − Δt`, `T` the
+latest time at its candidate at the previous flush. The integrator meets it with room
+to spare: the crossings of a step lie in the step, and the steps follow one another.
+
+**Claim.** Under the hypothesis, the last evaluation of every crossing `j` is on
+exactly `W_j`.
+
+*Nothing of `W_j` arrives after it.* Let `i ∈ W_j` be received after a flush that
+evaluated `j`. Then `t_i ≤ t_j`, so at the flush that follows, `t_new ≤ t_j`, and `j`
+is evaluated again provided it is still held. It is: a cut drops times `≤ T' − 2Δt`,
+and `t_j ≥ t_i ≥ T' − Δt` by the hypothesis.
+
+*Nothing of `W_j` has been cut before it.* The members of `W_j` are later than
+`t_j − Δt`, and an earlier cut dropped times `≤ T_e − 2Δt`. If `j` was received after
+that cut, `t_j ≥ T_e − Δt` by the hypothesis. If not, it is being evaluated again
+because some crossing `i*`, received after the cut, has `t_{i*} = t_new ≤ t_j`, and
+`t_{i*} ≥ T_e − Δt`. Either way `t_j − Δt ≥ T_e − 2Δt`.
+
+*Ties.* Crossings of one time have one window; it is evaluated once, at the last of
+them, and so holds them all.
+
+**Consequences.** The peak is at least `max_j R(W_j)`, for either ratio. Every set
+evaluated is a `W_j` restricted to the crossings received so far, so for the harmonic
+ratio, which only grows with the set, the peak is at most `max_j R(W_j)`: it is equal
+to it. For the arithmetic ratio it is equal unless a crossing arrives, in a later
+step, with a time not later than one already evaluated, which in the integrator needs
+two crossing times of different steps to coincide to rounding.
+
+The default recorder evaluates, per crossing received, the window that ends at the
+latest time seen, on the crossings received so far: a subset of a `W_j`. Its peak is
+therefore at most this one for the harmonic ratio (tested).
+
+# Courses of several laps
+
+The peaks over the windows that hold a crossing of a later lap are kept apart, as by
+the default recorder, and the anchors carry `κ_loop` in the loop-closure zone.
+"""
+function flush_crossings!(f::CrossingField)
+    isempty(f.touched) && return nothing
+    sp = f.spec
+    loop = f.nlaps > 1
+    @inbounds for k in f.touched
+        tn = f.tnew[k]
+        f.tnew[k] = Inf
+        w = f.widths[k]
+        a = loop ? f.anchor[k] : 1.0
+        b, bl = _flush_level!(f.tmild[k], f.vmild[k], loop ? f.lmild[k] : nothing, tn,
+                              sp.dt_mild, a * sp.rho_mild, w, sp.vbar, sp.harmonic_speed)
+        b > f.peak_mild[k] && (f.peak_mild[k] = b)
+        loop && bl > f.peak_mild_late[k] && (f.peak_mild_late[k] = bl)
+        b, bl = _flush_level!(f.thard[k], f.vhard[k], loop ? f.lhard[k] : nothing, tn,
+                              sp.dt_hard, a * sp.rho_hard, w, sp.vbar, sp.harmonic_speed)
+        b > f.peak_hard[k] && (f.peak_hard[k] = b)
+        loop && bl > f.peak_hard_late[k] && (f.peak_hard_late[k] = bl)
+    end
+    empty!(f.touched)
     return nothing
 end
 

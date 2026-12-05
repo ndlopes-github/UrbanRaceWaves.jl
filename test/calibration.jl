@@ -338,3 +338,142 @@ end
         end
     end
 end
+
+@testset "§4 the model as the paper states it: :centred, the clamp, the downhill rule" begin
+
+    # A record with what :centred has to see through: an intercept per race, a
+    # trend, and climbs and descents inside every race.
+    function race_splits(; trend = -4.0, noise = 0.05)
+        rng = Xoshiro(21)
+        rows = NamedTuple[]
+        truth = Dict("fast" => (vbar = 14.4, α = -0.20, η = -0.10),
+                     "slow" => (vbar = 10.8, α = -0.40, η = -0.05))
+        for (name, t) in truth, race in 1:4, lap in 1:12
+            up   = 25.0 * rand(rng) * (rand(rng) < 0.6)
+            down = -25.0 * rand(rng) * (rand(rng) < 0.6)
+            dev  = 2.0 * race + t.α * up + t.η * down + trend * lap / 12 + noise * randn(rng)
+            push!(rows, (runner = name, race_id = race, lap = lap,
+                         speed_dev_pct = dev, baseline_speed = t.vbar,
+                         elev_up = up, elev_down = down, frac_race = lap / 12))
+        end
+        return DataFrame(rows), truth
+    end
+    loaded(df) = (p = joinpath(mktempdir(), "s.csv"); CSV.write(p, df); load_splits(p))
+
+    @testset ":centred recovers a planted response through race intercepts and a trend" begin
+        df, truth = race_splits()
+        fits = fit_runners(loaded(df); spec = :centred)
+        @test length(fits) == 2
+        for f in fits
+            t = truth[f.runner]
+            @test f.alpha ≈ t.α atol = 0.005
+            @test f.eta   ≈ t.η atol = 0.005
+            @test f.fatigue ≈ -4.0 atol = 0.2          # the trend, per unit race fraction
+            @test f.momentum == 0.0                    # no lag of the response
+            @test f.alpha_quad == 0.0 && f.eta_quad == 0.0
+            @test f.n == 48                            # every split, the first of a race too
+            @test f.dof == 48 - 3 - 4                  # three slopes and four race intercepts
+            @test f.vbar ≈ t.vbar / 3.6 rtol = 1e-12
+            @test f.r2 > 0.99 && f.alpha_sig
+        end
+        # The lagged fit, on the same record, reads the race intercepts and the trend
+        # into its coefficients: it is not the same estimator.
+        lag = fit_runners(loaded(df); spec = :joint)
+        @test maximum(abs(a.alpha - b.alpha) for (a, b) in zip(fits, lag)) > 1e-3
+    end
+
+    @testset ":centred is least squares with one intercept per race" begin
+        df, _ = race_splits(noise = 1.0)
+        fits = fit_runners(loaded(df); spec = :centred)
+        for f in fits
+            g = sort(filter(r -> r.runner == f.runner, df), [:race_id, :lap])
+            D = Float64.(g.race_id .== permutedims(unique(g.race_id)))
+            b = hcat(g.elev_up, g.elev_down, g.frac_race, D) \ g.speed_dev_pct
+            @test f.alpha ≈ b[1] rtol = 1e-9
+            @test f.eta ≈ b[2] rtol = 1e-9
+            @test f.fatigue ≈ b[3] rtol = 1e-9
+        end
+        # so a constant added to one race's deviations changes no coefficient
+        shifted = copy(df)
+        shifted.speed_dev_pct .+= 7.5 .* (shifted.race_id .== 2)
+        for (a, b) in zip(fits, fit_runners(loaded(shifted); spec = :centred))
+            @test a.alpha ≈ b.alpha atol = 1e-10
+            @test a.eta ≈ b.eta atol = 1e-10
+            @test a.r2 ≈ b.r2 atol = 1e-10
+        end
+    end
+
+    @testset ":centred refuses what it cannot identify" begin
+        df, _ = race_splits()
+        # one split per race: nothing is left once the race means are removed
+        @test_throws ArgumentError fit_runners(loaded(filter(r -> r.lap == 1, df)); spec = :centred)
+        # a runner who never climbs: the uphill column is zero
+        flat = copy(df); flat.elev_up .= 0.0
+        @test_throws ArgumentError fit_runners(loaded(flat); spec = :centred)
+        @test_throws ArgumentError fit_runners(loaded(df); spec = :nonesuch)
+    end
+
+    # Runners exactly on two lines, so that every resample refits the same lines with
+    # no scatter, and a drawn coefficient is the line's value.
+    line_alpha(v) = -0.50 + 0.05 * v
+    line_eta(v)   =  0.10 - 0.10 * v
+    onlines = [RunnerFit("r$i", 60, v, line_alpha(v), line_eta(v), 0.0, 0.0, 0.0, 0.0,
+                         0.5, 55, true, true) for (i, v) in enumerate((2.8, 3.1, 3.6, 4.2))]
+
+    @testset "clamp_speed holds the conditional mean outside the calibrated speeds" begin
+        free = bootstrap_population(Xoshiro(4), onlines, 4000)
+        held = bootstrap_population(Xoshiro(4), onlines, 4000; clamp_speed = true)
+        @test held.baseline_speed == free.baseline_speed      # no draw is refused on these lines
+        v = held.baseline_speed
+        @test count(<(2.8), v) > 100 && count(>(4.2), v) > 10  # both tails are populated
+        a(pop) = pop.slope_up_lin ./ (10 .* v)                 # back to per cent per metre
+        e(pop) = pop.slope_down_lin ./ (10 .* v)
+        @test all(isapprox.(a(free), line_alpha.(v); atol = 1e-9))
+        @test all(isapprox.(e(free), line_eta.(v); atol = 1e-9))
+        vc = clamp.(v, 2.8, 4.2)
+        @test all(isapprox.(a(held), line_alpha.(vc); atol = 1e-9))
+        @test all(isapprox.(e(held), line_eta.(vc); atol = 1e-9))
+        # the runner's own speed still converts the coefficient to the law's units
+        slow = findfirst(<(2.8), v)
+        @test held.slope_down_lin[slow] ≈ 10 * v[slow] * line_eta(2.8) atol = 1e-8
+    end
+
+    @testset "truncate_downhill: no synthetic runner slows on a descent" begin
+        fits = [RunnerFit("a", 60, 2.8, -0.40, -0.05, 0.0, 0.0, 0.0, -20.0, 0.5, 55, true, true),
+                RunnerFit("b", 60, 3.6, -0.25, -0.15, 0.0, 0.0, 0.0,  -8.0, 0.5, 55, true, true),
+                RunnerFit("c", 60, 4.2, -0.18, -0.22, 0.0, 0.0, 0.0,  -4.0, 0.5, 55, true, true),
+                RunnerFit("d", 60, 3.1, -0.33, -0.02, 0.0, 0.0, 0.0, -14.0, 0.5, 55, true, true)]
+        off = bootstrap_population(Xoshiro(2), fits, 3000; clamp_speed = true)
+        on  = bootstrap_population(Xoshiro(2), fits, 3000; clamp_speed = true, truncate_downhill = true)
+        @test count(≥(0), off.slope_down_lin) > 0
+        @test all(<(0), on.slope_down_lin) && all(<(0), on.slope_up_lin)
+        # the defaults are the field as it always was
+        @test bootstrap_population(Xoshiro(2), fits, 300).slope_down_lin ==
+              bootstrap_population(Xoshiro(2), fits, 300; clamp_speed = false,
+                                   truncate_downhill = false).slope_down_lin
+    end
+
+    @testset "the paper's 33 runners under :centred" begin
+        path = joinpath(@__DIR__, "..", "data", "runners", "splits_33_runners.csv")
+        fits = fit_runners(load_splits(path); spec = :centred)
+        @test length(fits) == 33
+        @test sum(f.n for f in fits) == 2187                 # no split is dropped for a lag
+        v = [f.vbar for f in fits]
+        @test minimum(v) ≈ 2.602 atol = 1e-3
+        @test maximum(v) ≈ 4.434 atol = 1e-3
+        @test mean(f.alpha for f in fits) ≈ -0.2609 atol = 5e-4
+        @test mean(f.eta for f in fits) ≈ -0.1994 atol = 5e-4
+        @test cor(v, [f.alpha for f in fits]) ≈ 0.503 atol = 2e-3
+        @test cor(v, [f.eta for f in fits]) ≈ -0.622 atol = 2e-3
+        # every one of them slows on a climb and none slows on a descent, which is
+        # what the two truncations of the field rest on
+        @test all(f -> f.alpha < 0, fits) && all(f -> f.eta < 0, fits)
+        # the field: all inside the support, and the same for one seed
+        pop = bootstrap_population(Xoshiro(1), fits, 10_000; clamp_speed = true,
+                                   truncate_downhill = true)
+        @test all(<(0), pop.slope_up_lin) && all(<(0), pop.slope_down_lin)
+        # a truncation, not a clamp: no atom at the boundary
+        @test count(x -> x > -1e-9, pop.slope_down_lin) < 50
+        @test 0.30 < mean(pop.baseline_speed .< minimum(v)) < 0.38   # a third is slower than all 33
+    end
+end

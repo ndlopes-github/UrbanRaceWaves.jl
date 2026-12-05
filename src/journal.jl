@@ -235,7 +235,8 @@ _fp_omit(m::ModelSpec, f::Symbol) =
     ((f === :kernel_reach || f === :kernel_taper) && getfield(m, f) == 0)
 _fp_omit(x::CrossingSpec, f::Symbol) =
     (f === :x_start && x.x_start == 0) || (f === :kappa_loop && x.kappa_loop == 1) ||
-    (f === :harmonic_speed && !x.harmonic_speed)
+    (f === :harmonic_speed && !x.harmonic_speed) ||
+    (f === :time_ordered && !x.time_ordered)
 
 function _fp(io::IO, x)
     T = typeof(x)

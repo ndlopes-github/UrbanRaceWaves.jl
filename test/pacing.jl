@@ -65,7 +65,8 @@
         # the cap holds, with no atom on it: the draw is redrawn, not clipped
         @test maximum(abs, δ) ≤ 0.10
         @test count(==(0.10), abs.(δ)) == 0
-        # the scale sigma_δ = 0.0275 gives a non-steady median of 0.0202 (10⁶ runners)
+        # the default scale, sigma_δ = 0.0275, gives a non-steady median of 0.0202 (10⁶ runners);
+        # the field of the paper uses 0.031 (`paper_field`, tested in test/organizer.jl)
         @test median(abs.(filter(!iszero, δ))) ≈ 0.0202 atol = 0.0005
         # at the authors' first scale, 0.0665, the cap binds for the slowest
         # runners (scale 0.121 at z = −2): it still holds, by redrawing, with no atom

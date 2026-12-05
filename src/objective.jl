@@ -494,8 +494,13 @@ end
 """
     within_horizon(wc, ref, cfg) -> Bool
 
-Whether the configuration can be simulated to completion inside
-`SimConfig.endtime`, decided **without running it**.
+Whether the configuration is expected to run to completion inside
+`SimConfig.endtime`, decided **without running it**: the test is
+
+    Σg + T_span^ref ≤ endtime,
+
+with `T_span^ref` the `K = 1` span already computed for the objective's
+denominators.
 
 This is not the event horizon `T_max`: that is an organiser's road-closure
 window and a property of `Θ`, while this is a property of the *numerics*. A
@@ -503,16 +508,17 @@ configuration can be perfectly admissible and still leave runners on course when
 the integrator stops, at which point `total_time` is `NaN` and the objective is
 `Inf` — two full races spent to learn nothing.
 
-The bound is sound rather than tight. The last wave departs at `Σg`, and every
-runner in a waved race finishes no later than they would in the mass start,
-since the road ahead of them is emptier; so
-
-    T_span(θ) ≤ Σg + T_span^ref,
-
-with `T_span^ref` the `K = 1` span already computed for the objective's
-denominators. Requiring that to fit inside `endtime` therefore never rejects a
-configuration that would in fact have finished, and rejects some that would —
-which is the right direction to err when the alternative costs two races.
+It is a screen, not a bound: `Σg + T_span^ref` is not an upper bound of the span.
+A gap runs from the moment a wave has cleared the start line to the start of the
+next wave, so the last wave departs later than `Σg`, by the clearance times of
+the waves before it; and a waved race need not be over sooner than the mass
+start. In the paper's records seven equal waves with every gap at 400 s and
+20 % of misplaced runners have a mean span of 8912 s on the São Silvestre
+course, where `Σg + T_span^ref` is 2400 + 6456 = 8856 s. So the test can pass a
+plan that does not finish, whose objective is then `Inf`, and can refuse one
+that would have finished. With the paper's settings it refuses nothing in `Θ`
+(`endtime` is 12 000 s and `Σg ≤ 2400` s) and every span recorded in `Θ` is below
+9200 s, so it never came into play there.
 """
 within_horizon(wc::WaveConfig, ref::ObjectiveReference, cfg::SimConfig) =
     sum(wc.g; init = 0.0) + ref.T_span ≤ cfg.endtime

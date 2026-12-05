@@ -728,6 +728,9 @@ function _integrate!(ws::SimWorkspace, m::ModelSpec, cfg::SimConfig,
                 end
             end
         end
+        # The time-ordered recorder evaluates the step's windows now that it holds
+        # every crossing of the step; a no-op under the default recorder.
+        xf === nothing || flush_crossings!(xf)
         # Every crossing in this step is now resolved, so a wave that finished
         # crossing during it can release its successor -- timed on the LAST
         # crossing of that wave, not on whichever one zeroed the counter.

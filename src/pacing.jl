@@ -54,6 +54,12 @@ How a field's runners draw their pacing types (see the notes in `src/pacing.jl`)
 
 # Note on `sigma`
 
+The paper uses `σ_δ = 0.031`, from its calibration on 33 runners, and passes it
+explicitly: [`paper_field`](@ref) does, and so do the fields `paced0.031:…`
+of `scripts/paper/populations.jl`. The default of this constructor, 0.0275, is
+the value of an earlier calibration, described next; a field built with the
+default is therefore not the paper's.
+
 `σ_δ = 0.0275` matches the mixed-effects fit of the split data, the authors'
 choice of 2026-11-03 (variant D of that fit: without the one
 90 km race). Its thirteen runners' drifts have a median `|δ|` of 0.0202, and on the
