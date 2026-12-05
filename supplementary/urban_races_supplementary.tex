@@ -41,12 +41,16 @@
 \usepackage{hyperref}
 \usepackage{xcolor}
 \newcommand{\chg}[1]{{\color{blue}#1}}
+% What the review round of December 2026 added is printed in blue; \reviewmarkedfalse prints it in black.
+\newif\ifreviewmarked\reviewmarkedtrue
+\ifreviewmarked\newcommand{\vchg}[1]{{\color{blue}#1}}\else\newcommand{\vchg}[1]{#1}\fi
+% \vchgon colours the rest of the current group: for a table and its caption.
+\newcommand{\vchgon}{\ifreviewmarked\color{blue}\fi}
 \usepackage{algorithm}
 \usepackage{algpseudocode}
 \usepackage{caption}
 
 \hypersetup{colorlinks=true, linkcolor=blue!50!black, urlcolor=blue!50!black, citecolor=blue!50!black}
-
 
 \titleformat{\section}{\normalfont\Large\bfseries}{\thesection}{1em}{}
 \titleformat{\subsection}{\normalfont\large\bfseries}{\thesubsection}{1em}{}
@@ -59,13 +63,13 @@
 
 \title{\textbf{Supplementary material}\\[4pt] \large Simulation-Based Optimization of Wave-Start Configurations\\ for Urban Running Races}
 \author{R. Engui\c{c}a \and N. D. Lopes}
-\date{3 December 2026}
+\date{5 December 2026}
 \renewcommand{\thetable}{S\arabic{table}}
 \renewcommand{\thefigure}{S\arabic{figure}}
 \begin{document}
 \maketitle
 
-\noindent\sloppy This supplement holds the tables that the paper summarizes in its text. Every number is printed from the evaluation records of the runs, which are in the repository \url{https://github.com/ndlopes-github/UrbanRaceWaves.jl} with the scripts that print them, and which store the five normalized terms of the objective for each plan and replicate. Unless a caption says otherwise the setting is the paper's: the S\~ao Silvestre course, $N=10^4$ runners, the enriched law, the weights $\alpha=(0.25,0.15,0.30,0.10,0.20)$, $K_{\max}=7$ and $g\in[15,400]$~s. ``The paper's Table~3'' is its table of the eight original configurations under the three models. The folder \texttt{data} beside this file holds the same numbers in plain text: \texttt{r2\_numbers.txt} (every number of the results sections), \texttt{r2\_plans.tsv} (the reported plans at full precision, with their comparators) and \texttt{reweight\_1114.txt} (Table~\ref{tab:reweight} in full).
+\noindent\sloppy This supplement holds the tables that the paper summarizes in its text. Every number is printed from the evaluation records of the runs, which store the five normalized terms of the objective for each plan and replicate. The records, the scripts that print the numbers and the code are in the repository \url{https://github.com/ndlopes-github/UrbanRaceWaves.jl}, whose folder \texttt{records} also holds the numbers in plain text: \texttt{r2\_numbers.txt} (\vchg{the numbers of the results sections, apart from those of the plans reported, which are in \texttt{selection\_numbers.txt}}), \texttt{r2\_plans.tsv} (the \vchg{best chains'} plans at full precision, with their comparators\vchg{; the plans reported are in \texttt{selection\_plans.tsv}}), \texttt{reweight\_1114.txt} (Table~\ref{tab:reweight} in full) and \texttt{more\_chains.txt} (Tables~\ref{tab:morechains} and~\ref{tab:kmax10}). Unless a caption says otherwise the setting is the paper's: the S\~ao Silvestre course, $N=10^4$ runners, the enriched law, the weights $\alpha=(0.25,0.15,0.30,0.10,0.20)$, $K_{\max}=7$ and $g\in[15,400]$~s. The original paper is R.~Engui\c{c}a and N.~D.~Lopes, The modelling of urban running races, \emph{J. Math. Ind.} \textbf{13}, 8 (2023). Its Table~8 holds the eight configurations of the S\~ao Silvestre course scored in Tables~\ref{tab:lawmixing} and~\ref{tab:gapmix}, and row~1 to row~8 are the rows of that table. \vchg{Sections~S6 to~S8 hold the simple rules and the choice of the plan reported, the check of the order of the crossings, and the plans that the chains visited (Tables~\ref{tab:rules} to~\ref{tab:visited}, from \texttt{review\_numbers.txt} and \texttt{selection\_numbers.txt} in the same folder). Section~S9 gives the detail behind statements that the paper makes in one sentence.}
 
 \section*{S1. The two laws on the original configurations}
 \begin{center}
@@ -76,15 +80,15 @@
 \cmidrule(l){3-4}
 Mixing step & original law & one coefficient & calibrated field \\
 \midrule
-$1$~s gap, $p$ from $0$ to $0.30$      & $+0.0278\pm0.0131\,{}^\ast$ & $+0.0514\pm0.0143\,{}^\ast$ & $+0.0339\pm0.0160\,{}^\ast$ \\
-$120$~s gap, $p$ from $0.10$ to $0.30$ & $-0.0039\pm0.0099$ & $-0.0219\pm0.0100\,{}^\ast$ & $-0.0317\pm0.0100\,{}^\ast$ \\
-$300$~s gap, $p$ from $0$ to $0.10$    & $-0.0962\pm0.0163\,{}^\ast$ & $-0.0312\pm0.0107\,{}^\ast$ & $-0.0368\pm0.0119\,{}^\ast$ \\
-$300$~s gap, $p$ from $0.10$ to $0.30$ & $-0.0657\pm0.0083\,{}^\ast$ & $-0.0438\pm0.0088\,{}^\ast$ & $-0.0524\pm0.0107\,{}^\ast$ \\
-$300$~s gap, $p$ from $0$ to $0.30$    & $-0.1619\pm0.0145\,{}^\ast$ & $-0.0750\pm0.0118\,{}^\ast$ & $-0.0892\pm0.0141\,{}^\ast$ \\
+$1$~s gap, $p$ from $0$ to $0.30$      & $+0.0278\pm0.0131\,{}^\ast$ & $+0.0514\pm0.0143\,{}^\ast$ & \vchg{$+0.0596\pm0.0168\,{}^\ast$} \\
+$120$~s gap, $p$ from $0.10$ to $0.30$ & $-0.0039\pm0.0099$ & $-0.0219\pm0.0100\,{}^\ast$ & \vchg{$-0.0235\pm0.0147$} \\
+$300$~s gap, $p$ from $0$ to $0.10$    & $-0.0962\pm0.0163\,{}^\ast$ & $-0.0312\pm0.0107\,{}^\ast$ & \vchg{$-0.0206\pm0.0081\,{}^\ast$} \\
+$300$~s gap, $p$ from $0.10$ to $0.30$ & $-0.0657\pm0.0083\,{}^\ast$ & $-0.0438\pm0.0088\,{}^\ast$ & \vchg{$-0.0449\pm0.0137\,{}^\ast$} \\
+$300$~s gap, $p$ from $0$ to $0.30$    & $-0.1619\pm0.0145\,{}^\ast$ & $-0.0750\pm0.0118\,{}^\ast$ & \vchg{$-0.0655\pm0.0138\,{}^\ast$} \\
 \bottomrule
 \end{tabular}
-\captionof{table}{Change in $J$ as mixing rises at a fixed gap: the original rows of
-the paper's Table~3 compared pairwise on seeds $1,\dots,8$, under the original law and
+\captionof{table}{Change in $J$ as mixing rises at a fixed gap: the rows of the original
+paper's Table~8 compared pairwise on seeds $1,\dots,8$, under the original law and
 under the enriched law with each of the two runner fields. ${}^\ast$ marks a difference exceeding
 twice its paired standard error.}
 \label{tab:lawmixing}
@@ -106,13 +110,13 @@ Enriched law,   & $1$~s   & $\mathbf{0.7372}$ & $0.7579$ & $0.7650$ & $0.7886$ \
 one coefficient & $120$~s & $0.7422$ & $0.7348$ & $0.7261$ & $0.7128$ \\
                 & $300$~s & $0.7505$ & $\mathbf{0.7193}$ & $\mathbf{0.6989}$ & $\mathbf{0.6755}$ \\
 \midrule
-Enriched law,    & $1$~s   & $\mathbf{0.7545}$ & $0.7660$ & $0.7769$ & $0.7884$ \\
-calibrated field & $120$~s & $0.7597$ & $0.7484$ & $0.7190$ & $0.7167$ \\
-                 & $300$~s & $0.7676$ & $\mathbf{0.7308}$ & $\mathbf{0.6888}$ & $\mathbf{0.6784}$ \\
+Enriched law,    & $1$~s   & \vchg{$\mathbf{0.7362}$} & \vchg{$0.7643$} & \vchg{$0.7737$} & \vchg{$0.7958$} \\
+calibrated field & $120$~s & \vchg{$0.7416$} & \vchg{$0.7476$} & \vchg{$0.7183$} & \vchg{$0.7241$} \\
+                 & $300$~s & \vchg{$0.7499$} & \vchg{$\mathbf{0.7293}$} & \vchg{$\mathbf{0.6875}$} & \vchg{$\mathbf{0.6844}$} \\
 \bottomrule
 \end{tabular}
 \captionof{table}{S\~ao Silvestre course: the three equal waves of the original paper's Table~8 at each of its gaps and four levels
-of mixing, scored under $J$ by the three models of the paper's Table~3: $N=10^4$, $M=8$
+of mixing, scored under $J$ by the original law and by the enriched law with one coefficient and with the calibrated field: $N=10^4$, $M=8$
 replicates on seeds $1,\dots,8$ with common random numbers. At $p=0$, $0.10$ and $0.30$ the cells
 are the original rows, each with its own mixture, and at $p=0$ also the $120$~s split unmixed; at
 $p=0.20$, where the original has no row, they are the splits in that level's exchange scenario.
@@ -152,13 +156,13 @@ S\~ao Silvestre, $p=0.30$ & comparator: split, $300$~s & 3 & $300$, $300$ & $0.6
  & \textbf{300~s} & 4 & $400^{\,b}$, $400^{\,b}$ & $\mathbf{0.5858}$ & $-0.0897\pm0.0103\,{}^\ast$ & $0.5949$ & $-0.0852\pm0.0121\,{}^\ast$ \\
  & closed & 3 & $22$ & $0.6944$ & $+0.0189\pm0.0130$ & $0.7066$ & $+0.0265\pm0.0172$ \\
 \midrule
-S\~ao Silvestre, $m=0$, & comparator: row~1, $1$~s & 3 & --- & $0.7545$ & --- & $0.7471$ & --- \\
-calibrated field & \textbf{300~s} & 7 & --- & $\mathbf{0.6124}$ & $-0.1421\pm0.0195\,{}^\ast$ & $0.6196$ & $-0.1275\pm0.0213\,{}^\ast$ \\
- & closed & 7 & --- & $0.6257$ & $-0.1288\pm0.0226\,{}^\ast$ & $0.6370$ & $-0.1101\pm0.0217\,{}^\ast$ \\
+S\~ao Silvestre, $m=0$, & comparator: row~1, $1$~s & 3 & --- & \vchg{$0.7362$} & --- & \vchg{$0.7639$} & --- \\
+calibrated field & \vchg{\textbf{closed}} & 7 & --- & \vchg{$\mathbf{0.6276}$} & \vchg{$-0.1086\pm0.0127\,{}^\ast$} & \vchg{$0.6480$} & \vchg{$-0.1158\pm0.0139\,{}^\ast$} \\
+ & \vchg{$300$~s} & 7 & --- & \vchg{$0.6314$} & \vchg{$-0.1048\pm0.0102\,{}^\ast$} & \vchg{$0.6496$} & \vchg{$-0.1143\pm0.0131\,{}^\ast$} \\
 \midrule
-Pinch, $m=0$, & comparator: row~1, $1$~s & 3 & --- & $0.6571$ & --- & $0.6952$ & --- \\
-calibrated field & \textbf{closed} & 7 & --- & $\mathbf{0.5917}$ & $-0.0654\pm0.0120\,{}^\ast$ & $0.5929$ & $-0.1023\pm0.0119\,{}^\ast$ \\
- & $300$~s & 5 & $269$ & $0.6229$ & $-0.0342\pm0.0175$ & $0.6223$ & $-0.0729\pm0.0145\,{}^\ast$ \\
+Pinch, $m=0$, & comparator: row~1, $1$~s & 3 & --- & \vchg{$0.7297$} & --- & \vchg{$0.7212$} & --- \\
+calibrated field & \vchg{\textbf{300~s}} & \vchg{6} & \vchg{$53$} & \vchg{$\mathbf{0.6155}$} & \vchg{$-0.1141\pm0.0124\,{}^\ast$} & \vchg{$0.6291$} & \vchg{$-0.0921\pm0.0194\,{}^\ast$} \\
+ & \vchg{closed} & \vchg{5} & \vchg{---} & \vchg{$0.6266$} & \vchg{$-0.1030\pm0.0156\,{}^\ast$} & \vchg{$0.6698$} & \vchg{$-0.0515\pm0.0212\,{}^\ast$} \\
 \bottomrule
 \end{tabular}
 \captionof{table}{The fourteen annealing chains under the enriched law with $K$ free, sorted within each run by
@@ -167,57 +171,67 @@ run's comparator, ${}^\ast$ marking those exceeding twice their paired standard 
 starts from closed gaps (the original's three equal waves at a $1$~s
 gap, projected into $\Theta$; without mixing on the S\~ao Silvestre course also two and six equal waves) or from the original's
 three equal waves at $300$~s. Long gaps are those above $20$~s; every other gap of every chain is
-within $2$~s of $g_{\min}=15$~s. ${}^{b}$ marks a gap on the bound $g_{\max}=400$~s. The reported plan, in bold, is the best on seeds $1,\dots,8$.
+within \vchg{$3$}~s of $g_{\min}=15$~s. ${}^{b}$ marks a gap on the bound $g_{\max}=400$~s. The \vchg{best chain of each run on seeds $1,\dots,8$ is in bold; the plan reported is chosen among the candidates of Table~\ref{tab:candidates}, on seeds $9,\dots,48$, and is this chain's plan at $p=0.10$ and in the calibrated field only}.
 Seeds $9,\dots,16$ were seen by no chain. Each run is normalized by its own $K=1$ reference; the
-comparator is the best original configuration scored in the run's own scenario.}
+comparator is the best original configuration scored in the run's own scenario. Two more long-gap chains at each of $p=0.20$ and $0.30$ are in Table~\ref{tab:morechains}\vchg{, and the chains started from the best rule in Table~\ref{tab:candidates}}.}
 \label{tab:enrichedruns}
 \end{minipage}
 \end{center}
 
 \begin{center}
+\begin{minipage}{\linewidth}
+\vchgon
+\centering
 \scriptsize
 \setlength{\tabcolsep}{3pt}
+%%GENERATED selection_table_plans.tex
 \begin{tabular}{@{}lcll@{}}
 \toprule
 Run & $K$ & $\mathbf q$ & $\mathbf g$ (s) \\
 \midrule
-S\~ao Silvestre, $m=0$ & 7 & $(0.266,\,0.454,\,0.622,\,0.716,\,0.817,\,0.918)$ & $(15.0,\,15.1,\,15.4,\,15.1,\,15.6,\,15.0)$ \\
-S\~ao Silvestre, $p=0.10$ & 7 & $(0.278,\,0.418,\,0.549,\,0.631,\,0.719,\,0.841)$ & $(15.2,\,15.1,\,382.0,\,15.2,\,248.6,\,15.0)$ \\
-S\~ao Silvestre, $p=0.20$ & 5 & $(0.407,\,0.569,\,0.671,\,0.770)$ & $(15.1,\,209.0,\,15.0,\,16.9)$ \\
-S\~ao Silvestre, $p=0.30$ & 4 & $(0.379,\,0.611,\,0.779)$ & $(400.0,\,400.0,\,15.0)$ \\
-Calibrated, S\~ao Silvestre & 7 & $(0.372,\,0.492,\,0.587,\,0.664,\,0.760,\,0.857)$ & $(15.3,\,15.1,\,15.5,\,16.3,\,15.0,\,15.0)$ \\
-Calibrated, pinch & 7 & $(0.261,\,0.398,\,0.466,\,0.535,\,0.647,\,0.762)$ & $(16.1,\,15.1,\,15.2,\,15.1,\,15.0,\,15.3)$ \\
+S\~ao Silvestre, $m=0$ & $7$ & $(0.376,\,0.487,\,0.549,\,0.668,\,0.779,\,0.889)$ & $(15.0,\,15.0,\,15.0,\,15.8,\,15.0,\,15.4)$ \\
+S\~ao Silvestre, $p=0.10$ & $7$ & $(0.278,\,0.418,\,0.549,\,0.631,\,0.719,\,0.841)$ & $(15.2,\,15.1,\,382.0,\,15.2,\,248.6,\,15.0)$ \\
+S\~ao Silvestre, $p=0.20$ & $7$ & $(0.143,\,0.286,\,0.429,\,0.571,\,0.714,\,0.857)$ & $(400.0,\,400.0,\,400.0,\,400.0,\,400.0,\,400.0)$ \\
+S\~ao Silvestre, $p=0.30$ & $6$ & $(0.319,\,0.477,\,0.616,\,0.732,\,0.844)$ & $(349.3,\,386.8,\,213.2,\,400.0,\,15.0)$ \\
+Calibrated, S\~ao Silvestre & $7$ & $(0.212,\,0.425,\,0.520,\,0.609,\,0.735,\,0.853)$ & $(15.0,\,15.4,\,15.0,\,15.0,\,15.8,\,15.0)$ \\
+Calibrated, pinch & $6$ & $(0.366,\,0.435,\,0.530,\,0.607,\,0.693)$ & $(15.0,\,15.4,\,53.3,\,16.4,\,15.0)$ \\
+Original law & $7$ & $(0.323,\,0.492,\,0.605,\,0.709,\,0.809,\,0.909)$ & $(15.5,\,15.4,\,15.2,\,15.2,\,15.4,\,15.0)$ \\
+Two-lap course & $6$ & $(0.374,\,0.550,\,0.657,\,0.794,\,0.882)$ & $(15.5,\,15.1,\,15.1,\,16.2,\,15.0)$ \\
 \bottomrule
 \end{tabular}
-\captionof{table}{The plans reported for the six enriched-law runs with $K$ free: the number of waves, the
-cumulative ability shares $q_1<\dots<q_{K-1}$, wave~1 holding the fastest $q_1$ of the field, and
-the clearance gaps. The plan at $p=0.30$ has two gaps on the bound $g_{\max}=400$~s. The other chains' plans are in
-Table~\ref{tab:enrichedruns}.}
+%%END GENERATED
+\captionof{table}{\vchg{The plans reported in the eight scenarios with $K$ free, the candidates marked~r in Table~\ref{tab:candidates}: the number of waves, the cumulative ability shares $q_1<\dots<q_{K-1}$, wave~1 holding the fastest $q_1$ of the field, and the clearance gaps. The plan at $p=0.20$ is the best rule of that level, with every gap on the bound $g_{\max}=400$~s, and the plan at $p=0.30$ has one gap on it. The chains' plans are in Table~\ref{tab:enrichedruns}.}}
 \label{tab:optima}
+\end{minipage}
 \end{center}
 
 \begin{center}
+\begin{minipage}{\linewidth}
+\vchgon
+\centering
 \small
 \setlength{\tabcolsep}{2.5pt}
+%%GENERATED selection_table_terms.tex
 \begin{tabular}{@{}lrrrrrrcc@{}}
 \toprule
  & \multicolumn{6}{c}{reported plan $-$ comparator, weighted} & $T_{\mathrm{lost}}$ (s) & $B_{\max}$ \\
 \cmidrule(lr){2-7}
-Run & lost & span & safety & waves & prox. & $\Delta\hat J_8$ & plan / cmp. & plan / cmp. \\
+Run & lost & span & safety & waves & prox. & $\Delta\hat J_{32}$ & plan / cmp. & plan / cmp. \\
 \midrule
-S\~ao Silvestre, $m=0$     & $-0.0407$ & $+0.0025$ & $-0.0485$ & $+0.0667$ & $-0.0870$ & $-0.1070$ & $58.0$ / $104.9$ & $2.37$ / $3.19$ \\
-S\~ao Silvestre, $p=0.10$  & $-0.0394$ & $+0.0024$ & $-0.0522$ & $+0.0667$ & $-0.0624$ & $-0.0850$ & $94.4$ / $139.8$ & $2.47$ / $3.05$ \\
-S\~ao Silvestre, $p=0.20$  & $-0.0223$ & $-0.0084$ & $-0.0349$ & $+0.0333$ & $-0.0336$ & $-0.0659$ & $136.4$ / $162.1$ & $2.69$ / $2.98$ \\
-S\~ao Silvestre, $p=0.30$  & $-0.0266$ & $+0.0054$ & $-0.0436$ & $+0.0167$ & $-0.0415$ & $-0.0897$ & $149.7$ / $180.3$ & $2.45$ / $2.86$ \\
-Calibrated, S\~ao Silvestre & $-0.0343$ & $+0.0022$ & $-0.0622$ & $+0.0667$ & $-0.1145$ & $-0.1421$ & $63.6$ / $102.9$ & $2.46$ / $3.47$ \\
-Calibrated, pinch & $-0.0350$ & $+0.0018$ & $-0.0606$ & $+0.0667$ & $-0.0382$ & $-0.0654$ & $68.4$ / $112.6$ & $4.19$ / $5.01$ \\
+S\~ao Silvestre, $m=0$ & $-0.0337$ & $+0.0025$ & $-0.0646$ & $+0.0667$ & $-0.0772$ & $-0.1064$ & $66.8$ / $105.6$ & $2.50$ / $3.19$ \\
+S\~ao Silvestre, $p=0.10$ & $-0.0398$ & $+0.0023$ & $-0.0503$ & $+0.0667$ & $-0.0525$ & $-0.0735$ & $94.9$ / $140.7$ & $2.60$ / $3.07$ \\
+S\~ao Silvestre, $p=0.20$ & $-0.0542$ & $+0.0419$ & $-0.0608$ & $+0.0667$ & $-0.0785$ & $-0.0850$ & $100.0$ / $162.3$ & $2.13$ / $2.96$ \\
+S\~ao Silvestre, $p=0.30$ & $-0.0530$ & $+0.0181$ & $-0.0771$ & $+0.0500$ & $-0.0590$ & $-0.1209$ & $118.8$ / $179.7$ & $2.28$ / $2.89$ \\
+Calibrated, S\~ao Silvestre & $-0.0424$ & $+0.0021$ & $-0.0617$ & $+0.0667$ & $-0.0664$ & $-0.1017$ & $53.9$ / $102.5$ & $2.61$ / $3.20$ \\
+Calibrated, pinch & $-0.0171$ & $+0.0024$ & $-0.0660$ & $+0.0500$ & $-0.0555$ & $-0.0862$ & $90.5$ / $112.0$ & $4.40$ / $5.38$ \\
+Original law & $-0.0427$ & $+0.0027$ & $-0.0329$ & $+0.0667$ & $-0.0752$ & $-0.0813$ & $73.0$ / $144.0$ & $2.68$ / $3.43$ \\
+Two-lap course & $-0.0277$ & $+0.0019$ & $-0.0442$ & $+0.0500$ & $-0.0944$ & $-0.1145$ & $90.2$ / $123.0$ & $2.61$ / $3.33$ \\
 \bottomrule
 \end{tabular}
-\captionof{table}{The reported plan's margin over the comparator of Table~\ref{tab:enrichedruns},
-decomposed into the five terms of $J$, each weighted by its $\alpha_k$, on seeds $1,\dots,8$. The
-terms sum to $\Delta\hat J_8$ up to rounding. The last two columns are the mean time lost per
-runner and the peak $B_{\max}$ beyond the start zone, the plan's against the comparator's.}
+%%END GENERATED
+\captionof{table}{\vchg{The margin of each plan reported over the comparator of its scenario, row~1 without mixing and the original's three equal waves at $300$~s in the scenario's own mixing with it, decomposed into the five terms of $J$, each weighted by its $\alpha_k$, on the confirmation seeds $49,\dots,80$. The terms sum to $\Delta\hat J_{32}$ up to rounding. The last two columns are the mean time lost per runner and the peak $B_{\max}$ beyond the start zone, the plan's against the comparator's.}}
 \label{tab:enrichedterms}
+\end{minipage}
 \end{center}
 
 \section*{S3. The fixed-$(K,m)$ scenarios}
@@ -286,62 +300,437 @@ The plans are those found under the paper's weights; they are not optimized agai
 \cmidrule(lr){3-4}\cmidrule(lr){5-6}
 Scenario & comparator & paper's weights & range over the $20$ & sign changed & not resolved \\
 \midrule
-S\~ao Silvestre, $m=0$ & row 1 & $-12.1\%$ & $-17.3$ to $-6.6\%$ & 0 & 0 \\
- & row 8 & $-5.2\%$ & $-14.8$ to $+4.1\%$ & 4 & 5 \\
+S\~ao Silvestre, $m=0$ & row 1 & \vchg{$-14.3\%$} & \vchg{$-19.5$ to $-8.8\%$} & 0 & 0 \\
+ & row 8 & \vchg{$-6.7\%$} & \vchg{$-15.4$ to $+1.8\%$} & \vchg{1} & \vchg{2} \\
 $p=0.10$ & thirds at $300$~s & $-10.1\%$ & $-15.3$ to $-4.6\%$ & 0 & 0 \\
-$p=0.20$ & thirds at $300$~s & $-8.1\%$ & $-10.8$ to $-5.1\%$ & 0 & 0 \\
-$p=0.30$ & thirds at $300$~s & $-11.1\%$ & $-13.4$ to $-8.7\%$ & 0 & 0 \\
-Calibrated, S\~ao Silvestre & row 1 & $-15.2\%$ & $-20.5$ to $-9.6\%$ & 0 & 0 \\
- & row 8 & $-5.6\%$ & $-15.0$ to $+3.7\%$ & 3 & 3 \\
-Calibrated, pinch & row 1 & $-14.5\%$ & $-20.0$ to $-8.6\%$ & 0 & 0 \\
-Original law, $m=0$ & row 1 & $-11.1\%$ & $-16.2$ to $-5.7\%$ & 0 & 0 \\
- & row 8 & $+7.3\%$ & $-4.0$ to $+19.1\%$ & 2 & 5 \\
-Two-lap course & row 1 & $-13.0\%$ & $-17.9$ to $-7.7\%$ & 0 & 0 \\
+$p=0.20$ & thirds at $300$~s & \vchg{$-12.1\%$} & \vchg{$-17.8$ to $-6.3\%$} & 0 & 0 \\
+$p=0.30$ & thirds at $300$~s & \vchg{$-17.7\%$} & \vchg{$-22.2$ to $-13.1\%$} & 0 & 0 \\
+Calibrated, S\~ao Silvestre & row 1 & \vchg{$-13.6\%$} & \vchg{$-18.8$ to $-8.2\%$} & 0 & 0 \\
+ & row 8 & \vchg{$-5.5\%$} & \vchg{$-15.5$ to $+4.1\%$} & \vchg{4} & 3 \\
+Calibrated, pinch & row 1 & \vchg{$-12.1\%$} & \vchg{$-16.2$ to $-7.8\%$} & 0 & 0 \\
+Original law, $m=0$ & row 1 & \vchg{$-11.0\%$} & \vchg{$-16.2$ to $-5.6\%$} & 0 & 0 \\
+ & row 8 & \vchg{$+9.3\%$} & \vchg{$-1.9$ to $+20.8\%$} & \vchg{1} & \vchg{1} \\
+Two-lap course & row 1 & \vchg{$-14.6\%$} & \vchg{$-19.8$ to $-9.2\%$} & 0 & 0 \\
 \bottomrule
 \end{tabular}
-\captionof{table}{The margin of each reported plan over its comparator on the fresh seeds $17,\dots,48$, paired by seed, at the paper's weights and over the $20$ perturbed weight vectors. A margin is resolved when it exceeds twice its paired standard error. Against the best original configuration of its own scenario every plan keeps a resolved margin under all $20$ vectors. Against row~8, which carries $30\%$ mixing the unmixed search could not use, the comparison depends on the weights: under the enriched law the unmixed plan loses to row~8 when the weight on time lost is halved, and the two are not separated when it is multiplied by $0.7$ or when the weight on safety or on the number of waves is raised by $30$ to $50\%$.}
+\captionof{table}{The margin of each reported plan over its comparator on the \vchg{confirmation seeds $49,\dots,80$}, paired by seed, at the paper's weights and over the $20$ perturbed weight vectors. A margin is resolved when it exceeds twice its paired standard error. Against the best original configuration of its own scenario every plan keeps a resolved margin under all $20$ vectors. Against row~8, which carries $30\%$ mixing the unmixed search could not use, the comparison depends on the weights: under the enriched law the unmixed plan loses to row~8 when the weight on time lost is halved, and the two are not separated when \vchg{the weight on safety or on the number of waves is raised by $50\%$ or, in the calibrated field, when that on time lost is multiplied by $0.7$. Under the original law the plan loses to row~8, except when the weight on safety is halved, where it wins, and when that on proximity is raised by $50\%$, where the two are not separated}.}
 \label{tab:reweight}
 \end{center}
 
 \section*{S5. Further chains: long-gap starts with mixing, and a larger bound on the number of waves}
 
-Six chains were added on 2 December 2026, on the S\~ao Silvestre course. Four repeat the long-gap start (the original's three equal waves at $300$~s) at $p=0.20$ and $0.30$ with two other chain seeds (Table~\ref{tab:morechains}). Two are run without mixing with $K_{\max}=10$ (Table~\ref{tab:kmax10}). $K_{\max}$ enters the objective as the bound on $K$ and as the denominator of the wave term, $(K-1)/(K_{\max}-1)$; the other four terms do not depend on it, so each plan is scored under either price per wave from the same races.
+Six further chains were run on the S\~ao Silvestre course, with the settings of the paper's other chains except for the chain seed or the bound on~$K$. As in every chain, the search evaluates plans on seeds $1,\dots,6$ only, and the plan it returns is then scored on seeds $1,\dots,16$; the reported plan of a scenario is the chain plan best on seeds $1,\dots,8$\vchg{: that was the rule of the paper until the simple rules and the selection of Section~S6 joined the method, and this section and its two tables keep the name. The plans now reported are those of Table~\ref{tab:optima}}. Seeds $9,\dots,16$ were seen by no chain, so differences on them are free of selection.
+
+\paragraph{Long-gap chains with mixing.} Four chains repeat the long-gap start, the original's three equal waves at $300$~s, at $p=0.20$ and $0.30$ with the chain seeds 20261016 and 20261017; the reported plans come from the chain seed 20260928 (Table~\ref{tab:morechains}). None of the four reaches the reported plan of its scenario, nor its number of waves. On seeds $1,\dots,8$ all four are worse than the reported plan, by $0.0157$ to $0.0607$, and every difference is resolved. On the fresh seeds $9,\dots,16$ three of the four are worse, by $0.0339$ to $0.0792$, resolved; the fourth, the five-wave plan at $p=0.30$, is worse by $0.0122\pm0.0095$, which is not resolved, so on the seeds free of selection it is not separated from the reported four-wave plan. The two added chains of each level are separated from each other on both seed sets. With mixing a single long-gap chain therefore determines neither the number of waves nor $J$ to within the spread of its repeats, and the reported plans at $p=0.20$ and $0.30$ are the best plans of three chains, not converged optima. \vchg{The plans now reported at these two levels are the best rule and the plan of the chain started from it (Section~S6). On seeds $9,\dots,48$ the three chains of Table~\ref{tab:morechains} are worse than them by $0.0309$ to $0.0795$ at $p=0.20$ and by $0.0473$ to $0.1062$ at $p=0.30$, every difference resolved (the means are in Table~\ref{tab:candidates}).}
 
 \begin{center}
+\begin{minipage}{\linewidth}
+\centering
 \footnotesize
-\begin{tabular}{@{}llcllc@{}}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llcllll@{}}
 \toprule
-Scenario & chain seed & $K$ & gaps (s) & $\hat J_{16}$ & chain $-$ reported plan \\
+Scenario & chain seed & $K$ & gaps (s) & seeds $1,\dots,8$ & fresh seeds $9,\dots,16$ & seeds $1,\dots,16$ \\
 \midrule
-$p=0.20$ & 20260928 (reported) & 5 & $15,\,209,\,15,\,17$ & $0.6374$ & --- \\
- & 20261016 & 3 & $293,\,15$ & $0.6621$ & $+0.0248\pm0.0086\,{}^\ast$ \\
- & 20261017 & 3 & $16,\,16$ & $0.6797$ & $+0.0424\pm0.0081\,{}^\ast$ \\
-$p=0.30$ & 20260928 (reported) & 4 & $400,\,400,\,15$ & $0.5904$ & --- \\
- & 20261016 & 5 & $267,\,15,\,386,\,16$ & $0.6087$ & $+0.0184\pm0.0058\,{}^\ast$ \\
- & 20261017 & 3 & $400,\,18$ & $0.6603$ & $+0.0699\pm0.0071\,{}^\ast$ \\
+$p=0.20$ & 20260928 (reported) & 5 & $15,\,209,\,15,\,17$ & $0.6330$ & $0.6417$ & $0.6374$ \\
+ & 20261016 & 3 & $293,\,15$ & $+0.0157\pm0.0071\,{}^\ast$ & $+0.0339\pm0.0157\,{}^\ast$ & $+0.0248\pm0.0086\,{}^\ast$ \\
+ & 20261017 & 3 & $16,\,16$ & $+0.0319\pm0.0084\,{}^\ast$ & $+0.0528\pm0.0133\,{}^\ast$ & $+0.0424\pm0.0081\,{}^\ast$ \\
+\addlinespace
+$p=0.30$ & 20260928 (reported) & 4 & $400,\,400,\,15$ & $0.5858$ & $0.5949$ & $0.5904$ \\
+ & 20261016 & 5 & $267,\,15,\,386,\,16$ & $+0.0245\pm0.0066\,{}^\ast$ & $+0.0122\pm0.0095$ & $+0.0184\pm0.0058\,{}^\ast$ \\
+ & 20261017 & 3 & $400,\,18$ & $+0.0607\pm0.0067\,{}^\ast$ & $+0.0792\pm0.0120\,{}^\ast$ & $+0.0699\pm0.0071\,{}^\ast$ \\
 \bottomrule
 \end{tabular}
-\captionof{table}{The three long-gap chains at each of $p=0.20$ and $p=0.30$, on seeds $1,\dots,16$, paired by seed with the reported plan of the scenario; ${}^\ast$ marks a difference above twice its paired standard error. Seeds $1,\dots,8$ are those on which the reported plan was selected. The two added chains of each scenario differ from each other by $0.0176\pm0.0043$ and $0.0516\pm0.0084$.}
+\captionof{table}{The three long-gap chains at each of $p=0.20$ and $p=0.30$. The row of the reported plan gives its $\hat J$ on each set of seeds; the row of each added chain gives its difference from the reported plan, paired by seed, ${}^\ast$ marking a difference above twice its paired standard error. Seeds $1,\dots,8$ are those on which the reported plan was selected, and seeds $9,\dots,16$ were seen by no chain. The two added chains of each scenario differ from each other by $0.0162\pm0.0060$ and $0.0362\pm0.0104$ on seeds $1,\dots,8$, by $0.0189\pm0.0066$ and $0.0669\pm0.0113$ on seeds $9,\dots,16$, and by $0.0176\pm0.0043$ and $0.0516\pm0.0084$ on seeds $1,\dots,16$, the chain seed 20261016 being the better in both scenarios.}
 \label{tab:morechains}
+\end{minipage}
+\end{center}
+
+\paragraph{A larger bound on the number of waves.} The paper takes $K_{\max}=7$ as an assumption, seven waves being the most that an organizer of a mass urban race would run, and \vchg{five of the eight} plans of Table~\ref{tab:optima} have seven waves\vchg{, the other three having six}. Two chains were run without mixing with $K_{\max}=10$, to see whether the objective stops the number of waves by itself: one from row~1 projected into $\Theta$, one from six equal waves with closed gaps. $K_{\max}$ enters the objective twice, as the bound on $K$ and as the denominator of the wave term $(K-1)/(K_{\max}-1)$, so raising it to $10$ also lowers the price of a wave from $\alpha_4/6=0.0167$ to $\alpha_4/9=0.0111$ of~$J$. The other four terms do not depend on $K_{\max}$, so each plan is scored under either price from the same races; at the paper's price the wave term of a ten-wave plan is $9/6=1.5$, the price per wave carried beyond the bound.
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcrll@{}}
+\toprule
+Plan & $K$ & $\hat J_{32}$ & plan $-$ reported plan & plan $-$ row~1 \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Wave term $(K-1)/6$, the paper's}} \\
+Reported plan ($K_{\max}=7$) & 7 & $0.6506$ & --- & $-0.0897\pm0.0076\,{}^\ast$ ($-12.1\%$) \\
+$K_{\max}=10$, from row~1 & 10 & $0.6253$ & $-0.0253\pm0.0039\,{}^\ast$ ($-3.9\%$) & $-0.1151\pm0.0072\,{}^\ast$ ($-15.5\%$) \\
+$K_{\max}=10$, from six equal waves & 10 & $0.6338$ & $-0.0168\pm0.0045\,{}^\ast$ ($-2.6\%$) & $-0.1066\pm0.0076\,{}^\ast$ ($-14.4\%$) \\
+\addlinespace
+\multicolumn{5}{@{}l}{\emph{Wave term $(K-1)/9$, that of $K_{\max}=10$}} \\
+Reported plan ($K_{\max}=7$) & 7 & $0.6173$ & --- & $-0.1119\pm0.0076\,{}^\ast$ ($-15.4\%$) \\
+$K_{\max}=10$, from row~1 & 10 & $0.5753$ & $-0.0420\pm0.0039\,{}^\ast$ ($-6.8\%$) & $-0.1539\pm0.0072\,{}^\ast$ ($-21.1\%$) \\
+$K_{\max}=10$, from six equal waves & 10 & $0.5838$ & $-0.0335\pm0.0045\,{}^\ast$ ($-5.4\%$) & $-0.1454\pm0.0076\,{}^\ast$ ($-19.9\%$) \\
+\bottomrule
+\end{tabular}
+\captionof{table}{The two chains run without mixing with $K_{\max}=10$ and the reported seven-wave plan, on the fresh seeds $17,\dots,48$, under the wave term of the paper and under that of $K_{\max}=10$. Differences are paired by seed, ${}^\ast$ marking those above twice their paired standard error, and each percentage is of the $\hat J_{32}$ of the plan compared against. Row~1 scores $0.7404$ under the paper's wave term and $0.7293$ under that of $K_{\max}=10$. Both chains end at ten waves with every gap within $2$~s of $g_{\min}$, the largest being $16.2$~s.}
+\label{tab:kmax10}
+\end{minipage}
+\end{center}
+
+Both chains end at ten waves, the new bound, with closed gaps (Table~\ref{tab:kmax10}). On the fresh seeds $17,\dots,48$ both beat the reported seven-wave plan under either price: at the paper's by $0.0253\pm0.0039$ ($3.9\%$) and $0.0168\pm0.0045$ ($2.6\%$), and against row~1 by $15.5$ and $14.4\%$, where the seven-wave plan gains $12.1\%$. The three further waves cost $0.05$ of $J$ at the paper's price and return more: for the better plan, time lost falls from $0.203$ to $0.174$ of the reference's, safety from $0.885$ to $0.732$ and proximity from $0.406$ to $0.290$, while the span rises from $1.020$ to $1.027$. The two ten-wave plans differ in their shares alone and are separated, by $0.0085\pm0.0028$ under either price.
+
+So on the S\~ao Silvestre course without mixing the weight $\alpha_4=0.10$ does not stop the number of waves at seven: the seven waves of the reported plan are set by the bound, that is, by the paper's assumption, and not by the objective. The test was not run in the calibrated field, on the pinch course or with mixing, and no chain was run with $K_{\max}$ above ten, so where the objective alone would stop the number of waves is not known.
+
+\vchg{The seven-wave plan of Table~\ref{tab:kmax10} is the plan of the best chain on seeds $1,\dots,8$. The plan now reported without mixing, also of seven waves (Table~\ref{tab:optima}), is lower than it on the same seeds $17,\dots,48$ by $0.0170\pm0.0056$ ($0.6336$ against $0.6506$). Against the plan now reported the two ten-wave plans are not resolved at the paper's price of a wave, $-0.0083\pm0.0047$ and $+0.0002\pm0.0043$, and are lower by $0.0250\pm0.0047$ and $0.0165\pm0.0043$ at the price of $K_{\max}=10$ (\texttt{more\_chains.txt}). Seeds $17,\dots,48$ are among the forty on which the plan now reported was chosen, among $17$ candidates, so these three comparisons favour it by an amount that was not measured: the ten-wave plans were not scored on the confirmation seeds. With that reservation, the conclusion of the last paragraph holds against the earlier plan and at the lower price. At the paper's price it is not established that ten waves are better than the best seven found, and whether $\alpha_4$ alone would stop the number of waves at seven is open.}
+
+\section*{\vchg{S6. Simple rules, and the plan reported}}
+
+\noindent\vchg{The comparators of the paper are the original's configurations, which have three waves. To separate what a search adds from what more waves and suitable gaps give by themselves, every scenario is also scored on a grid of $24$ simple rules: $K$ equal waves, $K=2,\dots,7$, with every gap at $15$, $120$, $300$ or $400$~s. Table~\ref{tab:rules} gives the mean of $J$ of each rule on seeds $1,\dots,8$; the best rule of a scenario is the one with the lowest mean there.}
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\vchgon
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+%%GENERATED review_table_rules.tex
+\begin{tabular}[t]{@{}lcccc@{}}
+\toprule
+$K$ & $15$~s & $120$~s & $300$~s & $400$~s \\
+\midrule
+\multicolumn{5}{@{}l}{S\~ao Silvestre, $m=0$} \\
+$2$ & $0.7884$ & $0.7909$ & $0.7951$ & $0.7974$ \\
+$3$ & $0.7373$ & $0.7422$ & $0.7505$ & $0.7552$ \\
+$4$ & $0.7151$ & $0.7224$ & $0.7349$ & $0.7419$ \\
+$5$ & $0.6713$ & $0.6811$ & $0.6978$ & $0.7071$ \\
+$6$ & $\mathbf{0.6603}$ & $0.6724$ & $0.6933$ & $0.7050$ \\
+$7$ & $0.6617$ & $0.6763$ & $0.7014$ & $0.7153$ \\
+\midrule
+\multicolumn{5}{@{}l}{S\~ao Silvestre, $p=0.10$} \\
+$2$ & $0.7468$ & $0.7431$ & $0.7358$ & $0.7329$ \\
+$3$ & $0.7542$ & $0.7381$ & $0.7228$ & $0.7179$ \\
+$4$ & $0.7515$ & $0.7238$ & $0.7039$ & $0.6994$ \\
+$5$ & $0.7453$ & $0.6887$ & $0.6721$ & $0.6672$ \\
+$6$ & $0.7415$ & $0.6905$ & $0.6733$ & $0.6719$ \\
+$7$ & $0.7597$ & $0.6759$ & $\mathbf{0.6569}$ & $0.6591$ \\
+\midrule
+\multicolumn{5}{@{}l}{S\~ao Silvestre, $p=0.20$} \\
+$2$ & $0.7591$ & $0.7452$ & $0.7285$ & $0.7217$ \\
+$3$ & $0.7650$ & $0.7261$ & $0.6989$ & $0.6903$ \\
+$4$ & $0.7801$ & $0.7021$ & $0.6686$ & $0.6577$ \\
+$5$ & $0.7651$ & $0.6759$ & $0.6436$ & $0.6342$ \\
+$6$ & $0.7667$ & $0.6776$ & $0.6364$ & $0.6298$ \\
+$7$ & $0.7712$ & $0.6691$ & $0.6233$ & $\mathbf{0.6187}$ \\
+\midrule
+\multicolumn{5}{@{}l}{S\~ao Silvestre, $p=0.30$} \\
+$2$ & $0.7868$ & $0.7639$ & $0.7370$ & $0.7269$ \\
+$3$ & $0.7699$ & $0.7128$ & $0.6755$ & $0.6608$ \\
+$4$ & $0.7927$ & $0.6808$ & $0.6345$ & $0.6176$ \\
+$5$ & $0.7959$ & $0.6645$ & $0.6134$ & $0.5994$ \\
+$6$ & $0.8024$ & $0.6621$ & $0.6040$ & $0.5944$ \\
+$7$ & $0.7891$ & $0.6567$ & $0.6000$ & $\mathbf{0.5911}$ \\
+\bottomrule
+\end{tabular}
+\qquad
+\begin{tabular}[t]{@{}lcccc@{}}
+\toprule
+$K$ & $15$~s & $120$~s & $300$~s & $400$~s \\
+\midrule
+\multicolumn{5}{@{}l}{Calibrated field, S\~ao Silvestre, $m=0$} \\
+$2$ & $0.7869$ & $0.7893$ & $0.7935$ & $0.7957$ \\
+$3$ & $0.7368$ & $0.7416$ & $0.7499$ & $0.7545$ \\
+$4$ & $0.7092$ & $0.7164$ & $0.7288$ & $0.7357$ \\
+$5$ & $0.6791$ & $0.6887$ & $0.7052$ & $0.7144$ \\
+$6$ & $0.6541$ & $0.6661$ & $0.6867$ & $0.6982$ \\
+$7$ & $\mathbf{0.6522}$ & $0.6666$ & $0.6914$ & $0.7052$ \\
+\midrule
+\multicolumn{5}{@{}l}{Calibrated field, pinch course, $m=0$} \\
+$2$ & $0.6885$ & $0.6908$ & $0.6948$ & $0.6971$ \\
+$3$ & $0.7303$ & $0.7350$ & $0.7430$ & $0.7474$ \\
+$4$ & $0.6964$ & $0.7034$ & $0.7154$ & $0.7221$ \\
+$5$ & $0.6810$ & $0.6903$ & $0.7064$ & $0.7153$ \\
+$6$ & $\mathbf{0.6406}$ & $0.6522$ & $0.6723$ & $0.6834$ \\
+$7$ & $0.6570$ & $0.6709$ & $0.6950$ & $0.7084$ \\
+\midrule
+\multicolumn{5}{@{}l}{Original law, S\~ao Silvestre, $m=0$} \\
+$2$ & $0.7873$ & $0.7898$ & $0.7940$ & $0.7963$ \\
+$3$ & $0.7437$ & $0.7486$ & $0.7570$ & $0.7616$ \\
+$4$ & $0.7284$ & $0.7357$ & $0.7483$ & $0.7552$ \\
+$5$ & $0.7085$ & $0.7183$ & $0.7350$ & $0.7443$ \\
+$6$ & $0.7018$ & $0.7140$ & $0.7349$ & $0.7466$ \\
+$7$ & $\mathbf{0.7011}$ & $0.7157$ & $0.7408$ & $0.7548$ \\
+\midrule
+\multicolumn{5}{@{}l}{Two-lap course, $m=0$} \\
+$2$ & $0.8305$ & $0.8395$ & $0.8604$ & $0.8753$ \\
+$3$ & $0.8223$ & $0.8434$ & $0.9078$ & $1.0100$ \\
+$4$ & $0.7680$ & $0.8000$ & $1.0597$ & $1.0111$ \\
+$5$ & $0.7102$ & $0.7587$ & $0.9582$ & $1.0614$ \\
+$6$ & $\mathbf{0.6779}$ & $0.7422$ & $1.3481$ & $1.1217$ \\
+$7$ & $0.6961$ & $0.7950$ & $1.3769$ & $1.1068$ \\
+\bottomrule
+\end{tabular}
+%%END GENERATED
+\captionof{table}{\vchg{The mean of $J$ on seeds $1,\dots,8$ of the $24$ simple rules in each scenario: $K$ equal waves (rows) with every gap at the value of the column. The best rule of a scenario is in bold.}}
+\label{tab:rules}
+\end{minipage}
+\end{center}
+
+\vchg{The candidates of a scenario are the plans that its chains return and its best rule. Where the best rule has gaps above $g_{\min}$, one more chain is started from it, and the plan which that chain returns is a candidate too. Without mixing on the S\~ao Silvestre course the candidates also include the plans of the twelve chains run with $K$ held (Table~\ref{tab:kmgrid}, $m=0$). A chain returns the plan with its lowest estimate on the seeds of its search, $1,\dots,6$, and the best rule is chosen on seeds $1,\dots,8$, so the means on those seeds favour every candidate. The candidates are therefore compared on the $40$ fresh seeds $9,\dots,48$, which no search and no choice of a rule saw, and the plan reported is the candidate with the lowest mean of $J$ on them (Table~\ref{tab:candidates}). Its margins over the comparators are then measured on $32$ further seeds, $49,\dots,80$, on which nothing was chosen. The rules and this selection joined the method after a first comparison of the chains' plans with the best rules on seeds $9,\dots,48$ (Section~S9, the note on why rules were added), and seeds $49,\dots,80$ were first used after that.}
+
+\vchg{The outcome is in Tables~\ref{tab:candidates} and~\ref{tab:margins}. The best rule has six or seven equal waves in every scenario, with closed gaps without mixing and with gaps of $300$~s at $p=0.10$ and of $400$~s at $p=0.20$ and $0.30$. The plan reported is a chain's plan in seven of the eight scenarios and the best rule in one. Without mixing on the S\~ao Silvestre course it is the plan of the chain run with $K=7$ held from seven equal waves with closed gaps. Two of the four chains with $K$ free are not resolved worse than it on seeds $9,\dots,48$ ($+0.0017\pm0.0036$ and $+0.0091\pm0.0046$); the best chain on seeds $1,\dots,8$ is, by $0.0160\pm0.0048$, and on the confirmation seeds that difference is $0.0059\pm0.0039$, not resolved. At $p=0.10$ the plan reported is the long-gap chain's, and neither the closed-gap chain's plan nor the best rule is resolved worse on seeds $9,\dots,48$ ($+0.0060\pm0.0050$ and $+0.0062\pm0.0043$); on the confirmation seeds the rule is lower than the plan by $0.0004\pm0.0051$. At $p=0.20$ the plan reported is the best rule, seven equal waves with every gap at $400$~s: every chain's plan is resolved worse on seeds $9,\dots,48$, the closest being that of the chain started from the rule itself, by $0.0175\pm0.0037$. At $p=0.30$ the chain started from the best rule returned the plan reported, six waves with four long gaps, lower than the rule by $0.0276\pm0.0029$ on seeds $9,\dots,48$ and by $0.0262\pm0.0034$ on the confirmation seeds. In the calibrated field, under the original law and on the two-lap course the plan reported is that of one of the two chains, and the best rule is resolved worse than it, by $0.012$ to $0.039$ on seeds $9,\dots,48$ and by $0.019$ to $0.030$ on the confirmation seeds. In those four scenarios the other chain is not resolved worse than the one reported in three, and is worse by $0.0201\pm0.0047$ on the pinch course.}
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\vchgon
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+%%GENERATED selection_table_candidates.tex
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & & largest & \multicolumn{4}{c}{mean of $J$ on seeds} \\
+\cmidrule(l){4-7}
+Candidate & $K$ & gap (s) & $1,\dots,8$ & $9,\dots,16$ & $9,\dots,48$ & $49,\dots,80$ \\
+\midrule
+\multicolumn{7}{@{}l}{S\~ao Silvestre, $m=0$} \\
+\quad $K=7$ held, from $7$ equal waves, closed\,\textsuperscript{r} & $7$ & $16$ & $0.6386$ & $0.6319$ & $0.6333$ & $0.6357$ \\
+\quad chain, $300$~s start & $7$ & $16$ & $0.6368$ & $0.6364$ & $0.6350$ & -- \\
+\quad chain, from $6$ equal waves, closed & $7$ & $15$ & $0.6368$ & $0.6354$ & $0.6424$ & -- \\
+\quad chain, closed start & $7$ & $16$ & $0.6381$ & $0.6449$ & $0.6443$ & -- \\
+\quad $K=6$ held, from $6$ equal waves, closed & $6$ & $17$ & $0.6446$ & $0.6438$ & $0.6455$ & -- \\
+\quad chain, from $2$ equal waves, closed & $7$ & $16$ & $0.6302$ & $0.6439$ & $0.6493$ & $0.6415$ \\
+\quad best rule ($6$ equal waves at $15$~s) & $6$ & $15$ & $0.6603$ & $0.6548$ & $0.6528$ & $0.6591$ \\
+\quad $K=7$ held, $300$~s start & $7$ & $300$ & $0.6603$ & $0.6572$ & $0.6571$ & -- \\
+\quad $K=5$ held, from $5$ equal waves, closed & $5$ & $15$ & $0.6757$ & $0.6542$ & $0.6686$ & -- \\
+\quad $K=5$ held, $300$~s start & $5$ & $400$ & $0.6703$ & $0.6587$ & $0.6696$ & -- \\
+\quad $K=6$ held, $300$~s start & $6$ & $316$ & $0.6757$ & $0.6759$ & $0.6738$ & -- \\
+\quad $K=4$ held, from $4$ equal waves, closed & $4$ & $18$ & $0.6691$ & $0.6743$ & $0.6748$ & -- \\
+\quad $K=4$ held, $300$~s start & $4$ & $152$ & $0.6851$ & $0.6944$ & $0.6849$ & -- \\
+\quad $K=3$ held, from $3$ equal waves, closed & $3$ & $18$ & $0.6969$ & $0.7007$ & $0.7012$ & -- \\
+\quad $K=3$ held, $300$~s start & $3$ & $96$ & $0.7145$ & $0.7099$ & $0.7169$ & -- \\
+\quad $K=2$ held, from $2$ equal waves, closed & $2$ & $24$ & $0.7631$ & $0.7566$ & $0.7682$ & -- \\
+\quad $K=2$ held, $300$~s start & $2$ & $103$ & $0.7637$ & $0.7633$ & $0.7730$ & -- \\
+\midrule
+\multicolumn{7}{@{}l}{S\~ao Silvestre, $p=0.10$} \\
+\quad chain, $300$~s start\,\textsuperscript{r} & $7$ & $382$ & $0.6378$ & $0.6479$ & $0.6524$ & $0.6552$ \\
+\quad chain, closed start & $6$ & $25$ & $0.6456$ & $0.6539$ & $0.6584$ & -- \\
+\quad best rule ($7$ equal waves at $300$~s) & $7$ & $300$ & $0.6569$ & $0.6616$ & $0.6586$ & $0.6548$ \\
+\quad chain, from the best rule & $6$ & $229$ & $0.6494$ & $0.6650$ & $0.6694$ & -- \\
+\midrule
+\multicolumn{7}{@{}l}{S\~ao Silvestre, $p=0.20$} \\
+\quad best rule ($7$ equal waves at $400$~s)\,\textsuperscript{r} & $7$ & $400$ & $0.6187$ & $0.6150$ & $0.6166$ & $0.6162$ \\
+\quad chain, from the best rule & $6$ & $243$ & $0.6290$ & $0.6215$ & $0.6342$ & -- \\
+\quad chain, $300$~s start & $5$ & $209$ & $0.6330$ & $0.6417$ & $0.6476$ & $0.6395$ \\
+\quad chain, $300$~s start, second seed & $3$ & $293$ & $0.6487$ & $0.6756$ & $0.6761$ & -- \\
+\quad chain, $300$~s start, third seed & $3$ & $16$ & $0.6649$ & $0.6945$ & $0.6962$ & -- \\
+\quad chain, closed start & $3$ & $17$ & $0.7117$ & $0.7111$ & $0.7034$ & -- \\
+\midrule
+\multicolumn{7}{@{}l}{S\~ao Silvestre, $p=0.30$} \\
+\quad chain, from the best rule\,\textsuperscript{r} & $6$ & $400$ & $0.5545$ & $0.5601$ & $0.5602$ & $0.5604$ \\
+\quad best rule ($7$ equal waves at $400$~s) & $7$ & $400$ & $0.5911$ & $0.5916$ & $0.5878$ & $0.5866$ \\
+\quad chain, $300$~s start & $4$ & $400$ & $0.5858$ & $0.5949$ & $0.6075$ & $0.5986$ \\
+\quad chain, $300$~s start, second seed & $5$ & $386$ & $0.6103$ & $0.6071$ & $0.6138$ & -- \\
+\quad chain, $300$~s start, third seed & $3$ & $400$ & $0.6465$ & $0.6740$ & $0.6664$ & -- \\
+\quad chain, closed start & $3$ & $22$ & $0.6944$ & $0.7066$ & $0.7154$ & -- \\
+\bottomrule
+\end{tabular}
+%%END GENERATED
+\captionof{table}{\vchg{The candidates of each scenario: the number of waves, the largest gap, and the mean of $J$ on seeds $1,\dots,8$, on the fresh seeds $9,\dots,16$ and $9,\dots,48$, and on the confirmation seeds $49,\dots,80$. The scenarios in the calibrated field, under the original law and on the two-lap course are in the second part of the table. The plan reported, marked~r, is the candidate with the lowest mean on seeds $9,\dots,48$. It, the best rule and the plan that the paper reported before the selection (the best, on seeds $1,\dots,8$, of the chains with $K$ free run before the rules joined the method) are scored on seeds $49,\dots,80$ as well; a dash is a mean that was not computed. ``$K$ held'' marks the chains of Table~\ref{tab:kmgrid} at $m=0$, and the chains of a second and a third seed are in Table~\ref{tab:morechains}. ``Closed'' and ``$300$~s'' are the gaps of the plan a chain starts from.}}
+\label{tab:candidates}
+\end{minipage}
 \end{center}
 
 \begin{center}
+\begin{minipage}{\linewidth}
+\vchgon
+\centering
 \footnotesize
-\begin{tabular}{@{}lccll@{}}
+\setlength{\tabcolsep}{4pt}
+%%GENERATED selection_table_candidates2.tex
+\begin{tabular}{@{}lcccccc@{}}
 \toprule
-Plan & $K$ & wave term & $\hat J_{32}$ & plan $-$ reported seven waves \\
+ & & largest & \multicolumn{4}{c}{mean of $J$ on seeds} \\
+\cmidrule(l){4-7}
+Candidate & $K$ & gap (s) & $1,\dots,8$ & $9,\dots,16$ & $9,\dots,48$ & $49,\dots,80$ \\
 \midrule
-Reported plan ($K_{\max}=7$) & 7 & $(K-1)/6$ & $0.6506$ & --- \\
-$K_{\max}=10$, from row~1 & 10 & $(K-1)/6$ & $0.6253$ & $-0.0253\pm0.0039\,{}^\ast$ ($-3.9\%$) \\
-$K_{\max}=10$, from six equal waves & 10 & $(K-1)/6$ & $0.6338$ & $-0.0168\pm0.0045\,{}^\ast$ ($-2.6\%$) \\
+\multicolumn{7}{@{}l}{Calibrated, S\~ao Silvestre} \\
+\quad chain, closed start\,\textsuperscript{r} & $7$ & $16$ & $0.6276$ & $0.6480$ & $0.6435$ & $0.6449$ \\
+\quad chain, $300$~s start & $7$ & $16$ & $0.6314$ & $0.6496$ & $0.6496$ & -- \\
+\quad best rule ($7$ equal waves at $15$~s) & $7$ & $15$ & $0.6522$ & $0.6702$ & $0.6558$ & $0.6644$ \\
 \midrule
-Reported plan ($K_{\max}=7$) & 7 & $(K-1)/9$ & $0.6173$ & --- \\
-$K_{\max}=10$, from row~1 & 10 & $(K-1)/9$ & $0.5753$ & $-0.0420\pm0.0039\,{}^\ast$ ($-6.8\%$) \\
-$K_{\max}=10$, from six equal waves & 10 & $(K-1)/9$ & $0.5838$ & $-0.0335\pm0.0045\,{}^\ast$ ($-5.4\%$) \\
+\multicolumn{7}{@{}l}{Calibrated, pinch} \\
+\quad chain, $300$~s start\,\textsuperscript{r} & $6$ & $53$ & $0.6155$ & $0.6291$ & $0.6195$ & $0.6249$ \\
+\quad chain, closed start & $5$ & $18$ & $0.6266$ & $0.6698$ & $0.6396$ & -- \\
+\quad best rule ($6$ equal waves at $15$~s) & $6$ & $15$ & $0.6406$ & $0.6711$ & $0.6584$ & $0.6523$ \\
+\midrule
+\multicolumn{7}{@{}l}{Original law} \\
+\quad chain, $300$~s start\,\textsuperscript{r} & $7$ & $16$ & $0.6492$ & $0.6406$ & $0.6524$ & $0.6571$ \\
+\quad chain, closed start & $7$ & $15$ & $0.6417$ & $0.6546$ & $0.6612$ & $0.6611$ \\
+\quad best rule ($7$ equal waves at $15$~s) & $7$ & $15$ & $0.7011$ & $0.6527$ & $0.6795$ & $0.6828$ \\
+\midrule
+\multicolumn{7}{@{}l}{Two-lap course} \\
+\quad chain, closed start\,\textsuperscript{r} & $6$ & $16$ & $0.6633$ & $0.6733$ & $0.6762$ & $0.6678$ \\
+\quad chain, $300$~s start & $7$ & $113$ & $0.6574$ & $0.6872$ & $0.6783$ & $0.6699$ \\
+\quad best rule ($6$ equal waves at $15$~s) & $6$ & $15$ & $0.6779$ & $0.7088$ & $0.6959$ & $0.6973$ \\
 \bottomrule
 \end{tabular}
-\captionof{table}{The two chains run without mixing with $K_{\max}=10$, on the fresh seeds $17,\dots,48$, paired by seed with the reported seven-wave plan, under the wave term of the paper and under that of $K_{\max}=10$. Both chains end at ten waves with every gap within $1$~s of $g_{\min}$. Against row~1 the ten-wave plans gain $15.5\%$ and $14.4\%$ at the paper's wave term.}
-\label{tab:kmax10}
+%%END GENERATED
+\captionsetup{type=table}\ContinuedFloat
+\caption{\vchg{(continued) The candidates of the scenarios in the calibrated field, under the original law and on the two-lap course.}}
+\end{minipage}
 \end{center}
+
+\vchg{A rule gives most of each margin. On the confirmation seeds the best rule alone has $78.0$, $100.5$, $100$ and $78.3\%$ of the margin of the plan reported over the comparator (row~1 where two are listed) on the S\~ao Silvestre course at $p=0$, $0.10$, $0.20$ and $0.30$ (at $p=0.20$ it is the plan), $80.9$ and $68.3\%$ in the calibrated field on the S\~ao Silvestre and pinch courses, $68.5\%$ under the original law and $74.2\%$ on the two-lap course (Table~\ref{tab:margins}; the shares are printed in \texttt{selection\_numbers.txt}). On those seeds the search adds to the best rule between nothing and $0.030$ of $J$: the plan reported is lower than the rule, resolved, in six of the eight scenarios, by $0.019$ to $0.030$; the rule is the plan in one, and at $p=0.10$ the two are not separated. The selection seeds and the confirmation seeds are disjoint, and between them every margin over a comparator differs by less than two standard errors of the difference, the largest being that over row~8 under the original law.}
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\vchgon
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+%%GENERATED selection_table_margins.tex
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{3}{c}{confirmation seeds $49,\dots,80$} & selection seeds $9,\dots,48$ \\
+\cmidrule(lr){2-4}\cmidrule(l){5-5}
+Run & $\hat J_{32}$, plan / other & $\Delta$ & lower on & $\Delta$ \\
+\midrule
+S\~ao Silvestre, $m=0$, row~1 & $0.6357$ / $0.7421$ & $-0.1064\pm0.0084\,{}^\ast$ ($-14.3\%$) & $32$ of $32$ & $-0.1054\pm0.0060\,{}^\ast$ \\
+\quad against row~8 & $0.6357$ / $0.6813$ & $-0.0456\pm0.0049\,{}^\ast$ ($-6.7\%$) & $32$ of $32$ & $-0.0520\pm0.0058\,{}^\ast$ \\
+\quad against the best rule & $0.6357$ / $0.6591$ & $-0.0234\pm0.0046\,{}^\ast$ ($-3.5\%$) & $26$ of $32$ & $-0.0195\pm0.0044\,{}^\ast$ \\
+\quad against the best chain's plan & $0.6357$ / $0.6415$ & $-0.0059\pm0.0039$ ($-0.9\%$) & $20$ of $32$ & $-0.0160\pm0.0048\,{}^\ast$ \\
+S\~ao Silvestre, $p=0.10$ & $0.6552$ / $0.7287$ & $-0.0735\pm0.0068\,{}^\ast$ ($-10.1\%$) & $32$ of $32$ & $-0.0739\pm0.0055\,{}^\ast$ \\
+\quad against the best rule & $0.6552$ / $0.6548$ & $+0.0004\pm0.0051$ ($+0.1\%$) & $17$ of $32$ & $-0.0062\pm0.0043$ \\
+S\~ao Silvestre, $p=0.20$ & $0.6162$ / $0.7012$ & $-0.0850\pm0.0055\,{}^\ast$ ($-12.1\%$) & $32$ of $32$ & $-0.0877\pm0.0050\,{}^\ast$ \\
+\quad against the best chain's plan & $0.6162$ / $0.6395$ & $-0.0233\pm0.0037\,{}^\ast$ ($-3.6\%$) & $28$ of $32$ & $-0.0309\pm0.0045\,{}^\ast$ \\
+S\~ao Silvestre, $p=0.30$ & $0.5604$ / $0.6813$ & $-0.1209\pm0.0055\,{}^\ast$ ($-17.7\%$) & $32$ of $32$ & $-0.1250\pm0.0047\,{}^\ast$ \\
+\quad against the best rule & $0.5604$ / $0.5866$ & $-0.0262\pm0.0034\,{}^\ast$ ($-4.5\%$) & $28$ of $32$ & $-0.0276\pm0.0029\,{}^\ast$ \\
+\quad against the best chain's plan & $0.5604$ / $0.5986$ & $-0.0383\pm0.0044\,{}^\ast$ ($-6.4\%$) & $31$ of $32$ & $-0.0473\pm0.0049\,{}^\ast$ \\
+Calibrated, S\~ao Silvestre, row~1 & $0.6449$ / $0.7467$ & $-0.1017\pm0.0057\,{}^\ast$ ($-13.6\%$) & $32$ of $32$ & $-0.1153\pm0.0059\,{}^\ast$ \\
+\quad against row~8 & $0.6449$ / $0.6826$ & $-0.0377\pm0.0059\,{}^\ast$ ($-5.5\%$) & $29$ of $32$ & $-0.0382\pm0.0051\,{}^\ast$ \\
+\quad against the best rule & $0.6449$ / $0.6644$ & $-0.0194\pm0.0036\,{}^\ast$ ($-2.9\%$) & $26$ of $32$ & $-0.0123\pm0.0030\,{}^\ast$ \\
+Calibrated, pinch & $0.6249$ / $0.7111$ & $-0.0862\pm0.0086\,{}^\ast$ ($-12.1\%$) & $31$ of $32$ & $-0.0943\pm0.0066\,{}^\ast$ \\
+\quad against the best rule & $0.6249$ / $0.6523$ & $-0.0273\pm0.0060\,{}^\ast$ ($-4.2\%$) & $26$ of $32$ & $-0.0389\pm0.0066\,{}^\ast$ \\
+Original law, row~1 & $0.6571$ / $0.7385$ & $-0.0813\pm0.0078\,{}^\ast$ ($-11.0\%$) & $31$ of $32$ & $-0.0859\pm0.0057\,{}^\ast$ \\
+\quad against row~8 & $0.6571$ / $0.6013$ & $+0.0559\pm0.0058\,{}^\ast$ ($+9.3\%$) & $0$ of $32$ & $+0.0383\pm0.0076\,{}^\ast$ \\
+\quad against the best rule & $0.6571$ / $0.6828$ & $-0.0256\pm0.0050\,{}^\ast$ ($-3.8\%$) & $26$ of $32$ & $-0.0271\pm0.0058\,{}^\ast$ \\
+\quad against the best chain's plan & $0.6571$ / $0.6611$ & $-0.0040\pm0.0046$ ($-0.6\%$) & $19$ of $32$ & $-0.0087\pm0.0048$ \\
+Two-lap course & $0.6678$ / $0.7823$ & $-0.1145\pm0.0086\,{}^\ast$ ($-14.6\%$) & $32$ of $32$ & $-0.0965\pm0.0085\,{}^\ast$ \\
+\quad against the best rule & $0.6678$ / $0.6973$ & $-0.0295\pm0.0053\,{}^\ast$ ($-4.2\%$) & $27$ of $32$ & $-0.0197\pm0.0055\,{}^\ast$ \\
+\quad against the best chain's plan & $0.6678$ / $0.6699$ & $-0.0021\pm0.0042$ ($-0.3\%$) & $16$ of $32$ & $-0.0021\pm0.0055$ \\
+\bottomrule
+\end{tabular}
+%%END GENERATED
+\captionof{table}{\vchg{The plan reported against the comparators of its scenario, against the best rule and against the plan that the paper reported before the selection, called here the best chain's plan (the best, on seeds $1,\dots,8$, of the chains with $K$ free run before the rules joined the method), where each differs from it: $\hat J_{32}$ of the two and their difference on the confirmation seeds $49,\dots,80$, the number of those seeds on which the plan reported is lower, and their difference on the selection seeds $9,\dots,48$. The first row of a scenario is against its comparator, row~1 without mixing and the original's three equal waves at $300$~s in the scenario's own mixing with it. Differences are paired by seed, ${}^\ast$ marking those above twice their paired standard error, and a percentage is of the $\hat J_{32}$ of the plan compared against.}}
+\label{tab:margins}
+\end{minipage}
+\end{center}
+
+\vchg{\emph{Rules beyond the bound on the gaps.} The best rule at $p=0.20$ and at $p=0.30$ has every gap on the bound $g_{\max}=400$~s. It was scored on seeds $1,\dots,8$ with every gap at $500$ and at $600$~s, outside $\Theta$. At $p=0.20$ $J$ changes by $+0.0013\pm0.0007$ and by $+0.0045\pm0.0009$, and at $p=0.30$ by $-0.0014\pm0.0006$ and by $+0.0008\pm0.0005$; the spans are about $9540$ and $10{,}140$~s, inside $T_{\max}$. Two of the four changes are resolved, the loss of $0.0045$ and the gain of $0.0014$, so at the two lengths probed the bound costs seven equal waves $0.0014$ of $J$ at most, where the three plans probed in the paper, of four and five waves, gain $0.0085$ to $0.0134$ at $600$~s. The plan reported at $p=0.30$, whose fourth gap is on the bound, was not probed.}
+
+\section*{\vchg{S7. The order of the crossings}}
+
+\noindent\vchg{The runs record the crossings of an integration step in the order of the runners and not of their crossing times, so the crossing counts of the runs are lower bounds of those of the definition. To measure what that costs, the plans reported and their comparators were scored again on seeds $17,\dots,48$ with the crossings taken in time order, which evaluates the windows of the definition; the $K=1$ reference of each scenario was recomputed in the same way (Table~\ref{tab:recorder}). In none of these races is $B_{\max}$ lower in time order, as the bound requires. It is higher by $0.4$ to $1.4\%$ on average and by at most $5.0\%$ in a race, and the mean of the weighted safety term moves by at most $0.0004$. What happens to $J$ depends on the field, because its proximity term is divided by that of the $K=1$ reference, which rises as well. With the field of the original paper under the enriched law the reference rises proportionally more: $J$ falls, by $0.0019$ to $0.0033$ for the plans and by $0.0055$ to $0.0077$ for the comparators, and every margin shrinks, by $0.0044\pm0.0006$ against row~1 and $0.0022\pm0.0006$ against row~8 without mixing and by $0.0044\pm0.0007$, $0.0038\pm0.0007$ and $0.0030\pm0.0006$ at $p=0.10$, $0.20$ and $0.30$, between $2.4$ and $6.0\%$ of the margin. In the calibrated field $J$ rises, more for the comparators than for the plans, and the margins grow: by $0.0041\pm0.0009$ and $0.0014\pm0.0005$ against rows~1 and~8 on the S\~ao Silvestre course and by $0.0029\pm0.0008$ on the pinch course, $3.0$ to $3.6\%$ of the margin. Under the original law and on the two-lap course no margin moves by a resolved amount (at most $0.0004\pm0.0008$). Each change is less than the standard error of its margin, and every margin keeps its sign and stays resolved. The values that the paper reports are those of the runs. On this evidence its margins are overstated by a few per cent of themselves with the field of the original paper and understated by as much in the calibrated field.}
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\vchgon
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+%%GENERATED selection_table_recorder.tex
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+ & & \multicolumn{2}{c}{the plan, default / time-ordered} & \multicolumn{3}{c}{margin over the comparator} \\
+\cmidrule(lr){3-4}\cmidrule(l){5-7}
+Scenario & comparator & $\hat J_{32}$ & $B_{\max}$ & default & time-ordered & change \\
+\midrule
+S\~ao Silvestre, $m=0$ & row~1 & $0.6336$ / $0.6303$ & $2.490$ / $2.512$ & $-0.1067\pm0.0073\,{}^\ast$ & $-0.1023\pm0.0070\,{}^\ast$ & $+0.0044\pm0.0006\,{}^\ast$ \\
+S\~ao Silvestre, $m=0$ & row~8 & $0.6336$ / $0.6303$ & $2.490$ / $2.512$ & $-0.0529\pm0.0065\,{}^\ast$ & $-0.0507\pm0.0062\,{}^\ast$ & $+0.0022\pm0.0006\,{}^\ast$ \\
+S\~ao Silvestre, $p=0.10$ & thirds at $300$~s & $0.6535$ / $0.6510$ & $2.579$ / $2.615$ & $-0.0736\pm0.0069\,{}^\ast$ & $-0.0692\pm0.0069\,{}^\ast$ & $+0.0044\pm0.0007\,{}^\ast$ \\
+S\~ao Silvestre, $p=0.20$ & thirds at $300$~s & $0.6170$ / $0.6151$ & $2.131$ / $2.151$ & $-0.0888\pm0.0057\,{}^\ast$ & $-0.0850\pm0.0055\,{}^\ast$ & $+0.0038\pm0.0007\,{}^\ast$ \\
+S\~ao Silvestre, $p=0.30$ & thirds at $300$~s & $0.5602$ / $0.5578$ & $2.271$ / $2.291$ & $-0.1263\pm0.0054\,{}^\ast$ & $-0.1233\pm0.0051\,{}^\ast$ & $+0.0030\pm0.0006\,{}^\ast$ \\
+Calibrated, S\~ao Silvestre & row~1 & $0.6423$ / $0.6438$ & $2.598$ / $2.610$ & $-0.1152\pm0.0067\,{}^\ast$ & $-0.1193\pm0.0070\,{}^\ast$ & $-0.0041\pm0.0009\,{}^\ast$ \\
+Calibrated, S\~ao Silvestre & row~8 & $0.6423$ / $0.6438$ & $2.598$ / $2.610$ & $-0.0413\pm0.0054\,{}^\ast$ & $-0.0427\pm0.0054\,{}^\ast$ & $-0.0014\pm0.0005\,{}^\ast$ \\
+Calibrated, pinch & row~1 & $0.6171$ / $0.6181$ & $4.268$ / $4.287$ & $-0.0948\pm0.0068\,{}^\ast$ & $-0.0977\pm0.0070\,{}^\ast$ & $-0.0029\pm0.0008\,{}^\ast$ \\
+Original law & row~1 & $0.6554$ / $0.6545$ & $2.722$ / $2.742$ & $-0.0902\pm0.0067\,{}^\ast$ & $-0.0899\pm0.0069\,{}^\ast$ & $+0.0003\pm0.0008$ \\
+Original law & row~8 & $0.6554$ / $0.6545$ & $2.722$ / $2.742$ & $+0.0378\pm0.0093\,{}^\ast$ & $+0.0383\pm0.0091\,{}^\ast$ & $+0.0004\pm0.0008$ \\
+Two-lap course & row~1 & $0.6770$ / $0.6761$ & $2.656$ / $2.673$ & $-0.1000\pm0.0100\,{}^\ast$ & $-0.0998\pm0.0095\,{}^\ast$ & $+0.0002\pm0.0010$ \\
+\bottomrule
+\end{tabular}
+%%END GENERATED
+\unskip}
+\captionof{table}{\vchg{The order of the crossings, on seeds $17,\dots,48$: $\hat J_{32}$ and $B_{\max}$ of each plan reported under the recorder of the runs (default) and with the crossings of a step taken in time order, and its margin over the comparator under each, with the change of the margin. Differences are paired by seed, ${}^\ast$ marking those above twice their paired standard error. Each recorder has its own $K=1$ reference.}}
+\label{tab:recorder}
+\end{minipage}
+\end{center}
+
+\section*{\vchg{S8. The plan a chain returns}}
+
+\noindent\vchg{A chain returns the plan with its lowest estimate, whatever the number of replicates behind it, so a plan scored on two seeds early in the chain can be returned over one scored on six. Of the $79$ chains whose records the repository holds, nine returned a plan that the search had scored on fewer than six seeds, and in five of those a plan that the search scored on seeds $1,\dots,6$ has a lower mean on them than the plan returned: four chains of the fixed-$(K,m)$ scenarios and the closed-gap chain at $p=0.20$. The $79$ are the $48$ chains with $(K,m)$ held, the $17$ with $K$ free on the S\~ao Silvestre course under the enriched law with the field of the original paper, four in the calibrated field and four in the field that it superseded, two under the original law, two on the two-lap course and the two run with $K_{\max}=10$. In each of the five, the visited plan with the lowest mean on seeds $1,\dots,6$ was scored on seeds $1,\dots,16$ beside the plan returned (Table~\ref{tab:visited}). In the four fixed-$(K,m)$ chains the two are not separated: the visited plan is lower by $0.0047$ to $0.0080$ in three and higher by $0.0086$ in one, each within twice its standard error. In the closed-gap chain at $p=0.20$ the visited plan, of four waves, is lower by $0.0264\pm0.0112$; it is still above the plan of the best chain of that level, by $0.04$ to $0.05$, and so further above the plan reported, and it is not resolved against the comparator. No statement of the paper changes with it, but a return should compare its candidates on the same replicates.}
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\vchgon
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+%%GENERATED review_table_visited.tex
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{returned} & \multicolumn{2}{c}{visited} & \multicolumn{3}{c}{visited $-$ returned, on seeds} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-8}
+Chain & $K$ & $\hat J_{16}$ & $K$ & $\hat J_{16}$ & $1,\dots,8$ & $9,\dots,16$ & $1,\dots,16$ \\
+\midrule
+$(K,m)=(5,0)$, closed start & $5$ & $0.6649$ & $5$ & $0.6736$ & $-0.0050\pm0.0110$ & $+0.0223\pm0.0134$ & $+0.0086\pm0.0091$ \\
+$(K,m)=(5,0)$, $300$~s start & $5$ & $0.6645$ & $5$ & $0.6598$ & $-0.0033\pm0.0044$ & $-0.0061\pm0.0038$ & $-0.0047\pm0.0028$ \\
+$(K,m)=(4,205)$, $300$~s start & $4$ & $0.5979$ & $4$ & $0.5900$ & $-0.0049\pm0.0094$ & $-0.0111\pm0.0074$ & $-0.0080\pm0.0058$ \\
+$(K,m)=(2,625)$, $300$~s start & $2$ & $0.7177$ & $2$ & $0.7121$ & $-0.0024\pm0.0056$ & $-0.0089\pm0.0082$ & $-0.0057\pm0.0049$ \\
+$K$ free, $p=0.20$, closed start & $3$ & $0.7114$ & $4$ & $0.6850$ & $-0.0354\pm0.0189$ & $-0.0173\pm0.0127$ & $-0.0264\pm0.0112\,{}^\ast$ \\
+\bottomrule
+\end{tabular}
+%%END GENERATED
+\captionof{table}{\vchg{The five chains in which a visited plan had a lower mean of $J$ on seeds $1,\dots,6$ than the plan returned: the number of waves and the mean of $J$ on seeds $1,\dots,16$ of each, and their difference, paired by seed, on three sets of seeds; ${}^\ast$ marks a difference above twice its paired standard error.}}
+\label{tab:visited}
+\end{minipage}
+\end{center}
+
+\section*{\vchg{S9. Notes to the text of the paper}}
+
+\noindent\vchg{These notes give the detail behind statements that the paper makes in one sentence. They follow the order of the paper. ``First'' and ``second'' model, in the note on the slope response, are those of the paper's appendix on that test: a relaxation towards the slope target, and an instantaneous response with correlated residuals.}
+
+\paragraph{\vchg{The slope regressors and their units.}} \vchg{The elevation regressors are the net elevation change of the kilometre in metres, entered as a climb when it is positive and as a descent when it is negative, so that both coefficients are negative for a runner who slows on climbs and speeds up on descents. The fitted coefficients are in per cent of speed per metre of elevation; in the speed law, where $a_i^{\uparrow}$ and $a_i^{\downarrow}$ multiply the slope, they are $10\,\bar v_i$ times the fitted values, in m/s per unit slope, a slope $s$ being $1000\,s$ metres over the kilometre. For the constructed profiles the data give the deviation from one baseline speed per runner and not from the mean speed of each race; since the regressors sum to zero within every race, the coefficients are the same either way.}
+
+\paragraph{\vchg{Speed and the response to the slope.}} \vchg{In the per-runner fits of the joint model, with the trend, the coefficients average $-0.261$ uphill and $-0.199$ downhill, and the runner's speed correlates with the downhill coefficient ($r=-0.62$, $p<0.001$) and with the uphill one ($r=+0.50$, $p=0.003$): the faster runners gain more on descents and lose less on climbs. Without the trend the correlations are $-0.659$ and $+0.415$. The $13$ measured runners alone show the dependence at the edge of significance, $r=-0.56$ ($p=0.049$) and $r=+0.59$ ($p=0.034$), which thirteen runners establish in sign at most. On those $13$ the two slope coefficients of the mixed model are $-0.230\pm0.024$ uphill and $-0.148\pm0.024$ downhill.}
+
+\paragraph{\vchg{The scale of the pacing types.}} \vchg{The shrunken per-runner drifts have a median $|\delta_i|$ of $0.023$ over the $33$ runners, $0.025$ on the measured runners alone and $0.016$ on the constructed ones. That median is matched to the median over the non-steady runners of the simulated field, who are about half of that field, so the match treats every calibration runner as non-steady. The mean drift of the pool averages two groups of opposite sign: $-0.013\pm0.010$ ($p=0.23$) on the measured runners, $8$ of the $13$ with an increasing profile by their own least-squares drift ($55$ of their $87$ races are negative splits), and $+0.022\pm0.008$ ($p=0.017$) on the constructed ones, $5$ of the $20$.}
+
+\paragraph{\vchg{The calibrated field.}} \vchg{Two rules bound the draw of the slope coefficients. The speeds of the $33$ runners run from $2.60$ to $4.43$~m/s, while $34\%$ of the field is slower than the slowest of them and $2\%$ faster than the fastest; outside that range the lines are not extended, and the mean of each coefficient is held at its value at the nearest end. And a coefficient of the wrong sign, a climb that speeds the runner up or a descent that slows it down, is drawn again ($0.1\%$ of the uphill draws and $8\%$ of the downhill ones): each of the $33$ runners has both coefficients negative. In the units of the speed law the field's coefficients average $-8.95$ uphill and $-4.40$ downhill, against $-9.16$ and $-7.41$ for the $33$ runners at their own speeds and $-8.0$ for the single coefficient of the original paper. The field is slower than the calibration runners, a mean speed of $2.92$ against $3.59$~m/s, and its slower runners gain little on descents: $-2.2$ on average for those below $2.60$~m/s.}
+
+\paragraph{\vchg{The density at the start line.}} \vchg{Runners stand one per metre across the road in rows $0.5$~m apart, about two runners per m$^2$, but they do not cross the line that close. Each row leaves $0.4$~s after the one ahead of it, the time in which one metre opens at the $2.5$~m/s of the original paper, kept at every start speed; runners moving at $v$ therefore cross the line at $1/(0.4\,v+0.5)$ runners per m$^2$, about $0.6$ at the start speed of a wave. That is above $\rho_{\mathrm{crit}}^{\mathrm{mild}}$ and, for any speed above $0.84$~m/s, below $\rho_{\mathrm{crit}}^{\mathrm{hard}}$. In the races examined, the field as one wave and as seven, the hard ratio first exceeds one where the road first narrows, from about $250$~m on the S\~ao Silvestre course, before the pack has stretched out. The start zone leaves that stretch out of $B_{\max}$ and attributes it to the start.}
+
+\paragraph{\vchg{The fade of the delaying speed.}} \vchg{With one slower runner in the kernel, the fade at $W=0.01$~m/s acts over the last $1$ to $9$~cm of the ramp behind the runner (deficits of $1$ to $0.1$~m/s) and, on the taper ahead, over its last $20$~cm at a deficit of $0.3$~m/s and its last $1.2$~m at $0.02$~m/s; a runner less than about $0.01$~m/s slower is faded wherever it is in the kernel.}
+
+\paragraph{\vchg{The terms of the objective and the bound on the span.}} \vchg{The time a runner waits behind the line, which the metric of the original paper counted, enters the objective through $T_{\mathrm{span}}$ only. Referred to the reference configuration the four measured terms are of order one, and one is not a bound for any of them: over the evaluations behind the paper's results the span ratio, which is usually above one, falls to $0.98$, a split being sometimes over before the mass start, while the time-lost ratio reaches $1.03$ and the safety and proximity ratios reach $1.2$ and $1.6$ ($1.7$ and $4.0$ on the two-lap course, for seven waves with every gap at $300$~s). The search does not enforce the bound $T_{\max}$; it is checked after the fact, and the largest span of any evaluation in $\Theta$ is $9158$~s, for seven waves with every gap at $400$~s on the pinch course. No admissible plan is expected to exceed about $9{,}200$~s: in every evaluation recorded in $\Theta$ the span less the sum of the gaps is at most $6{,}810$~s ($6813$~s over all the evaluations, those outside $\Theta$ included), and six gaps of $400$~s at $K_{\max}=7$ add at most $2{,}400$~s.}
+
+\paragraph{\vchg{Why simple rules were added to the search.}} \vchg{A chain changes the number of waves by merging two adjacent waves or by splitting one, and a split puts the new gap at $g_{\min}$. A plan with many waves and every gap long is therefore many accepted moves away from either start, and no chain run from them reached one: of the $779$ plans with four or more waves that the ten chains with mixing visited from those starts, none has every gap at $200$~s or more, where the three chains started from the best rule visited $16$ of $181$, $3$ of $167$ and $24$ of $148$. The grid of rules has $K$ equal waves with one common gap, for $K=2,\dots,K_{\max}$ and four gaps, the bounds $g_{\min}=15$~s and $g_{\max}=400$~s and the original's $120$ and $300$~s: $24$ plans, scored on the replicates of the search, $192$ evaluations, about a quarter of a chain's. Where the best rule has closed gaps it lies in the region that the closed-gap chains already search, and no chain is started from it. The rule of two standard errors is applied to each comparison on its own, with no correction for their number, so a statement close to the threshold, or one made from a difference that is not resolved, is weak evidence. The rules joined the method after the first comparison on fresh seeds, made in the four scenarios of the S\~ao Silvestre course: on seeds $9,\dots,48$ the best rule was lower than the plan of the best chain by $0.0309\pm0.0045$ at $p=0.20$ and by $0.0197\pm0.0049$ at $p=0.30$, and higher, not resolved, without mixing and at $p=0.10$ ($0.0035\pm0.0036$ and $0.0062\pm0.0043$).}
+
+\paragraph{\vchg{The step.}} \vchg{The step $\delta t$ is also the delay with which the neighbours' speeds enter the law, so halving it changes the discretization and the delay together. The release of each wave, the two lines and the crossing windows are resolved to within a step, so the dependence on $\delta t$ is of first order; if the change measured is already in the asymptotic regime, the dependence that remains at $\delta t=0.4$~s is about twice that change, under a tenth of the margin in the worst case (the pinch course). A third step was not run to check that regime.}
+
+\paragraph{\vchg{The number of waves on fresh seeds.}} \vchg{With $K$ held, the better chain's plans for $K=2,\dots,7$ score $0.763$, $0.697$, $0.669$, $0.670$, $0.645$ and $0.639$ on seeds $1,\dots,8$, on which they were chosen; there the steps from four to five waves and from six to seven are not resolved ($+0.0013\pm0.0119$ and $-0.0060\pm0.0113$, paired). On the fresh seeds $9,\dots,16$ the same plans score $0.757$, $0.701$, $0.674$, $0.659$, $0.644$ and $0.632$: $J$ falls at every step, by $0.0156\pm0.0055$ from four to five waves and by $0.0149\pm0.0048$ from five to six, both resolved, and by $0.0119\pm0.0066$ from six to seven. A rule of two standard errors on eight replicates detects a true difference of $0.025$ about four times in five, so chains that are not separated on eight seeds need not agree. On the $40$ seeds $9,\dots,48$ the plans of the closed-start chains score $0.7682$, $0.7012$, $0.6748$, $0.6686$, $0.6455$ and $0.6333$ for $K=2,\dots,7$, and the step from six to seven waves is $0.0122\pm0.0037$; those seeds chose the seven-wave plan among $17$ candidates, which favours it.}
+
+\paragraph{\vchg{The moves of the annealing, and why no convergence is claimed.}} \vchg{The wave to split is chosen with probability proportional to its share, and the new gap enters at the new boundary, at $g_{\min}$; the pair to merge is chosen uniformly among the $K-1$ boundaries, and the gap between its two waves is deleted. A merge undoes a split; a split undoes only the merge of two equal waves at a closed gap. The replicate count is raised once, from $2$ to $6$, when the temperature falls below $0.3\,T_0$. Only the current plan is then estimated again: the record of the best plan keeps the estimate it was entered with, so a chain can return a plan that it scored on two replicates only. Convergence results for annealing do not cover this scheme. Hajek's theorem~\cite{hajek} gives a necessary and sufficient condition on the cooling schedule for a finite state space, exactly evaluated costs and a weakly reversible neighbourhood structure, which a schedule $c/\log(1+t)$ meets when $c$ is large enough; with noisy costs the convergence is retained, for a class of noise distributions, when the standard deviation of the noise falls faster than $1/t$ over the steps~\cite{gutjahr1996}. Here the shares and the gaps are continuous, $J$ is estimated from $2$ and then $6$ replicates, the split move is asymmetric, and the geometric schedule, $T_{t+1}=\eta_TT_t$ with $\eta_T=0.97$, cools far faster than any logarithmic one: after the $200$ proposals of a chain the temperature is $0.0023\,T_0$, where $c/\log(1+t)$ has fallen by a factor of under eight.}
+
+\paragraph{\vchg{A speed law without a capacity.}} \vchg{Density determines how firmly a runner is held to the slower runners near it, and never slows a runner below them, so a narrowing compresses the pack without forming a queue. At the $6$~m stretch of the S\~ao Silvestre course the simulated field reaches $2.5$ to $4$ runners per m$^2$, depending on the plan, moving at more than $2$~m/s: a flow of $6$ to $8$ runners per metre of width per second. Running-specific crowd data are scarce. Densities of $1.5$ to $3.0$ runners per m$^2$ and flows of $100$ to $150$ runners per minute per metre of width, $1.7$ to $2.5$ per second, have been measured in the start corrals of a running event~\cite{peckover2022b}, and a capacity of $1.5$ runners per second per metre of width, with a largest density of $2$ per m$^2$, has been estimated for running races on level terrain~\cite{treiber2015}. None of these is the density at which a running crowd breaks down on the course, and the simulated flow is several times all of them. The crossing ratios, and the safety and proximity terms built on them, are therefore indices of compression, with thresholds that carry no physical guarantee: they order plans, and they do not predict where a real field would stop. The time a real field would lose queueing at a narrowing is not in the model either, so the cost of a mass start is understated, and the gain from waves with it. A bound on the speed that falls with the density, a fundamental diagram calibrated on such measurements, would let a narrowing hold runners back; it would give the thresholds of the bottleneck criterion a physical meaning, and it is the setting in which the conclusion that the gaps close without mixing has to be tested again.}
+
+\paragraph{\vchg{The test of the slope response and the level of the races.}} \vchg{The outcome of the test depends on the level of the races. The measured runners' deviations are taken from the mean speed of each race, so they average zero in every race; the constructed runners' are taken from one baseline speed per runner, so that a race with a net descent is fast throughout, as the instantaneous response makes it. With the variables as the data give them the $33$ runners prefer the second model, as the paper reports, and that verdict is carried by the constructed profiles and by the level of their races. On the $20$ constructed profiles alone ($818$ pairs), whose response is instantaneous by construction, the fit recovers the constructed correlation ($\nu=0.302$ against $0.30$) and the criterion prefers the second model ($2735$ against $2790$), although its restriction is rejected as well ($p=0.020$). With the deviations and the elevations all taken from their race means, the variables of the paper's calibration regressions, the same $20$ profiles no longer separate the two models: the criterion is $2546$ for both, neither restriction is rejected ($p=0.51$ for the first and $0.48$ for the second), and the fitted correlation falls to $0.014$, since removing the mean of a series of $3$ to $8$ kilometres biases its lag coefficient towards zero~\cite{nickell1981}. On the $33$ runners these variables give $6181$ for the second model against $6176$ for the first and $6171$ for the unrestricted one, and both restrictions are rejected ($p=0.010$ for the first and $p<0.001$ for the second). On the $13$ measured runners, with their elevations taken from the race means as well, the criterion is $3535$ for the first model against $3559$ for the second and $3533$ for the unrestricted one; the restriction of the second is rejected ($p<0.001$) and that of the first is not ($p=0.057$). The pooled test therefore favours the instantaneous response only through the level of the constructed races.}
+
+\paragraph{\vchg{The constructed profiles.}} \vchg{Their deviations are taken from the runner's speed $\bar v_i$, one for all its races, so a race keeps its level: $159$ of the $200$ races have a mean deviation above $1\%$ in size, the largest $11.4\%$. The pacing drifts are runner-specific. Their mean and standard deviation in the construction, $0.022$ and $0.038$, are not those of the pacing rule of the model, which at $\sigma_\delta=0.031$ gives $20$ runners of these speeds a mean drift of $0.002$ and a standard deviation of $0.013$: the constructed runners are not a sample of that rule. Per-runner fits of the two slopes, with the regressors taken from their race means, give a mean $R^2$ of $0.41$, as for the measured runners ($0.408$ and $0.413$).}
+
+
+\begin{thebibliography}{9}
+\bibitem{hajek} \vchg{Hajek, B.: Cooling schedules for optimal annealing. \emph{Math. Oper. Res.} \textbf{13}(2), 311--329 (1988). \url{https://doi.org/10.1287/moor.13.2.311}}
+\bibitem{gutjahr1996} \vchg{Gutjahr, W.J., Pflug, G.C.: Simulated annealing for noisy cost functions. \emph{J. Global Optim.} \textbf{8}(1), 1--13 (1996). \url{https://doi.org/10.1007/BF00229298}}
+\bibitem{peckover2022b} \vchg{Peckover, S., Raineri, A., Scanlan, A.T.: Implementation of congestion-related controls improves runner density, flow rate, perceived safety, and satisfaction during an Australian running event. \emph{Sports} \textbf{10}(9), 132 (2022). \url{https://doi.org/10.3390/sports10090132}}
+\bibitem{treiber2015} \vchg{Treiber, M.: Crowd flow modeling of athletes in mass sports events: a macroscopic approach. In: Chraibi, M., Boltes, M., Schadschneider, A., Seyfried, A. (eds.) \emph{Traffic and Granular Flow '13}, pp.~21--29. Springer, Cham (2015). \url{https://doi.org/10.1007/978-3-319-10629-8_3}}
+\bibitem{nickell1981} \vchg{Nickell, S.: Biases in dynamic models with fixed effects. \emph{Econometrica} \textbf{49}(6), 1417--1426 (1981). \url{https://doi.org/10.2307/1911408}}
+\end{thebibliography}
 
 \end{document}

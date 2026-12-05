@@ -4,3 +4,6 @@ out/
 *.aux
 *.log
 .vscode/
+# run logs of the paper's jobs: the journals (records/journal_*.tsv) are the record
+/records/score_*.txt
+/records/sa_chain_*.txt

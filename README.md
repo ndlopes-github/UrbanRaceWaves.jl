@@ -171,6 +171,12 @@ end at different plans, so run several (`--chains 3`). The plan to use is the be
 number of waves is bounded by `K_max = 7`; without misplaced runners the search goes to that
 bound, so set the bound to what you can operate.
 
+The paper takes one step that `compute_plan` does not. It also scores 24 simple rules, `K`
+equal waves with one common gap (`K` from 2 to 7, gaps of 15, 120, 300 and 400 s), and chooses
+among the chains' plans and the best rule on fresh draws. With misplaced runners a rule with
+long gaps can beat the plan a chain returns, so score a few of them with `simulate_plan`
+beside the plan before adopting it.
+
 ### From Julia
 
 ```julia
@@ -220,20 +226,39 @@ speed law of the first paper, kept so that results can be compared on the same f
 | --- | --- |
 | `data/courses`, `data/published_tables` | the courses and the tables of the first paper |
 | `data/runners/splits_33_runners.csv` | the split times behind the calibration, runners' names replaced by codes |
-| `scripts/paper/runs.tsv` | the command of each of the 292 jobs of the paper's programme |
-| `records/` | every evaluation behind the paper's tables: one file per job, one line per plan and draw, with the five terms of `J` |
-| `scripts/paper/r2_numbers.jl` and others | print the paper's numbers and draw its figures from the records |
+| `scripts/paper/runs.tsv` | the command of each job of the paper's programme, one per line: the job's name, then its command |
+| `records/journal_*.tsv` | every evaluation behind the paper's tables: one file per job, one line per plan and draw, with the five terms of `J` |
+| `records/*.txt`, `records/*.tsv` | the paper's numbers as the scripts below print them from those evaluations |
+| `scripts/paper/` | the programme's scripts: the two that run the jobs (`sa_chains.jl`, `score_configs.jl`) and those that print the paper's numbers and draw its figures from the records |
 | `supplementary/urban_races_supplementary.pdf` | the paper's supplementary material: the tables its text summarizes (source alongside) |
 
 To print the numbers and redraw the figures from the stored records, without simulating:
 
 ```bash
-julia --project=. scripts/paper/r2_numbers.jl      # Sections 7 to 9, into records/r2_numbers.txt
+julia --project=. scripts/paper/r2_numbers.jl      # the tables of the results, into records/r2_numbers.txt
+julia --project=. scripts/paper/review_numbers.jl  # simple rules, the window recorder, better visited plans, the count of the chains
+julia --project=. scripts/paper/selection_numbers.jl  # each scenario's candidates, the plan reported and its margins
+julia --project=. scripts/paper/checks_numbers.jl  # the checks: time step, window speed, kernel, two-lap course
+julia --project=. scripts/paper/envelope_numbers.jl  # the largest spans and the range of each term of J over the records
+julia --project=. scripts/paper/sve_analysis.jl    # the two speed laws on the same plans
 julia --project=. scripts/paper/more_chains.jl     # the further chains and K_max = 10
 julia --project=. scripts/paper/reweight_1114.jl   # the plans under perturbed weights
 julia --project=. scripts/paper/jmix_figure.jl     # the objective against the mixture
+julia --project=. scripts/paper/regime_figure.jl   # the objective over the number of waves and the gap
 julia --project=. scripts/paper/plans_figure.jl    # the reported plans
+```
+
+They write their numbers into `records/` and their figures into `figures/`. `review_numbers.jl` and
+`selection_numbers.jl` also write Tables S4, S5 and S10 to S14 of the supplementary material,
+as `records/*_table_*.tex`, and `julia scripts/paper/supplement_tables.jl` puts them into its
+source (`... supplement_tables.jl check` tells whether the source agrees with the records). Four more compute what
+they print from the data, with no race, in seconds to minutes:
+
+```bash
+julia --project=. scripts/paper/start_speeds.jl               # the waves' start speeds
+julia --project=. scripts/paper/calibration/field_numbers.jl  # the calibrated runner field
 julia --project=. scripts/paper/calibration/pooled_fit.jl data/runners/splits_33_runners.csv
+julia --project=. scripts/paper/calibration/momentum_test.jl data/runners/splits_33_runners.csv
 ```
 
 To run a job again, give Julia its line of `runs.tsv` (the first column is the job's name, the second its command):
@@ -241,6 +266,12 @@ To run a job again, give Julia its line of `runs.tsv` (the first column is the j
 ```bash
 julia --project=. $(grep -m1 ' m32check_d3_m0 ' scripts/paper/runs.tsv | cut -f2)
 ```
+
+The jobs whose runner field reads `paced0.031:calibrated33` used the calibrated field as it was
+before its per-runner fits were centred on each race's means. `paced0.031:centred33` superseded
+it, and the paper's calibrated scenarios are those of `centred33`; the records of the earlier
+field are kept. The jobs with `tord=1` score plans again with the crossings of a step taken in
+time order (Section S7 of the supplementary material).
 
 A job whose record is present first checks it: the settings must match the record's
 fingerprint, and its first entry is simulated again and must agree bit for bit. It then
@@ -254,7 +285,7 @@ and were obtained with Julia 1.13.0 on Linux (x86-64) with the versions of `Mani
 julia --project=. -e 'using Pkg; Pkg.test()'
 ```
 
-About 17 600 tests, 5 minutes. They include the original speed law against the tables of the
+About 18 300 tests, 5 minutes. They include the original speed law against the tables of the
 first paper.
 
 ## Licence and citation
