@@ -47,6 +47,14 @@
 #   Distributions.jl): Simpson's rule on u = atan(x), 20 001 nodes.
 #
 # The pacing drift is δᵢ = −(θ + tᵢ)/200.
+#
+# ALSO PRINTED, for the statistics the paper states of the model it writes: the per-runner
+# least-squares fits under two specifications, the two slopes alone and the two slopes
+# with the trend in the race fraction (every regressor a deviation from its race mean),
+# each with its in-sample R², its R² leaving one race out, the number of runners whose
+# uphill coefficient exceeds the downhill one, the numbers of p-values below 0.05
+# clustered by race, and the correlations of the coefficients with the speed; and the
+# pooled R² with no trend, with one common trend and with a trend per runner.
 
 using CSV, DataFrames, Statistics, LinearAlgebra, Printf
 
@@ -92,6 +100,42 @@ function per_runner(df)
                      pc_up = pc[1], pc_dn = pc[2], r2 = 1 - dot(e, e) / dot(y, y), theta = θ))
     end
     return DataFrame(rows)
+end
+
+# The two per-runner specifications side by side, and the pooled fits (2026-12-04).
+# `cols` are the regressors, each a deviation from its race mean; the first two are the
+# climb and the descent. Per runner: the coefficients, the race-clustered p-values, the
+# in-sample R² (1 − e'e/y'y, y as in the file) and the leave-one-race-out R²: every race
+# predicted from the runner's other races, the squared errors summed over the runner's
+# races, against the same y'y.
+function per_runner_spec(df, cols)
+    rows = NamedTuple[]
+    for g in groupby(df, :runner)
+        y = Vector{Float64}(g.speed_dev_pct); X = Matrix{Float64}(g[:, cols])
+        b = X \ y; e = y - X * b
+        V, G = cr1(X, e, g.race_id); sec = sqrt.(diag(V))
+        sse = 0.0
+        for r in unique(g.race_id)
+            te = g.race_id .== r
+            sse += sum(abs2, y[te] - X[te, :] * (X[.!te, :] \ y[.!te]))
+        end
+        push!(rows, (runner = g.runner[1], vbar = mean(g.baseline_speed), b_up = b[1], b_dn = b[2],
+                     pc_up = tdist_p(b[1] / sec[1], G - 1), pc_dn = tdist_p(b[2] / sec[2], G - 1),
+                     r2 = 1 - dot(e, e) / dot(y, y), r2_out = 1 - sse / dot(y, y)))
+    end
+    return DataFrame(rows)
+end
+# Pooled least squares with the two slopes common to all runners: R² with no trend,
+# with one trend common to all runners, and with a trend per runner.
+function pooled_r2(df)
+    y = Vector{Float64}(df.speed_dev_pct)
+    r2(X) = (e = y - X * (X \ y); 1 - dot(e, e) / dot(y, y))
+    S = hcat(df.d_elev_up, df.d_elev_down)
+    runners = unique(df.runner); T = zeros(nrow(df), length(runners))
+    for (j, r) in enumerate(runners)
+        m = df.runner .== r; T[m, j] = df.d_frac_race[m]
+    end
+    return r2(S), r2(hcat(S, df.d_frac_race)), r2(hcat(S, T))
 end
 
 # ---- the mixed model -------------------------------------------------------------
@@ -191,6 +235,17 @@ function fit(df, label)
     h = combine(groupby(df, [:runner, :race_id]),
                 [:frac_race, :speed_dev_pct] => ((f, y) -> any(f .≤ 0.5) && any(f .> 0.5) ? mean(y[f .> 0.5]) - mean(y[f .≤ 0.5]) : missing) => :d)
     @printf("  negative splits: %d of %d races\n", count(skipmissing(h.d) .> 0), count(!ismissing, h.d))
+    # the two specifications side by side: the lines above are the first
+    for (nm, cols) in (("the two slopes alone", ["d_elev_up", "d_elev_down"]),
+                       ("the two slopes and the trend", ["d_elev_up", "d_elev_down", "d_frac_race"]))
+        P = per_runner_spec(df, cols)
+        @printf("per runner, %s: mean R² %.3f in sample, %.3f leaving one race out; mean uphill %.4f, downhill %.4f\n",
+                nm, mean(P.r2), mean(P.r2_out), mean(P.b_up), mean(P.b_dn))
+        ru, pu = pearson(P.vbar, P.b_up); rd, pd = pearson(P.vbar, P.b_dn)
+        @printf("  |uphill| > |downhill| for %d of %d; clustered by race, p < 0.05: uphill %d, downhill %d; corr(speed, uphill) = %+.3f (p = %.4f), corr(speed, downhill) = %+.3f (p = %.4f)\n",
+                count(abs.(P.b_up) .> abs.(P.b_dn)), nrun, count(P.pc_up .< 0.05), count(P.pc_dn .< 0.05), ru, pu, rd, pd)
+    end
+    @printf("pooled, slopes common to all runners: R² %.3f with no trend, %.3f with one common trend, %.3f with a trend per runner\n", pooled_r2(df)...)
 
     bl = blocks(df); f = η -> nreml(η, bl)
     fits = [bfgs(f, START .+ s) for s in SHIFTS]

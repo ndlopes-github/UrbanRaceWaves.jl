@@ -1,12 +1,16 @@
 #!/usr/bin/env julia
 #
-# §9 on the two-lap course: the test of Proposition 3 and the cross-lap share of the
-# crowding, for one configuration raced on seeds 1:8 under the final model exactly as
-# the loop chains and their comparators were scored (records/launch_loop_2026-11-12.sh).
+# The two-lap course (the paper's section on multi-loop courses): the other lap's share of the
+# crowding, for one configuration raced on seeds 1:8 under the paper's model exactly as the
+# loop chains and their comparators were scored (jobs 13, 14 and the r2_rows_loop scorings of
+# scripts/paper/runs.tsv).
 #
-#     julia --project=. scripts/paper/loop_diagnostics.jl CONFIG
+#     julia --project=. scripts/paper/loop_diagnostics.jl CONFIG [plan=wc:K/q/g planj=FILE]
 #
-#   CONFIG  plan   the chains' best on seeds 1:8, the plan the paper reports
+#   CONFIG  plan   the chains' best on seeds 1:8
+#           selected  the plan given by plan=, with planj= the record of records/ that holds
+#                  it on seeds 1:8: the plan reported by the protocol of 4 December 2026
+#                  (scripts/paper/selection_numbers.jl), where it is not the chains' best
 #           row1   Table 8's row 1 as printed, thirds unmixed at 1 s (a comparator)
 #           row2   Table 8's row 2 as printed, thirds unmixed at 300 s (a comparator)
 #           k1     the field started as one wave
@@ -14,24 +18,30 @@
 # Every race but k1's is checked against its journal first, every field bit for bit,
 # so the diagnostics are those of the races the paper scores. Kept per race, from the
 # loop sweep (stage 1 of every step, one entry per runner on the course), and summed:
-# - the kernel mass from runners on the other lap, and the whole (the flag χ of §9);
+# - the kernel mass from runners on the other lap, and the whole (the paper's flag χ);
 # - the evaluations, and those whose window held runners of both laps;
 # - for κ_split ∈ {0.3, 0.5, 0.7} and group A (lap 1) or B (lap 2), the counts of
-#   (predicted, measured): "predicted" is Proposition 3's condition on the counts in
+#   (predicted, measured): "predicted" is a condition on the counts in
 #   the window, n_X < κ_X (n_A + n_B); "measured" is the kernel's, Σ_same K < κ_X Σ K,
 #   that a lane of width fraction κ_X, holding only the runner's own lap, lowers his
 #   density;
 # and, from the crossing counts, B_max, where it falls, the largest ratio in the start
-# zone (lap-1 windows included), and the largest in the loop-closure zone.
+# zone (every window, the first lap's included), and the largest in the loop-closure zone.
+# The lane counts belong to a rule the paper leaves to future work; the paper reports the
+# other lap's share, where B_max falls and the two zones (scripts/paper/checks_numbers.jl).
 #
 # Output: records/loop_diagnostics_<CONFIG>.txt, with one RESULT line per race and a
 # TOTAL line. Launch it capped.
 
 using UrbanRaceWaves, Random, Printf, Statistics, Dates
 
-length(ARGS) == 1 || error("usage: loop_diagnostics.jl plan|row1|row2|k1")
-const CONFIG = ARGS[1]
-CONFIG in ("plan", "row1", "row2", "k1") || error("CONFIG must be plan, row1, row2 or k1")
+const POSARGS = [a for a in ARGS if !startswith(a, "plan=") && !startswith(a, "planj=")]
+const PLANARG  = (o = findfirst(startswith("plan="), ARGS);  o === nothing ? nothing : ARGS[o][6:end])
+const PLANJARG = (o = findfirst(startswith("planj="), ARGS); o === nothing ? nothing : ARGS[o][7:end])
+length(POSARGS) == 1 || error("usage: loop_diagnostics.jl plan|row1|row2|k1|selected [plan=wc:K/q/g planj=FILE]")
+const CONFIG = POSARGS[1]
+CONFIG in ("plan", "row1", "row2", "k1", "selected") || error("CONFIG must be plan, row1, row2, k1 or selected")
+(CONFIG == "selected") == (PLANARG !== nothing && PLANJARG !== nothing) || error("selected goes with plan= and planj=, and only it")
 include("law.jl")
 include("options.jl")
 include("populations.jl")
@@ -73,6 +83,15 @@ function configuration()
             (best === nothing || J8 < best[3]) && (best = (wc, p, J8))
         end
         return best[1], NamedTuple(), best[2]
+    elseif CONFIG == "selected"
+        startswith(PLANARG, "wc:") || error("plan= takes a wc:K/q/g argument, got $PLANARG")
+        a = split(PLANARG[4:end], '/'; keepempty = true)
+        length(a) == 3 || error("plan= takes a wc:K/q/g argument, got $PLANARG")
+        wc = WaveConfig(parse(Int, a[1]), floats(a[2]), floats(a[3]))
+        p = joinpath(SIMS, PLANJARG)
+        j = onfile(p)
+        all(s -> haskey(j.entries, (key(wc)..., s)), SEEDS) || error("$PLANJARG does not hold the plan on seeds 1:8")
+        return wc, NamedTuple(), p
     elseif CONFIG == "k1"
         return WaveConfig(1, Float64[], Float64[]), NamedTuple(), nothing
     end
@@ -82,6 +101,10 @@ function configuration()
            joinpath(SIMS, "journal_score_r2_rows_loop_row_$r.tsv")
 end
 const WC, EXTRA, JPATH = configuration()
+if get(ENV, "DRYRUN", "") == "1"
+    println("loop diagnostics, $CONFIG: $WC\n  checked against $(JPATH === nothing ? "nothing" : basename(JPATH))")
+    exit(0)
+end
 
 const LOG = joinpath(SIMS, "loop_diagnostics_$(CONFIG).txt")
 say(s) = (open(io -> println(io, s), LOG, "a"); println(s); flush(stdout))

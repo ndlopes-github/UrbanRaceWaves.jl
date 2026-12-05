@@ -6,11 +6,16 @@
 #     julia --project=. scripts/paper/r2_numbers.jl
 #
 #   1. the eight scenarios with K free: every chain's plan on seeds 1:8 and 9:16, the
-#      plan reported (the best chain on seeds 1:8), the comparators scored in the same
+#      best chain on seeds 1:8 (the plan reported is chosen by selection_numbers.jl), the comparators scored in the same
 #      scenario, and the paired differences;
 #   2. the fixed-(K, m) scenarios: both chains of each, and the better one on seeds 1:8;
 #   3. the g_max probe of 23 November;
-#   4. the count of evaluations, the smallest B_max beyond the start zone, the largest span.
+#   4. the count of evaluations, the smallest B_max beyond the start zone, the largest span,
+#      how far the span exceeds the sum of the gaps and the one-wave reference span,
+#      and whether the start zone ever holds a ratio above B_max; the same over every record;
+#   5 to 11. what the tables and figures need beyond the margins;
+#   12. where B_max falls, for the best chain of each scenario and its comparators;
+#   13. rows 8 and 1 of the original over the weights of the objective.
 #
 # The comparators. Without mixing: the original's rows as printed, scored in the
 # scenario's field and law; row 1 is the unmixed comparator, and the best row on seeds
@@ -22,7 +27,7 @@
 # J = Σ α_k t_k is checked on every line read, at α = (0.25, 0.15, 0.30, 0.10, 0.20).
 #
 # Output: records/r2_numbers.txt, also printed, and records/r2_plans.tsv, one line
-# per scenario (id, the reported plan as a wc: argument at the journal's own precision,
+# per scenario (id, the best chain's plan as a wc: argument at the journal's own precision,
 # its comparators as score_configs.jl arguments), which the later launchers read.
 
 using Printf, Statistics
@@ -36,6 +41,10 @@ const O = "zone500_o1114_hmean"
 const SEED = 20260928
 const Key = Tuple{Int,Vector{Float64},Vector{Float64}}
 const S8, F8 = 1:8, 9:16
+# The calibrated field of the paper, in the names of its records: the field, the tag of its
+# scorings and the prefix of its scenarios' ids. The field of the runs before the refit of
+# 4 December 2026 is (calibrated33, calibrated, cal); its records are kept as superseded.
+const CALFIELD, CALTAG, CALID = "centred33", "centred", "cen"
 
 rm(OUT; force = true)
 say(s...) = (open(io -> println(io, s...), OUT, "a"); println(s...))
@@ -46,12 +55,27 @@ struct Rec
     Tlost::Float64
     Tspan::Float64
     Bmax::Float64
+    xB::Float64                # where B_max falls, m
+    zone::Float64              # the largest ratio inside the start zone
     tag::String
 end
 floats(s) = isempty(s) ? Float64[] : parse.(Float64, split(s, ','))
 const MINB = Ref((Inf, ""))
 const NEVAL = Ref(0)
 const MAXSPAN = Ref(0.0)
+const NZONE = Ref(0)                          # evaluations whose zone ratio exceeds B_max
+# The span against the sum of the gaps. A gap is a clearance, counted from the moment the
+# wave before has cleared the start line, and the reference span is one replicate's, so
+# T_span ≤ Σg + T_span^ref is no bound: the counters below say how far it fails.
+const NETSPAN = Ref(0.0)                      # the largest T_span − Σg
+const NOVER = Ref(0)                          # evaluations with T_span > Σg + T_span^ref
+const MAXOVER = Ref(0.0)                      # the largest T_span − (Σg + T_span^ref)
+const NUNF = Ref(0)                           # evaluations that leave a runner on the course
+const COUNTED = Set{String}()                 # the records counted, each once
+counters() = (NEVAL[], MAXSPAN[], MINB[], NZONE[], NETSPAN[], NOVER[], MAXOVER[], NUNF[])
+restore!(c) = (NEVAL[], MAXSPAN[], MINB[], NZONE[], NETSPAN[], NOVER[], MAXOVER[], NUNF[]) = c
+spanline() = @sprintf("largest span less the sum of the gaps %.0f s; span above the gaps plus the K = 1 reference span in %d evaluations, by at most %.0f s; evaluations that leave a runner on the course: %d",
+                      NETSPAN[], NOVER[], MAXOVER[], NUNF[])
 const RAW = Dict{Key,String}()                # a configuration as the journal writes it
 
 function journal(path)
@@ -59,6 +83,8 @@ function journal(path)
     d = Dict{Key,Dict{Int,Rec}}()
     order = Key[]
     fin = nothing
+    new = !(basename(path) in COUNTED)
+    push!(COUNTED, basename(path))
     for l in eachline(path)
         (startswith(l, '#') || startswith(l, "K\t")) && continue
         f = split(l, '\t')
@@ -68,13 +94,21 @@ function journal(path)
         t = ntuple(i -> parse(Float64, f[4 + i]), 5)
         J = parse(Float64, f[10])
         abs(sum(ALPHA .* t) - J) ≤ 1e-12 || error("$path: J is not Σ α t")
-        r = Rec(t, J, parse(Float64, f[11]), parse(Float64, f[12]), parse(Float64, f[13]), String(f[17]))
+        r = Rec(t, J, parse(Float64, f[11]), parse(Float64, f[12]), parse(Float64, f[13]),
+                parse(Float64, f[14]), parse(Float64, f[15]), String(f[17]))
         haskey(d, key) || push!(order, key)
         get!(d, key, Dict{Int,Rec}())[parse(Int, f[4])] = r
         r.tag == "FINAL" && (fin = key)
+        new || continue
         NEVAL[] += 1
         MAXSPAN[] = max(MAXSPAN[], r.Tspan)
         r.Bmax < MINB[][1] && (MINB[] = (r.Bmax, basename(path)))
+        r.zone > r.Bmax && (NZONE[] += 1)
+        net = r.Tspan - sum(key[3]; init = 0.0)
+        NETSPAN[] = max(NETSPAN[], net)
+        over = net - r.Tspan / t[2]            # t[2] is T_span over the reference span
+        over > 0 && (NOVER[] += 1; MAXOVER[] = max(MAXOVER[], over))
+        parse(Int, f[16]) > 0 && (NUNF[] += 1)
     end
     return (d = d, order = order, fin = fin)
 end
@@ -145,11 +179,11 @@ const SCEN = [
      ("row1", "row2"), () -> splits("r2_inscenario_p02"), true),
     ("d3_p03", "São Silvestre, p = 0.30", "$(E)_p03_$(U)_paced0.031_eqpop_$O",
      ("row1", "row2"), () -> splits("r2_inscenario_p03"), true),
-    ("cal3", "calibrated field (33 runners), São Silvestre, m = 0",
-     "$(E)_p00_$(U)_paced0.031_calibrated33_$O", ("row1", "row2"), () -> rows("r2_rows_calibrated", 1:8), false),
-    ("cal2", "calibrated field (33 runners), pinch course, m = 0",
-     "enriched_variable_p00_$(U)_paced0.031_calibrated33_$O", ("row1", "row2"),
-     () -> rows("r2_rows_variable_calibrated", 1:2), false),
+    (CALID * "3", "calibrated field (33 runners), São Silvestre, m = 0",
+     "$(E)_p00_$(U)_paced0.031_$(CALFIELD)_$O", ("row1", "row2"), () -> rows("r2_rows_$CALTAG", 1:8), false),
+    (CALID * "2", "calibrated field (33 runners), pinch course, m = 0",
+     "enriched_variable_p00_$(U)_paced0.031_$(CALFIELD)_$O", ("row1", "row2"),
+     () -> rows("r2_rows_variable_$CALTAG", 1:2), false),
     ("control", "the original law, São Silvestre, m = 0", "baseline_silvestre_p00_median_$O",
      ("row1", "row2"), () -> rows("r2_rows_published", 1:8), false),
     ("loop", "two-lap course, m = 0, κ_loop = 0.7",
@@ -176,13 +210,13 @@ for (id, title, tag, starts, comps, mixed) in SCEN
                      mean(c.c[s].Tlost for s in S8), mean(c.c[s].Tspan for s in S8)))
     end
     bs, b = ch[argmin([mean(Js(c.c, S8)) for (_, c) in ch])]
-    say("    reported plan: the chain from ", bs, any(≥(399.9), b.key[3]) ? "; g_max is ACTIVE" : "")
+    say("    best chain on seeds 1:8: the chain from ", bs, any(≥(399.9), b.key[3]) ? "; g_max is ACTIVE" : "")
     for (s, c) in ch
-        s == bs || say(@sprintf("      %-7s − reported   1:8 %s   9:16 %s", s, paired(c.c, b.c, S8), paired(c.c, b.c, F8)))
+        s == bs || say(@sprintf("      %-7s − best chain 1:8 %s   9:16 %s", s, paired(c.c, b.c, S8), paired(c.c, b.c, F8)))
     end
     cs = [x for x in comps() if has(x[3], S8)]
     for (name, _, c) in cs
-        say(@sprintf("    %-16s J 1:8 %s   %s   reported − it: 1:8 %s   9:16 %s", name, pm(Js(c, S8)),
+        say(@sprintf("    %-16s J 1:8 %s   %s   best chain − it: 1:8 %s   9:16 %s", name, pm(Js(c, S8)),
                      has(c, F8) ? "9:16 " * pm(Js(c, F8)) : "9:16 (not scored)     ",
                      paired(b.c, c, S8), paired(b.c, c, F8)))
     end
@@ -235,11 +269,31 @@ end
 for f in readdir(SIMS)
     (startswith(f, "journal_score_r4_") || startswith(f, "journal_score_r5_") ||
      startswith(f, "journal_score_r2_inscenario_published") ||
-     startswith(f, "journal_score_r2_inscenario_calibrated")) && journal(P(f))
+     startswith(f, "journal_score_r2_inscenario_$CALTAG")) && journal(P(f))
 end
 say("\n4. OVER THE ", NEVAL[], " EVALUATIONS READ (R2's chains and scorings, R4, R5, the probe; R1's rows of section 1)")
 say(@sprintf("   smallest B_max beyond the start zone: %.3f (%s)", MINB[]...))
 say(@sprintf("   largest span: %.0f s (T_max = 10 800 s)", MAXSPAN[]))
+say("   evaluations whose largest ratio inside the start zone exceeds B_max: ", NZONE[])
+say("   ", spanline())
+# Every other record of the repository: the superseded field, the checks under other
+# settings (window speed, kernel, step, recorder, K_max = 10) and the later scorings.
+let skipped = String[]
+    for f in sort(readdir(SIMS))
+        (startswith(f, "journal_") && endswith(f, ".tsv") && !(f in COUNTED)) || continue
+        before = counters()
+        try
+            journal(P(f))
+        catch                      # a record being written by a run in progress: not counted
+            restore!(before)
+            push!(skipped, f)
+        end
+    end
+    say("   over every record of the repository, ", length(COUNTED) - length(skipped), " files and ", NEVAL[],
+        " evaluations: smallest B_max ", @sprintf("%.3f", MINB[][1]), "; largest ratio inside the start zone above B_max in ",
+        NZONE[], " evaluations; largest span ", @sprintf("%.0f", MAXSPAN[]), " s; ", spanline(),
+        isempty(skipped) ? "" : "; NOT READ: " * join(skipped, ", "))
+end
 
 # ---------------------------------------------------------------------------------------
 # What the paper's tables need beyond the margins (Sections 7.1, 7.2, 10).
@@ -249,7 +303,7 @@ pd(a, b, ss) = (d = Js(a, ss) .- Js(b, ss); @sprintf("%+.4f ± %.4f%s", mean(d),
                                                     abs(mean(d)) > 2std(d) / sqrt(length(d)) ? " *" : "  "))
 const MODELS = (("original law", "r2_rows_published", "r2_inscenario_published_p0", "r6_split4_published"),
                 ("enriched, one coefficient", "r1_rows", "r2_inscenario_p0", "r6_split4_enriched"),
-                ("enriched, calibrated", "r2_rows_calibrated", "r2_inscenario_calibrated_p0", "r6_split4_calibrated"))
+                ("enriched, calibrated", "r2_rows_$CALTAG", "r2_inscenario_$(CALTAG)_p0", "r6_split4_$CALTAG"))
 R = Dict(name => [single(tb, "_row_$r").c for r in 1:8] for (name, tb, _, _) in MODELS)
 
 say("\n5. THE ORIGINAL'S EIGHT ROWS UNDER THE THREE MODELS, seeds 1:8 (Table threefields)")
@@ -327,7 +381,7 @@ function scored(tag, id, arg, j, i)
     r = journal(P("journal_score_$(tag)_$(id)_row_$(arg[5:end]).tsv"))
     return r.d[only(r.order)]
 end
-say("\n8. THE REPORTED PLANS: decomposition against each comparator on seeds 1:8 (Table enrichedterms), and the M = 32 pass (Table fresh32)")
+say("\n8. THE BEST CHAIN OF EACH SCENARIO ON SEEDS 1:8: decomposition against each comparator on seeds 1:8, and the M = 32 pass (the plans reported: selection_numbers.txt)")
 for (id, title, tag, starts, comps, mixed) in SCEN
     ch = [chain(tag, s) for s in starts]; ch = [c for c in ch if c !== nothing]
     b = ch[argmin([mean(Js(c.c, S8)) for c in ch])]
@@ -423,4 +477,75 @@ for (id, title, tag, starts, comps, mixed) in SCEN
                          mean(Js(c.c, S8)), mean(Js(c.c, F8)), name, pd(c.c, x, S8), pd(c.c, x, F8), mean(Js(x, S8)), mean(Js(x, F8))))
         end
     end
+end
+
+say("\n12. WHERE B_max FALLS (m): the best chain of each scenario and its comparators, on seeds 1:8, 9:16 and 17:48")
+xr(c, ss) = (v = [c[s].xB for s in ss if haskey(c, s)]; isempty(v) ? Float64[] : v)
+fx(v) = isempty(v) ? "     -      " : @sprintf("%4.0f to %4.0f", extrema(v)...)
+let all48 = Dict{String,Vector{Float64}}(), first8 = Dict{String,Vector{Float64}}()
+    for (id, title, tag, starts, comps, mixed) in SCEN
+        ch = [chain(tag, s) for s in starts]; ch = [c for c in ch if c !== nothing]
+        isempty(ch) && continue
+        b = ch[argmin([mean(Js(c.c, S8)) for c in ch])]
+        cs = [x for x in comps() if has(x[3], S8)]
+        isempty(cs) && continue
+        best = cs[argmin([mean(Js(c, S8)) for (_, _, c) in cs])]
+        cmp = mixed ? [best] : unique([cs[1], best])
+        j32 = journal(P("journal_score_m32_$id.tsv"))
+        crs = id == "loop" ? "two-lap course (position on the lap)" : occursin("_variable_", tag) ? "pinch course" : "São Silvestre course"
+        say("   ", title)
+        who = Any[("best chain", b.c, j32 === nothing ? nothing : j32.d[j32.order[1]])]
+        for (i, (name, arg, c)) in enumerate(cmp)
+            push!(who, (name, c, j32 === nothing ? nothing : scored("m32", id, arg, j32, i)))
+        end
+        for (name, c, c32) in who
+            v8, v16, v48 = xr(c, S8), xr(c, F8), c32 === nothing ? Float64[] : xr(c32, 17:48)
+            say(@sprintf("     %-16s 1:8 %s   9:16 %s   17:48 %s", name, fx(v8), fx(v16), fx(v48)))
+            append!(get!(all48, crs, Float64[]), v8, v16, v48)
+            append!(get!(first8, crs, Float64[]), v8)
+        end
+    end
+    for crs in sort(collect(keys(all48)))
+        say(@sprintf("   %s, every plan and comparator above: %s on all the seeds scored, %s on seeds 1:8", crs, fx(all48[crs]), fx(first8[crs])))
+    end
+end
+
+say("\n13. ROWS 8 AND 1 OVER THE WEIGHTS, seeds 1:8; d_k is the mean of term k of row 8 minus row 1 (three waves both, so d_4 = 0)")
+# J is linear in the weights: J(row 8) − J(row 1) = Σ_k α_k d_k, and row 8 wins where it is negative.
+# - With the other weights held at the paper's values the sign changes at α_3 = −(α_1 d_1 + α_2 d_2 + α_5 d_5) / d_3.
+# - On the edge of the simplex that joins the safety weight to weight k, at α_3 = d_k / (d_k − d_3).
+# - For a weight vector uniform on the simplex and distinct d_k,
+#       P(Σ_k α_k d_k > 0) = Σ_{k: d_k > 0} d_k⁴ / Π_{j ≠ k} (d_k − d_j),
+#   the distribution of a linear form of uniform spacings (a divided difference of the
+#   truncated power (x)₊⁴). It is checked by a sum over 10⁶ Halton points, mapped to the
+#   simplex as the spacings of their sorted coordinates; the two must agree to 0.1 point.
+function share_row1(d)
+    n = length(d)
+    minimum(abs(d[i] - d[j]) for i in 1:n-1 for j in i+1:n) > 1e-6 || error("the closed form needs distinct d_k")
+    return sum(d[k]^(n - 1) / prod(d[k] - d[j] for j in 1:n if j != k) for k in 1:n if d[k] > 0; init = 0.0)
+end
+halton(i, b) = (x = 0.0; f = 1 / b; while i > 0; x += f * (i % b); i ÷= b; f /= b; end; x)
+function share_row1_halton(d, n)
+    pos = 0
+    u = zeros(4)
+    for i in 1:n
+        u[1] = halton(i, 2); u[2] = halton(i, 3); u[3] = halton(i, 5); u[4] = halton(i, 7)
+        sort!(u)
+        v = u[1] * d[1] + (u[2] - u[1]) * d[2] + (u[3] - u[2]) * d[3] + (u[4] - u[3]) * d[4] + (1 - u[4]) * d[5]
+        pos += v > 0
+    end
+    return pos / n
+end
+for (name, _, _, _) in MODELS
+    c = R[name]
+    d = [mean(c[8][s].t[k] - c[1][s].t[k] for s in S8) for k in 1:5]
+    d[4] == 0 || error("rows 8 and 1 do not have the same number of waves")
+    thr = -(ALPHA[1] * d[1] + ALPHA[2] * d[2] + ALPHA[5] * d[5]) / d[3]
+    edge(k) = d[k] > 0 ? @sprintf("%.3f", d[k] / (d[k] - d[3])) : "none"
+    exact, check = share_row1(d), share_row1_halton(d, 10^6)
+    abs(exact - check) < 1e-3 || error("$name: the closed form and the Halton sum disagree, $exact against $check")
+    say(@sprintf("   %-26s d = (%+.4f, %+.4f, %+.4f, %+.4f, %+.4f); at the paper's weights %+.4f", name, d..., sum(ALPHA .* d)))
+    say(@sprintf("       row 8 ahead of row 1 while α_3 > %.3f, the other four weights held", thr))
+    say("       largest α_3 at which row 1 wins, on the edge to: time lost ", edge(1), ", span ", edge(2), ", proximity ", edge(5))
+    say(@sprintf("       row 8 wins on %.1f %% of the simplex of weights (closed form; %.1f %% on 10⁶ Halton points)", 100 * (1 - exact), 100 * (1 - check)))
 end

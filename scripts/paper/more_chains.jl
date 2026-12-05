@@ -66,6 +66,10 @@ describe(p) = @sprintf("K = %s, q = (%s), g = (%s) s", p[1], join((@sprintf("%.3
 io = open(joinpath(SIMS, "more_chains.txt"), "w")
 say(s) = (println(s); println(io, s))
 
+say("In this record \"reported plan\" is the plan of the best chain on seeds 1:8, the plan that the paper reported until")
+say("4 December 2026. The plans reported since then are in selection_numbers.txt; the last block below compares the one")
+say("reported without mixing with the two ten-wave plans.\n")
+
 say("ITEM 9: MORE LONG-GAP CHAINS WITH MIXING (new chain − reported plan, paired by seed)")
 for p in ("p02", "p03")
     rp, rt = chainplan("journal_enriched_silvestre_$(p)_$(BASE)_chain_row2_s20260928.tsv")
@@ -133,5 +137,43 @@ for st in ("row1", "equal6")
     say(@sprintf("  terms on seeds %d:%d (time lost, span, safety, proximity), ten waves: %s; reported: %s", first(seeds), last(seeds),
                  join((@sprintf("%.4f", mean(a[s][k] for s in seeds)) for k in (1, 2, 3, 5)), ", "),
                  join((@sprintf("%.4f", mean(b[s][k] for s in seeds)) for k in (1, 2, 3, 5)), ", ")))
+end
+# the reported seven-wave plan against row 1 under each price, for the last column of Table S9
+say("\nreported seven-wave plan against row 1, seeds 17:48:")
+for kmax in (10, 7)
+    ja, jb, m, se, n = paired(reported32, 7, row1_32, 7, kmax, 17:48)
+    say(@sprintf("  wave term (K − 1)/(%d − 1): reported seven %.4f, row 1 %.4f: %+.4f ± %.4f%s (%+.1f %%), lower on %d of %d",
+                 kmax, ja, jb, m, se, abs(m) > 2se ? " *" : "", 100m / jb, n, 32))
+end
+
+# Added on 5 December 2026. The plan now reported without mixing (records/selection_plans.tsv:
+# the candidate with the lowest mean J on seeds 9:48) against the two ten-wave plans and the
+# best chain's plan, on seeds 17:48. Those seeds are among the ones it was chosen on, so the
+# comparison favours it; the ten-wave plans were scored on no other fresh seeds.
+let sel = nothing
+    for l in eachline(joinpath(SIMS, "selection_plans.tsv"))
+        c = split(l, '\t')
+        c[1] == "d3_m0" && (sel = Tuple(String.(split(c[2][4:end], '/'))))
+    end
+    sel === nothing && error("selection_plans.tsv has no plan for d3_m0")
+    now = Dict{Int,NTuple{5,Float64}}()
+    for file in sort(readdir(SIMS))
+        occursin(r"^journal_score_(cand32|conf)_d3_m0(_[a-z])?\.tsv$", file) || continue
+        d = plans(file)
+        haskey(d, sel) && merge!(now, d[sel])
+    end
+    all(s -> haskey(now, s), 17:48) || error("the plan now reported is not on seeds 17:48")
+    say("\nTHE PLAN NOW REPORTED WITHOUT MIXING (selection_plans.tsv): $(describe(sel))")
+    for kmax in (7, 10)
+        say(@sprintf("  wave term (K − 1)/(%d − 1), seeds 17:48:", kmax))
+        ja, jb, m, se, n = paired(now, 7, reported32, 7, kmax, 17:48)
+        say(@sprintf("     the plan now reported %.4f, the best chain's plan %.4f: %+.4f ± %.4f%s, lower on %d of 32", ja, jb, m, se, abs(m) > 2se ? " *" : "", n))
+        for st in ("row1", "equal6")
+            t32 = only(values(plans("journal_score_m32_kmax10_$st.tsv")))
+            ja, jb, m, se, n = paired(t32, 10, now, 7, kmax, 17:48)
+            say(@sprintf("     ten waves from %-6s %.4f, the plan now reported %.4f: %+.4f ± %.4f%s (%+.1f %%), ten waves lower on %d of 32",
+                         st, ja, jb, m, se, abs(m) > 2se ? " *" : "", 100m / jb, n))
+        end
+    end
 end
 close(io)

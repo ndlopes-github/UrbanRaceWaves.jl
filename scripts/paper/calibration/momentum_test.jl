@@ -8,6 +8,23 @@
 # Each `label=regex` tests the runners whose name matches; with none, all runners.
 # Nothing is written.
 #
+# THREE DEFINITIONS OF THE VARIABLES are tested for each set of runners (2026-12-04):
+#
+#   file     y, u and d as the file gives them. The measured runners' y is the deviation
+#            from the mean speed of the race, so it has mean zero in every race; the
+#            constructed runners' y is the deviation from one baseline speed per runner,
+#            so their races keep their level. This is the test as first reported.
+#   y        y as a deviation from its mean in the race, for every runner; u and d as
+#            in the file. For the measured runners this is `file`.
+#   within   y, u and d all as deviations from their race means, the variables of the
+#            calibration's own regressions. The test then uses the variation within
+#            races only. In short races the lag coefficient of a centred series is
+#            biased towards zero (by about −(1+φ)/(T−1) for T splits; Nickell,
+#            Econometrica 49, 1981), so on races of 3 to 8 km this variant has
+#            little power to tell the two models apart.
+#
+# The race means are taken over all the splits of the race.
+#
 # THE MODELS, by pooled least squares on the pairs of consecutive splits (lap k−1 and
 # lap k of one race, laps differing by exactly one), y the speed deviation in percent,
 # u and d the metres climbed and descended over the kilometre, with an intercept:
@@ -39,15 +56,29 @@ using CSV, DataFrames, Statistics, LinearAlgebra, Printf
 
 pF2(f, ν) = (1 + 2f / ν)^(-ν / 2)
 
-function pairs_of(df)
+# The columns of the three definitions: `c_` marks a deviation from the race mean.
+const VARIANTS = ("file"   => (:speed_dev_pct, :elev_up, :elev_down),
+                  "y"      => (:c_speed_dev_pct, :elev_up, :elev_down),
+                  "within" => (:c_speed_dev_pct, :c_elev_up, :c_elev_down))
+
+function add_race_deviations!(df)
+    g = groupindices(groupby(df, [:runner, :race_id]))
+    for c in (:speed_dev_pct, :elev_up, :elev_down)
+        m = [mean(df[g .== k, c]) for k in 1:maximum(g)]
+        df[!, Symbol("c_", c)] = df[!, c] .- m[g]
+    end
+    return df
+end
+
+function pairs_of(df, (yc, uc, dc))
     Y = Float64[]; L = Float64[]; U = Float64[]; D = Float64[]; U1 = Float64[]; D1 = Float64[]
     who = String[]
     for g in groupby(df, [:runner, :race_id])
         for k in 2:nrow(g)
             g.lap[k] == g.lap[k-1] + 1 || continue
-            push!(Y, g.speed_dev_pct[k]); push!(L, g.speed_dev_pct[k-1])
-            push!(U, g.elev_up[k]); push!(D, g.elev_down[k])
-            push!(U1, g.elev_up[k-1]); push!(D1, g.elev_down[k-1])
+            push!(Y, g[k, yc]); push!(L, g[k-1, yc])
+            push!(U, g[k, uc]); push!(D, g[k, dc])
+            push!(U1, g[k-1, uc]); push!(D1, g[k-1, dc])
             push!(who, g.runner[k])
         end
     end
@@ -68,8 +99,8 @@ function golden(f, a, b; tol = 1e-10)
     return (a + b) / 2
 end
 
-function test(df, label)
-    Y, L, U, D, U1, D1, who = pairs_of(df)
+function test(df, label, cols)
+    Y, L, U, D, U1, D1, who = pairs_of(df, cols)
     n = length(Y); o = ones(n)
     G = length(unique(who))
     XU = [o L U D U1 D1]; X1 = [o L U D]
@@ -103,9 +134,13 @@ end
 
 df0 = CSV.read(ARGS[1], DataFrame); df0.runner = String.(df0.runner)
 sort!(df0, [:runner, :race_id, :lap])
-sel = ARGS[2:end]
-isempty(sel) && test(df0, "all runners")
+add_race_deviations!(df0)
+sel = isempty(ARGS[2:end]) ? ["all runners=."] : ARGS[2:end]
 for a in sel
     label, re = split(a, '='; limit = 2)
-    test(filter(r -> occursin(Regex(re), r.runner), df0), label)
+    sub = filter(r -> occursin(Regex(re), r.runner), df0)
+    nrow(sub) > 0 || error("no runner matches $re")
+    for (variant, cols) in VARIANTS
+        test(sub, "$label, variables: $variant", cols)
+    end
 end

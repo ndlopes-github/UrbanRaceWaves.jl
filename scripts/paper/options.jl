@@ -19,6 +19,11 @@
 #   hmean=1     the window speed of the crossing criterion is the harmonic mean of
 #               the crossing speeds (CrossingSpec(harmonic_speed = true)), the
 #               authors' choice of 2026-11-18. Absent: the arithmetic mean. Tag `_hmean`.
+#   tord=1      the time-ordered recorder, CrossingSpec(time_ordered = true): a step's
+#               crossings are evaluated in time order, so B_max and R_safety are the
+#               sliding-window maxima themselves. Absent: the recorder of the paper's
+#               tables, which takes a step's crossings runner by runner and is a lower
+#               bound of them (2026-12-04). Tag `_tord`.
 #
 #     include("options.jl"); XSPEC, SPEC, OPTTAG = run_options(opts)
 #
@@ -29,7 +34,7 @@
 
 using UrbanRaceWaves, Printf
 
-const RUN_OPTION_KEYS = ("zone", "weights", "kloop", "obj", "hmean", "kmax")
+const RUN_OPTION_KEYS = ("zone", "weights", "kloop", "obj", "hmean", "kmax", "tord")
 
 # The objective of version 11.14: danger first, then delay, then total time.
 const OBJ_1114 = (alpha = (0.25, 0.15, 0.30, 0.10, 0.20), Kmax = 7, Tmax = 10_800.0)
@@ -45,7 +50,7 @@ function run_options(opts)
     kv = Dict{String,String}()
     for o in opts
         is_run_option(o) || error("unknown option $o; the options are zone=X, weights=kS, " *
-                                  "kloop=K, obj=1114, hmean=1 and kmax=N")
+                                  "kloop=K, obj=1114, hmean=1, kmax=N and tord=1")
         k, v = split(o, '='; limit = 2)
         haskey(kv, k) && error("$k= given more than once")
         kv[k] = v
@@ -53,7 +58,8 @@ function run_options(opts)
     x0 = haskey(kv, "zone") ? parse(Float64, kv["zone"]) : 0.0
     kl = haskey(kv, "kloop") ? parse(Float64, kv["kloop"]) : 1.0
     hm = haskey(kv, "hmean") && (kv["hmean"] == "1" || error("hmean= takes 1, got $(kv["hmean"])"))
-    xspec = CrossingSpec(x_start = x0, kappa_loop = kl, harmonic_speed = hm)
+    to = haskey(kv, "tord") && (kv["tord"] == "1" || error("tord= takes 1, got $(kv["tord"])"))
+    xspec = CrossingSpec(x_start = x0, kappa_loop = kl, harmonic_speed = hm, time_ordered = to)
     o14 = haskey(kv, "obj") && (kv["obj"] == "1114" || error("obj= takes 1114, got $(kv["obj"])"))
     base = o14 ? ObjectiveSpec(; OBJ_1114...) : ObjectiveSpec()
     alpha = base.alpha
@@ -73,10 +79,12 @@ function run_options(opts)
     ztag = x0 == 0 ? "" : "_zone" * (isinteger(x0) ? string(Int(x0)) : string(x0))
     ktag = kl == 1 ? "" : "_kloop" * string(kl)
     kmtag = km == base.Kmax ? "" : "_kmax$km"
-    return xspec, spec, ztag * ktag * (o14 ? "_o1114" : "") * (hm ? "_hmean" : "") * kmtag * wtag
+    return xspec, spec, ztag * ktag * (o14 ? "_o1114" : "") * (hm ? "_hmean" : "") *
+                        (to ? "_tord" : "") * kmtag * wtag
 end
 
 describe_options(xspec, spec) =
-    @sprintf("start zone x_start = %g m; κ_loop = %g; window speed %s; α = (%s); K_max = %d; T_max = %g s",
+    @sprintf("start zone x_start = %g m; κ_loop = %g; window speed %s%s; α = (%s); K_max = %d; T_max = %g s",
              xspec.x_start, xspec.kappa_loop, xspec.harmonic_speed ? "harmonic" : "arithmetic",
+             xspec.time_ordered ? ", windows in time order" : "",
              join((@sprintf("%.4f", a) for a in spec.alpha), ", "), spec.Kmax, spec.Tmax)

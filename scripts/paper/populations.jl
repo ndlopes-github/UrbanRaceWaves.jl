@@ -16,9 +16,19 @@
 #                 The fits are taken in the sorted order of the runner codes, which the
 #                 bootstrap depends on; the codes keep the order of the original file.
 #
+#   centred33     the calibrated field of the paper since 2026-12-04. As calibrated33, with
+#                 three differences: the per-runner fits are the model the paper states
+#                 (`fit_runners(...; spec = :centred)`: climb, descent and race fraction as
+#                 deviations from their race means, no lag of the response); outside the
+#                 speeds of the 33 runners the conditional mean of a coefficient is held
+#                 at its value at the nearest end (`clamp_speed`); and a downhill
+#                 coefficient that is not negative is redrawn, as the uphill one always
+#                 was (`truncate_downhill`). calibrated33 stays as the field of the
+#                 records made before that date.
+#
 #   pacedS:FIELD  either field with the pacing types, drift scale σ_δ = S, drawn after
 #                 the runners from the same stream: `paced0.031:eqpop` and
-#                 `paced0.031:calibrated33` are the two fields of the paper.
+#                 `paced0.031:centred33` are the two fields of the paper.
 
 using UrbanRaceWaves, Random
 
@@ -34,6 +44,20 @@ const SPLITS33 = joinpath(@__DIR__, "..", "..", "data", "runners", "splits_33_ru
 
 calibrated_field(path = SPLITS33) = CalibratedField(fit_runners(load_splits(path); spec = :joint))
 
+# The field of `centred33`. The two rules are fields of the struct so that a record's
+# fingerprint states them.
+struct CentredField
+    fits::Vector{RunnerFit}
+    clamp_speed::Bool
+    truncate_downhill::Bool
+end
+
+(c::CentredField)(rng, n) = bootstrap_population(rng, c.fits, n; clamp_speed = c.clamp_speed,
+                                                 truncate_downhill = c.truncate_downhill)
+
+centred_field(path = SPLITS33) =
+    CentredField(fit_runners(load_splits(path); spec = :centred), true, true)
+
 function population_sampler(kind::AbstractString)
     startswith(kind, "paced:") && return PacedField(population_sampler(kind[7:end]), published_pacing())
     ps = match(r"^paced([0-9.]+):(.+)$", kind)
@@ -41,5 +65,6 @@ function population_sampler(kind::AbstractString)
                                         published_pacing(sigma = parse(Float64, ps[1])))
     kind == "eqpop"        && return eqpop
     kind == "calibrated33" && return calibrated_field()
-    error("population must be eqpop, calibrated33, or paced[S]:FIELD, got $kind")
+    kind == "centred33"    && return centred_field()
+    error("population must be eqpop, calibrated33, centred33, or paced[S]:FIELD, got $kind")
 end
