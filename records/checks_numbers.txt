@@ -38,3 +38,7 @@ The checks reported in the text, from the records; written checks_numbers.txt
    three equal waves at 1 s:   other-lap share of the kernel mass 1.6 %; B_max falls at 541 to 909 m; start zone (every window, the first lap's included) at most 2.07; loop-closure zone at most 1.41
    three equal waves at 300 s: other-lap share of the kernel mass 9.8 %; B_max falls at 547 to 905 m; start zone (every window, the first lap's included) at most 2.09; loop-closure zone at most 1.43
    over the 24 races: B_max falls at 541 to 967 m; start zone at most 2.09; loop-closure zone at most 1.43; both below B_max in 24 races; races equal to their records bit for bit: 24 of 24
+   three equal waves at 300 s − at 1 s: seeds 1:8 +0.0880 ± 0.0057 * (0/8 below)   9:16 +0.0784 ± 0.0047 * (0/8 below)
+      weighted terms (time lost, span, safety, waves, proximity): 1:8 +0.0519 +0.0140 +0.0048 +0.0000 +0.0172   9:16 +0.0518 +0.0141 +0.0054 +0.0000 +0.0071
+      time lost per runner, seeds 1:8: 183.8 s at 300 s, 122.4 s at 1 s
+      the same two rows on the São Silvestre course: seeds 1:8 +0.0133 ± 0.0006 * (0/8 below)   terms -0.0000 +0.0139 -0.0000 +0.0000 -0.0006

@@ -157,6 +157,12 @@ Chains: seed 20260928. row1 is the closed start, row2 the 300 s start.
    7    55  0.231   0.7051 ± 0.0073, 0.7376 ± 0.0117   0.5801 ± 0.0075, 0.5830 ± 0.0034   -0.1250 ± 0.0090 * (8/8 below)   243/42/359/152/371/178
    7    85  0.357   0.7179 ± 0.0076, 0.7322 ± 0.0116   0.5455 ± 0.0024, 0.5511 ± 0.0042   -0.1725 ± 0.0092 * (8/8 below)   400/155/278/306/132/271  (g_max active)
    lowest J on seeds 1:8: K = 6, m = 120: J 0.5313 ± 0.0044 on 1:8, 0.5318 ± 0.0038 on 9:16, shares 24/17/16/13/14/16, gaps 357/387/400/274/365
+   without mixing, one more wave (K + 1 minus K, the better chain of each on seeds 1:8):
+     K = 3 − K = 2   1:8 -0.0662 ± 0.0091 * (8/8 below)   9:16 -0.0559 ± 0.0123 * (8/8 below)
+     K = 4 − K = 3   1:8 -0.0278 ± 0.0077 * (7/8 below)   9:16 -0.0264 ± 0.0132 * (7/8 below)
+     K = 5 − K = 4   1:8 +0.0013 ± 0.0119   (4/8 below)   9:16 -0.0156 ± 0.0055 * (7/8 below)
+     K = 6 − K = 5   1:8 -0.0257 ± 0.0107 * (6/8 below)   9:16 -0.0149 ± 0.0048 * (7/8 below)
+     K = 7 − K = 6   1:8 -0.0060 ± 0.0113   (5/8 below)   9:16 -0.0119 ± 0.0066   (6/8 below)
 
 3. THE g_max PROBE (23 November): each plan with its bound-sitting gaps raised, seeds 1:8
    p03      gaps 400/400/15           J 0.5858 ± 0.0073  T_span 7360  B_max 2.447

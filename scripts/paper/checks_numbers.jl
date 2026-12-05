@@ -12,7 +12,8 @@
 #   3. Seven equal waves with closed gaps against the plan reported without mixing and
 #      against row 1, on seeds 17:48.
 #   4. The two-lap course: where B_max falls, the other lap's share of the kernel mass, the
-#      start and loop-closure zones, from the logs of scripts/paper/loop_diagnostics.jl.
+#      start and loop-closure zones, from the logs of scripts/paper/loop_diagnostics.jl; and
+#      what a gap costs there, three equal waves at 300 s minus at 1 s, from the records.
 #
 # A difference is "resolved" (*) when it exceeds twice its paired standard error.
 # Output: records/checks_numbers.txt, also printed.
@@ -196,6 +197,28 @@ function section_loop()
     nrace == 0 && return nothing
     say(@sprintf("   over the %d races: B_max falls at %.0f to %.0f m; start zone at most %.2f; loop-closure zone at most %.2f; both below B_max in %d races; races equal to their records bit for bit: %d of %d",
                  nrace, extrema(xs)..., maximum(zs), maximum(cs), nbelow, nid, nrace))
+    # What a gap costs on the loop: three equal waves at 300 s minus at 1 s (rows 2 and 1 of
+    # the original's table), seeds 1:8 and, from the _s9 records, 9:16; the same two rows on
+    # the São Silvestre course beside it.
+    function row(tb, r)
+        a, b = journal(P("journal_score_$(tb)_row_$r.tsv")), journal(P("journal_score_$(tb)_s9_row_$r.tsv"))
+        a === nothing && return nothing
+        b === nothing && return a.d[only(a.order)]
+        only(a.order) == only(b.order) || error("$tb, row $r: the two records hold different configurations")
+        return merge(a.d[only(a.order)], b.d[only(b.order)])
+    end
+    l1, l2 = row("r2_rows_loop", 1), row("r2_rows_loop", 2)
+    F8 = 9:16
+    if !(has(l1, S8) && has(l2, S8) && has(l1, F8) && has(l2, F8))
+        say("   three equal waves at 300 s − at 1 s: (the rows are not in the records on seeds 1:16)")
+        return nothing
+    end
+    say("   three equal waves at 300 s − at 1 s: seeds 1:8 ", paired(l2, l1, S8), "   9:16 ", paired(l2, l1, F8))
+    say("      weighted terms (time lost, span, safety, waves, proximity): 1:8 ", termdiff(l2, l1, S8), "   9:16 ", termdiff(l2, l1, F8))
+    say(@sprintf("      time lost per runner, seeds 1:8: %.1f s at 300 s, %.1f s at 1 s", mean(l2[s].Tlost for s in S8), mean(l1[s].Tlost for s in S8)))
+    s1, s2 = row("r1_rows", 1), row("r1_rows", 2)
+    (has(s1, S8) && has(s2, S8)) &&
+        say("      the same two rows on the São Silvestre course: seeds 1:8 ", paired(s2, s1, S8), "   terms ", termdiff(s2, s1, S8))
     return nothing
 end
 

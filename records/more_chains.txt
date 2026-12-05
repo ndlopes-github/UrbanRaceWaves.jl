@@ -65,6 +65,10 @@ reported seven-wave plan against row 1, seeds 17:48:
   wave term (K − 1)/(10 − 1): reported seven 0.6173, row 1 0.7293: -0.1119 ± 0.0076 * (-15.4 %), lower on 32 of 32
   wave term (K − 1)/(7 − 1): reported seven 0.6506, row 1 0.7404: -0.0897 ± 0.0076 * (-12.1 %), lower on 32 of 32
 
+the two ten-wave plans, from six equal waves minus from row 1, seeds 17:48:
+  wave term (K − 1)/(10 − 1): 0.5838 against 0.5753: +0.0085 ± 0.0028 *, lower on 13 of 32
+  wave term (K − 1)/(7 − 1): 0.6338 against 0.6253: +0.0085 ± 0.0028 *, lower on 13 of 32
+
 THE PLAN NOW REPORTED WITHOUT MIXING (selection_plans.tsv): K = 7, q = (0.376, 0.487, 0.549, 0.668, 0.779, 0.889), g = (15, 15, 15, 16, 15, 15) s
   wave term (K − 1)/(7 − 1), seeds 17:48:
      the plan now reported 0.6336, the best chain's plan 0.6506: -0.0170 ± 0.0056 *, lower on 23 of 32

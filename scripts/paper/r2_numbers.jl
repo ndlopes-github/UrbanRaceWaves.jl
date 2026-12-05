@@ -238,11 +238,13 @@ levels(K) = (mm = 5 * (1000 ÷ (K * (K - 1))); (0, 5 * (mm ÷ 4 ÷ 5), 5 * (mm �
 longname(K) = "wc" * first(replace(join((@sprintf("%.6f", w / K) for w in 1:K-1), ",") |> s -> "$K/$s/" *
                                    join(fill("300", K - 1), ","), r"[^0-9]" => ""), 16)
 lowest = (Inf, "")
+unmixed = Dict{Int,Any}()                     # K => the better chain on seeds 1:8, without mixing
 for K in 2:7, m in levels(K)
     tag = "$(E)_m$(m)_$(U)_paced0.031_eqpop_$(O)_fixK$K"
     a, b = chain(tag, "equal$K"), chain(tag, longname(K))
     (a === nothing || b === nothing) && (say(@sprintf("   %d  %4d   (a chain is missing)", K, m)); continue)
     w = mean(Js(a.c, S8)) ≤ mean(Js(b.c, S8)) ? a : b
+    m == 0 && (unmixed[K] = w)
     say(@sprintf("   %d  %4d  %.3f   %s, %s   %s, %s   %s   %s%s", K, m, m * K * (K - 1) / 1e4,
                  pm(Js(a.c, S8)), pm(Js(a.c, F8)), pm(Js(b.c, S8)), pm(Js(b.c, F8)), paired(b.c, a.c, S8),
                  gaps(w.key), any(≥(399.9), w.key[3]) ? "  (g_max active)" : ""))
@@ -252,6 +254,14 @@ for K in 2:7, m in levels(K)
     end
 end
 say("   lowest J on seeds 1:8: ", lowest[2])
+# the step from K to K + 1 waves without mixing: for each K the plan of the better chain on
+# seeds 1:8 (the first row of that K above), one plan minus the other, paired by seed
+say("   without mixing, one more wave (K + 1 minus K, the better chain of each on seeds 1:8):")
+for K in 2:6
+    (haskey(unmixed, K) && haskey(unmixed, K + 1)) || continue
+    say(@sprintf("     K = %d − K = %d   1:8 %s   9:16 %s", K + 1, K, paired(unmixed[K+1].c, unmixed[K].c, S8),
+                 paired(unmixed[K+1].c, unmixed[K].c, F8)))
+end
 
 say("\n3. THE g_max PROBE (23 November): each plan with its bound-sitting gaps raised, seeds 1:8")
 for t in ("p03", "K4m205", "K5m185")

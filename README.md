@@ -261,6 +261,17 @@ julia --project=. scripts/paper/calibration/pooled_fit.jl data/runners/splits_33
 julia --project=. scripts/paper/calibration/momentum_test.jl data/runners/splits_33_runners.csv
 ```
 
+The last two take `label=regex` arguments and then fit the runners whose code matches. What the
+paper and the supplementary material state for the measured runners alone (codes `M` and `T`),
+for the constructed profiles alone (`S`) and for the constructed runner of the paper's figure
+of the slopes comes from:
+
+```bash
+julia --project=. scripts/paper/calibration/pooled_fit.jl data/runners/splits_33_runners.csv 'measured=^[MT]' 'constructed=^S'
+julia --project=. scripts/paper/calibration/momentum_test.jl data/runners/splits_33_runners.csv 'measured=^[MT]' 'constructed=^S'
+julia --project=. scripts/paper/calibration/pooled_fit.jl data/runners/splits_33_runners.csv 'S12=^S12$'
+```
+
 To run a job again, give Julia its line of `runs.tsv` (the first column is the job's name, the second its command):
 
 ```bash

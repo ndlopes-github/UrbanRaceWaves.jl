@@ -246,6 +246,12 @@ function fit(df, label)
                 count(abs.(P.b_up) .> abs.(P.b_dn)), nrun, count(P.pc_up .< 0.05), count(P.pc_dn .< 0.05), ru, pu, rd, pd)
     end
     @printf("pooled, slopes common to all runners: R² %.3f with no trend, %.3f with one common trend, %.3f with a trend per runner\n", pooled_r2(df)...)
+    # The mixed model estimates the spread of the runners' coefficients, three variances, so
+    # it is not fitted to one or two runners: their own least squares above are all there is.
+    if nrun < 3
+        println("fewer than three runners: the mixed model is not fitted")
+        return nothing
+    end
 
     bl = blocks(df); f = η -> nreml(η, bl)
     fits = [bfgs(f, START .+ s) for s in SHIFTS]

@@ -146,6 +146,17 @@ for kmax in (10, 7)
                  kmax, ja, jb, m, se, abs(m) > 2se ? " *" : "", 100m / jb, n, 32))
 end
 
+# The two ten-wave plans, one against the other, as the supplementary material quotes it.
+# Both have ten waves, so the wave term cancels: the difference is the same under either price.
+let a = only(values(plans("journal_score_m32_kmax10_equal6.tsv"))), b = only(values(plans("journal_score_m32_kmax10_row1.tsv")))
+    say("\nthe two ten-wave plans, from six equal waves minus from row 1, seeds 17:48:")
+    for kmax in (10, 7)
+        ja, jb, m, se, n = paired(a, 10, b, 10, kmax, 17:48)
+        say(@sprintf("  wave term (K − 1)/(%d − 1): %.4f against %.4f: %+.4f ± %.4f%s, lower on %d of 32",
+                     kmax, ja, jb, m, se, abs(m) > 2se ? " *" : "", n))
+    end
+end
+
 # Added on 5 December 2026. The plan now reported without mixing (records/selection_plans.tsv:
 # the candidate with the lowest mean J on seeds 9:48) against the two ten-wave plans and the
 # best chain's plan, on seeds 17:48. Those seeds are among the ones it was chosen on, so the
