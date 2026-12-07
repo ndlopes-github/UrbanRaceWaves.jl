@@ -1821,7 +1821,7 @@ version = "1.29.0"
 deps = ["CSV", "CairoMakie", "DataFrames", "DataInterpolations", "Distributions", "LinearAlgebra", "Printf", "Random", "Statistics", "StatsBase"]
 path = "."
 uuid = "80b36c5a-1baa-4974-b8ad-d7f260d26143"
-version = "0.1.0"
+version = "1.0.0"
 
 [[deps.WebP]]
 deps = ["CEnum", "ColorTypes", "FileIO", "FixedPointNumbers", "ImageCore", "libwebp_jll"]

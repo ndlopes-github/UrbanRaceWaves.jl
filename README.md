@@ -1,5 +1,7 @@
 # UrbanRaceWaves.jl
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24926197.svg)](https://doi.org/10.5281/zenodo.24926197)
+
 Simulation and optimization of wave starts for mass-participation urban running races, in Julia.
 
 An organizer of a large road race must decide how many waves to start, how to split the field
@@ -299,6 +301,17 @@ julia --project=. -e 'using Pkg; Pkg.test()'
 About 18 300 tests, 5 minutes. They include the original speed law against the tables of the
 first paper.
 
+## Use of generative AI
+
+During the preparation of this work, the authors used Claude (Anthropic; Claude Opus 5.5 and
+Claude Fable 5.2) to assist with the development of the Julia code of this repository, which
+implements the model, runs the simulations and the optimizations and produces the tables and
+figures of the paper, and with the writing of its documentation. The authors reviewed and
+edited the code and the text as needed and take full responsibility for them.
+
 ## Licence and citation
 
-MIT, see [`LICENSE`](LICENSE). If you use this software, please cite the two papers above.
+MIT, see [`LICENSE`](LICENSE). If you use this software, please cite the two papers above and
+the software itself, as [`CITATION.cff`](CITATION.cff) gives it ("Cite this repository" on
+GitHub). Version 1.0.0, the version of the second paper, is archived at Zenodo:
+[doi:10.5281/zenodo.24926197](https://doi.org/10.5281/zenodo.24926197).

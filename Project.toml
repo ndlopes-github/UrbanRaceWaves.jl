@@ -1,6 +1,7 @@
 name = "UrbanRaceWaves"
 uuid = "80b36c5a-1baa-4974-b8ad-d7f260d26143"
-version = "0.1.0"
+authors = ["Ricardo Enguiça", "Nuno D. Lopes"]
+version = "1.0.0"
 
 [deps]
 CSV = "336ed68f-0bac-5ca0-87d4-7b16caf5d00b"

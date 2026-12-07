@@ -1,0 +1,35 @@
+{
+  "upload_type": "software",
+  "title": "UrbanRaceWaves.jl: simulation and optimization of wave starts for urban running races",
+  "creators": [
+    {
+      "name": "Enguiça, Ricardo",
+      "affiliation": "Instituto Superior de Engenharia de Lisboa, Instituto Politécnico de Lisboa; CEMAT, Instituto Superior Técnico, Universidade de Lisboa"
+    },
+    {
+      "name": "Lopes, Nuno D.",
+      "affiliation": "Instituto Superior de Engenharia de Lisboa, Instituto Politécnico de Lisboa; CEMAT, Instituto Superior Técnico, Universidade de Lisboa"
+    }
+  ],
+  "description": "<p>Julia code, data and computation records of the paper <em>Simulation-based optimization of wave-start configurations for urban running races</em> (R. Enguiça and N. D. Lopes).</p><p>The package does two things with one model of the race. It <strong>simulates a plan</strong>: given a course, a field of runners and a start plan (number of waves, share of the field in each, gaps between them), it simulates the race runner by runner and reports the time lost to crowding, the duration of the event and where and how badly the course is congested. And it <strong>computes a plan</strong>: given a course and a field, it searches for the plan that minimizes one objective combining those quantities.</p><p>The archive holds the package and its tests, the courses, the de-identified per-kilometer split times used in the calibration (13 measured runners and 20 constructed profiles, the runners' names replaced by codes), the command of every run of the paper, the record of every evaluation behind its tables and figures, the scripts that print the reported numbers from those records, and the supplementary material of the paper.</p><p>The model extends that of R. Enguiça and N. D. Lopes, <em>The modelling of urban running races</em>, Journal of Mathematics in Industry 13:8 (2023).</p>",
+  "access_right": "open",
+  "license": "mit",
+  "keywords": [
+    "running race modeling",
+    "wave start",
+    "simulation-based optimization",
+    "simulated annealing",
+    "bottleneck detection",
+    "crowd dynamics",
+    "pacing",
+    "Julia"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.1186/s13362-023-00136-3",
+      "relation": "references",
+      "resource_type": "publication-article"
+    }
+  ],
+  "notes": "Funding: FCT project UID/PRR/04621/2025 (https://doi.org/10.54499/UID/PRR/04621/2025) of CEMAT at Universidade de Lisboa."
+}

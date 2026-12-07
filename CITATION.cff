@@ -1,0 +1,53 @@
+cff-version: 1.2.0
+message: >-
+  If you use this software, please cite it as below, together with the two papers
+  named in the README.
+type: software
+title: "UrbanRaceWaves.jl: simulation and optimization of wave starts for urban running races"
+abstract: >-
+  Julia code, data and computation records of the paper "Simulation-based optimization of
+  wave-start configurations for urban running races" (R. Enguiça and N. D. Lopes). The package
+  simulates a mass-participation road race runner by runner for a given start plan (number of
+  waves, share of the field in each, gaps between them) and searches for the plan that
+  minimizes one objective combining the time lost to crowding, the duration of the event and
+  the congestion of the course. The repository holds the courses, the de-identified split
+  times used in the calibration, the command of every run of the paper and the record of every
+  evaluation, from which its scripts print the numbers reported in the paper.
+authors:
+  - family-names: Enguiça
+    given-names: Ricardo
+    affiliation: >-
+      Instituto Superior de Engenharia de Lisboa, Instituto Politécnico de Lisboa; CEMAT,
+      Instituto Superior Técnico, Universidade de Lisboa
+  - family-names: Lopes
+    given-names: Nuno D.
+    affiliation: >-
+      Instituto Superior de Engenharia de Lisboa, Instituto Politécnico de Lisboa; CEMAT,
+      Instituto Superior Técnico, Universidade de Lisboa
+repository-code: "https://github.com/ndlopes-github/UrbanRaceWaves.jl"
+license: MIT
+version: 1.0.0
+doi: 10.5281/zenodo.24926197
+date-released: "2026-12-07"
+keywords:
+  - running race modeling
+  - wave start
+  - simulation-based optimization
+  - simulated annealing
+  - bottleneck detection
+  - crowd dynamics
+  - pacing
+  - Julia
+references:
+  - type: article
+    title: "The modelling of urban running races"
+    authors:
+      - family-names: Enguiça
+        given-names: Ricardo
+      - family-names: Lopes
+        given-names: Nuno D.
+    journal: "Journal of Mathematics in Industry"
+    volume: 13
+    number: 8
+    year: 2023
+    doi: 10.1186/s13362-023-00136-3
